@@ -1,0 +1,72 @@
+{
+  "title": "Cedar Pergola Alley",
+  "note": "Slatted rooftop cedar pergola spanning a twin-baffle slalom alley with offset brass corner bollards.",
+  "licence": "CC-BY-4.0",
+  "tool": "Blender",
+  "tool_version": "5.3.0",
+  "par": 3,
+  "tee": [
+    0,
+    7.4
+  ],
+  "cup": [
+    0,
+    -7.2
+  ],
+  "walls": [
+    [
+      -3,
+      -9,
+      3,
+      -9
+    ],
+    [
+      3,
+      -9,
+      3,
+      9
+    ],
+    [
+      3,
+      9,
+      -3,
+      9
+    ],
+    [
+      -3,
+      9,
+      -3,
+      -9
+    ],
+    [
+      -3,
+      2.2,
+      0.5,
+      2.2
+    ],
+    [
+      -0.5,
+      -2.6,
+      3,
+      -2.6
+    ]
+  ],
+  "bumpers": [
+    [
+      1.5,
+      4.8,
+      0.36
+    ],
+    [
+      -1.5,
+      -5.2,
+      0.36
+    ]
+  ],
+  "solution": [
+    {
+      "angle": -0.87266,
+      "power": 12.5
+    }
+  ]
+}
