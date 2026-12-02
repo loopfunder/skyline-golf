@@ -1,0 +1,39 @@
+{
+  "item_id": "h005",
+  "title": "Hole 5 — Cedar Pergola Alley",
+  "brief": "Build Hole 5 (Cedar Pergola Alley) for Skyline Rooftop Mini-Golf as a self-contained Rung 1 bundle under parts/h005/ containing exactly two UTF-8 files: hole.gltf and hole.json (at most 2 MiB total).\n\nArchitectural theme: Slatted cedar pergola beams overhead with two staggered timber baffles down a long narrow lane.\n\nPlayable deck coordinates: Y = 0.0 m is the green fairway surface, X in [-8.0, 8.0] m, Z in [-12.0, 12.0] m, height Y in [-1.5, 7.2] m.\n\nIn hole.json declare par (2..3), tee [x, z], cup [x, z] (at least 4.0 m apart), walls [[x1, z1, x2, z2], ...] (4..48 segments enclosing the fairway plus obstacles), bumpers [[x, z, r], ...], and a witness solution array of 1..par shots [{ angle, power }] that rolls cleanly into the cup under src/golf-physics.mjs.\n\nIn Blender, run tools/blender/export_hole.py or export an embedded glTF 2.0 JSON (zero external URIs, 400..8000 triangles, at least 2 PBR materials). Verify locally with: node tools/desk-check/local.mjs parts/h005.",
+  "acceptance": "Exactly 2 files under parts/h005/: hole.gltf and hole.json (total <= 2 MiB, clean UTF-8, zero external URIs).\nhole.json passes strict schema validation (par 2..3, at least 1 internal walls or bumpers, clear tee and cup zones).\nDeterministic physics check verifies that solution sinks the ball from tee to cup within par without leaving bounds.\nhole.gltf stays inside rooftop bounds, covers tee and cup, uses 400..8000 triangles and at least 2 PBR materials, and differs cleanly from existing holes.",
+  "slot_path": "parts/h005",
+  "slot_kind": "bundle",
+  "check_kind": "auto",
+  "points": 20,
+  "depends_on": [],
+  "detail": {
+    "summary": "Slatted cedar pergola beams overhead with two staggered timber baffles down a long narrow lane. Par 2 to 3, 400 to 8000 triangles.",
+    "tier": "starter",
+    "effort": "light",
+    "preview": "thumbs/slot-h005.svg",
+    "needs": [
+      "Blender 4.0+",
+      "Embedded glTF 2.0",
+      "Verified witness putt"
+    ]
+  },
+  "spec": {
+    "hole_number": 5,
+    "tier": "starter",
+    "par_range": [
+      2,
+      3
+    ],
+    "min_internal_walls_or_bumpers": 1,
+    "triangle_range": {
+      "min": 400,
+      "max": 8000
+    },
+    "limits": {
+      "max_files": 2,
+      "max_bytes": 2097152
+    }
+  }
+}

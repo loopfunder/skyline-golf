@@ -1,0 +1,7 @@
+Asset Licences for Skyline Rooftop Mini-Golf (skyline-golf)
+
+This licence file covers contributor mini-golf hole bundles (`parts/h*/hole.gltf`, `parts/h*/hole.json`), course index files (`parts/index.json`), rendered course stills and replays (`shots/*`), and SVG hole thumbnails (`thumbs/*.svg`) in Skyline Rooftop Mini-Golf (`skyline-golf`).
+
+- Each contributed hole under `parts/h*/` carries its chosen SPDX licence (`CC0-1.0` or `CC-BY-4.0`) in `parts/h*/hole.json`.
+- Founding seed holes (`h001` through `h003`), rendered stills, and SVG thumbnails are published under `CC-BY-4.0`.
+- Repository code (`src/`, `tools/`, `test/`, `index.html`) is licensed under `Apache-2.0` (see `LICENSE`).

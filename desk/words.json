@@ -1,0 +1,10 @@
+{
+  "title": "Skyline Rooftop Mini-Golf",
+  "summary": "A playable 3D rooftop mini-golf course built hole by hole in Blender as verified Rung 1 glTF bundles.",
+  "item_one": "golf hole",
+  "item_many": "golf holes",
+  "built_one": "hole built",
+  "built_many": "holes built",
+  "whole_name": "course",
+  "site_label": "Play the course"
+}

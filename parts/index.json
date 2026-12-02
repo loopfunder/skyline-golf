@@ -1,0 +1,813 @@
+{
+  "version": 1,
+  "project": "skyline-golf",
+  "generated_by": "tools/registry/build-holes-index.mjs",
+  "counts": {
+    "total": 18,
+    "built": 3,
+    "open": 15,
+    "total_par": 8
+  },
+  "credits": [
+    {
+      "handle": "~skyline-seed",
+      "holes": [
+        {
+          "id": "h001",
+          "title": "Terrace Straightaway"
+        },
+        {
+          "id": "h002",
+          "title": "Brick Arch Dogleg"
+        },
+        {
+          "id": "h003",
+          "title": "Twin Pillar Bank Shot"
+        }
+      ]
+    }
+  ],
+  "items": [
+    {
+      "id": "h001",
+      "item_id": "h001",
+      "hole_number": 1,
+      "title": "Hole 1 — Terrace Straightaway",
+      "tier": "starter",
+      "points": 20,
+      "built": true,
+      "builder": "~skyline-seed",
+      "arrivedAt": "2026-12-02T20:00:00Z",
+      "preview": "thumbs/h001.svg",
+      "detail": {
+        "summary": "Clean timber-trimmed opening straightaway with a single copper center post and rooftop parapet planters. Par 2 to 3, 400 to 8000 triangles.",
+        "tier": "starter",
+        "effort": "light",
+        "preview": "thumbs/h001.svg",
+        "needs": [
+          "Blender 4.0+",
+          "Embedded glTF 2.0",
+          "Verified witness putt"
+        ]
+      },
+      "hole": {
+        "gltfUrl": "parts/h001/hole.gltf",
+        "metaUrl": "parts/h001/hole.json",
+        "title": "Terrace Straightaway",
+        "note": "Cedar-trimmed rooftop straightaway with a central copper rebound bollard, angled backboards, and parapet planters.",
+        "licence": "CC-BY-4.0",
+        "tool": "Blender",
+        "tool_version": "5.3.0",
+        "par": 2,
+        "tee": [
+          0,
+          5.8
+        ],
+        "cup": [
+          0,
+          -5.6
+        ],
+        "walls": [
+          [
+            -2.6,
+            -7.5,
+            2.6,
+            -7.5
+          ],
+          [
+            2.6,
+            -7.5,
+            2.6,
+            7.5
+          ],
+          [
+            2.6,
+            7.5,
+            -2.6,
+            7.5
+          ],
+          [
+            -2.6,
+            7.5,
+            -2.6,
+            -7.5
+          ],
+          [
+            -2.6,
+            -5.8,
+            -1.2,
+            -7.5
+          ],
+          [
+            2.6,
+            -5.8,
+            1.2,
+            -7.5
+          ]
+        ],
+        "bumpers": [
+          [
+            0,
+            0.4,
+            0.48
+          ]
+        ],
+        "solution": [
+          {
+            "angle": -1.9208,
+            "power": 9.206
+          }
+        ],
+        "bundle_sha256": "f402b049a448d7821bed966d7f71fe814bf065f3412cea8010fdb9f4c6fac997",
+        "total_bytes": 191584
+      },
+      "geometry": {
+        "total_bytes": 191584,
+        "gltf_bytes": 190761,
+        "meta_bytes": 823,
+        "triangles": 2772,
+        "vertices": 4548,
+        "materials": 13,
+        "par": 2,
+        "witness_strokes": 1,
+        "witness_bounces": 2,
+        "walls": 6,
+        "bumpers": 1,
+        "bbox": {
+          "min": [
+            -3.56,
+            -0.61,
+            -7.95
+          ],
+          "max": [
+            3.56,
+            1.9,
+            7.95
+          ],
+          "size": [
+            7.12,
+            2.51,
+            15.9
+          ]
+        }
+      }
+    },
+    {
+      "id": "h002",
+      "item_id": "h002",
+      "hole_number": 2,
+      "title": "Hole 2 — Brick Arch Dogleg",
+      "tier": "starter",
+      "points": 20,
+      "built": true,
+      "builder": "~skyline-seed",
+      "arrivedAt": "2026-12-02T20:10:00Z",
+      "preview": "thumbs/h002.svg",
+      "detail": {
+        "summary": "Right-hand rooftop dogleg framed by a terracotta brick archway and chamfered bank wall. Par 2 to 3, 400 to 8000 triangles.",
+        "tier": "starter",
+        "effort": "light",
+        "preview": "thumbs/h002.svg",
+        "needs": [
+          "Blender 4.0+",
+          "Embedded glTF 2.0",
+          "Verified witness putt"
+        ]
+      },
+      "hole": {
+        "gltfUrl": "parts/h002/hole.gltf",
+        "metaUrl": "parts/h002/hole.json",
+        "title": "Brick Arch Dogleg",
+        "note": "Terracotta rooftop dogleg passing beneath a masonry archway with a 45-degree limestone bank wall and brass corner bollard.",
+        "licence": "CC-BY-4.0",
+        "tool": "Blender",
+        "tool_version": "5.3.0",
+        "par": 3,
+        "tee": [
+          -2.4,
+          6.2
+        ],
+        "cup": [
+          3.2,
+          -5.4
+        ],
+        "walls": [
+          [
+            -4.4,
+            8,
+            0.2,
+            8
+          ],
+          [
+            0.2,
+            8,
+            0.2,
+            -1.2
+          ],
+          [
+            0.2,
+            -1.2,
+            5.4,
+            -1.2
+          ],
+          [
+            5.4,
+            -1.2,
+            5.4,
+            -7.8
+          ],
+          [
+            5.4,
+            -7.8,
+            -4.4,
+            -7.8
+          ],
+          [
+            -4.4,
+            -7.8,
+            -4.4,
+            8
+          ],
+          [
+            -4.4,
+            -4.8,
+            -1.6,
+            -7.8
+          ],
+          [
+            -1,
+            -3.6,
+            1.8,
+            -3.6
+          ]
+        ],
+        "bumpers": [
+          [
+            2.6,
+            -6.3,
+            0.42
+          ]
+        ],
+        "solution": [
+          {
+            "angle": -1.29604,
+            "power": 11
+          }
+        ],
+        "bundle_sha256": "239f45e9c8fcde9bf8eb12f0bafded8730746dc242c24a6c941d477f77ef2f0e",
+        "total_bytes": 197730
+      },
+      "geometry": {
+        "total_bytes": 197730,
+        "gltf_bytes": 196789,
+        "meta_bytes": 941,
+        "triangles": 2896,
+        "vertices": 4730,
+        "materials": 13,
+        "par": 3,
+        "witness_strokes": 1,
+        "witness_bounces": 2,
+        "walls": 8,
+        "bumpers": 1,
+        "bbox": {
+          "min": [
+            -5,
+            -0.61,
+            -8.62
+          ],
+          "max": [
+            5.97,
+            3.48,
+            8.45
+          ],
+          "size": [
+            10.97,
+            4.09,
+            17.07
+          ]
+        }
+      }
+    },
+    {
+      "id": "h003",
+      "item_id": "h003",
+      "hole_number": 3,
+      "title": "Hole 3 — Twin Pillar Bank Shot",
+      "tier": "standard",
+      "points": 40,
+      "built": true,
+      "builder": "~skyline-seed",
+      "arrivedAt": "2026-12-02T20:20:00Z",
+      "preview": "thumbs/h003.svg",
+      "detail": {
+        "summary": "Sunlit split fairway guarded by twin octagonal limestone bollards and angled bounce rails. Par 3 to 4, 800 to 14000 triangles.",
+        "tier": "standard",
+        "effort": "standard",
+        "preview": "thumbs/h003.svg",
+        "needs": [
+          "Blender 4.0+",
+          "Embedded glTF 2.0",
+          "Verified witness putt"
+        ]
+      },
+      "hole": {
+        "gltfUrl": "parts/h003/hole.gltf",
+        "metaUrl": "parts/h003/hole.json",
+        "title": "Twin Pillar Bank Shot",
+        "note": "Wide limestone rooftop fairway split by a cedar chevron and twin octagonal pillars with angled wing backboards.",
+        "licence": "CC-BY-4.0",
+        "tool": "Blender",
+        "tool_version": "5.3.0",
+        "par": 3,
+        "tee": [
+          0,
+          7.8
+        ],
+        "cup": [
+          0,
+          -7.2
+        ],
+        "walls": [
+          [
+            -4.6,
+            -9.2,
+            4.6,
+            -9.2
+          ],
+          [
+            4.6,
+            -9.2,
+            4.6,
+            9.4
+          ],
+          [
+            4.6,
+            9.4,
+            -4.6,
+            9.4
+          ],
+          [
+            -4.6,
+            9.4,
+            -4.6,
+            -9.2
+          ],
+          [
+            -4.6,
+            -4.8,
+            -2,
+            -9.2
+          ],
+          [
+            4.6,
+            -4.8,
+            2,
+            -9.2
+          ],
+          [
+            -1.3,
+            1.6,
+            0,
+            3
+          ],
+          [
+            0,
+            3,
+            1.3,
+            1.6
+          ]
+        ],
+        "bumpers": [
+          [
+            -1.85,
+            -2.4,
+            0.62
+          ],
+          [
+            1.85,
+            -2.4,
+            0.62
+          ],
+          [
+            0,
+            -4.6,
+            0.42
+          ]
+        ],
+        "solution": [
+          {
+            "angle": -1.8458,
+            "power": 9.798
+          }
+        ],
+        "bundle_sha256": "02130cb007befcf967fb6e269042551890359939264994b3c5684aa2691f64ee",
+        "total_bytes": 234866
+      },
+      "geometry": {
+        "total_bytes": 234866,
+        "gltf_bytes": 233846,
+        "meta_bytes": 1020,
+        "triangles": 3440,
+        "vertices": 5628,
+        "materials": 13,
+        "par": 3,
+        "witness_strokes": 1,
+        "witness_bounces": 1,
+        "walls": 8,
+        "bumpers": 3,
+        "bbox": {
+          "min": [
+            -5.56,
+            -0.61,
+            -9.65
+          ],
+          "max": [
+            5.56,
+            3.2,
+            9.85
+          ],
+          "size": [
+            11.12,
+            3.81,
+            19.5
+          ]
+        }
+      }
+    },
+    {
+      "id": "h004",
+      "item_id": "h004",
+      "hole_number": 4,
+      "title": "Hole 4 — Skylight Chevron Run",
+      "tier": "starter",
+      "points": 20,
+      "built": false,
+      "builder": null,
+      "arrivedAt": null,
+      "preview": "thumbs/slot-h004.svg",
+      "detail": {
+        "summary": "Angled chevron wall guiding bank shots past a recessed skylight frame toward a corner cup. Par 2 to 3, 400 to 8000 triangles.",
+        "tier": "starter",
+        "effort": "light",
+        "preview": "thumbs/slot-h004.svg",
+        "needs": [
+          "Blender 4.0+",
+          "Embedded glTF 2.0",
+          "Verified witness putt"
+        ]
+      },
+      "hole": null,
+      "geometry": null
+    },
+    {
+      "id": "h005",
+      "item_id": "h005",
+      "hole_number": 5,
+      "title": "Hole 5 — Cedar Pergola Alley",
+      "tier": "starter",
+      "points": 20,
+      "built": false,
+      "builder": null,
+      "arrivedAt": null,
+      "preview": "thumbs/slot-h005.svg",
+      "detail": {
+        "summary": "Slatted cedar pergola beams overhead with two staggered timber baffles down a long narrow lane. Par 2 to 3, 400 to 8000 triangles.",
+        "tier": "starter",
+        "effort": "light",
+        "preview": "thumbs/slot-h005.svg",
+        "needs": [
+          "Blender 4.0+",
+          "Embedded glTF 2.0",
+          "Verified witness putt"
+        ]
+      },
+      "hole": null,
+      "geometry": null
+    },
+    {
+      "id": "h006",
+      "item_id": "h006",
+      "hole_number": 6,
+      "title": "Hole 6 — Copper Lantern Bend",
+      "tier": "starter",
+      "points": 20,
+      "built": false,
+      "builder": null,
+      "arrivedAt": null,
+      "preview": "thumbs/slot-h006.svg",
+      "detail": {
+        "summary": "Soft L-shaped rooftop terrace lit by corner brass lanterns and a single central rebound bollard. Par 2 to 3, 400 to 8000 triangles.",
+        "tier": "starter",
+        "effort": "light",
+        "preview": "thumbs/slot-h006.svg",
+        "needs": [
+          "Blender 4.0+",
+          "Embedded glTF 2.0",
+          "Verified witness putt"
+        ]
+      },
+      "hole": null,
+      "geometry": null
+    },
+    {
+      "id": "h007",
+      "item_id": "h007",
+      "hole_number": 7,
+      "title": "Hole 7 — Chimney Stack Chicane",
+      "tier": "starter",
+      "points": 20,
+      "built": false,
+      "builder": null,
+      "arrivedAt": null,
+      "preview": "thumbs/slot-h007.svg",
+      "detail": {
+        "summary": "S-bend fairway weaving cleanly between two warm brick rooftop chimney stacks. Par 2 to 3, 400 to 8000 triangles.",
+        "tier": "starter",
+        "effort": "light",
+        "preview": "thumbs/slot-h007.svg",
+        "needs": [
+          "Blender 4.0+",
+          "Embedded glTF 2.0",
+          "Verified witness putt"
+        ]
+      },
+      "hole": null,
+      "geometry": null
+    },
+    {
+      "id": "h008",
+      "item_id": "h008",
+      "hole_number": 8,
+      "title": "Hole 8 — Greenhouse Glass Gate",
+      "tier": "starter",
+      "points": 20,
+      "built": false,
+      "builder": null,
+      "arrivedAt": null,
+      "preview": "thumbs/slot-h008.svg",
+      "detail": {
+        "summary": "Steel-framed conservatory arch opening onto a diamond putting green. Par 2 to 3, 400 to 8000 triangles.",
+        "tier": "starter",
+        "effort": "light",
+        "preview": "thumbs/slot-h008.svg",
+        "needs": [
+          "Blender 4.0+",
+          "Embedded glTF 2.0",
+          "Verified witness putt"
+        ]
+      },
+      "hole": null,
+      "geometry": null
+    },
+    {
+      "id": "h009",
+      "item_id": "h009",
+      "hole_number": 9,
+      "title": "Hole 9 — Water Tower Split",
+      "tier": "standard",
+      "points": 40,
+      "built": false,
+      "builder": null,
+      "arrivedAt": null,
+      "preview": "thumbs/slot-h009.svg",
+      "detail": {
+        "summary": "Dual-lane fairway splitting around timber water-tower stilts before converging on the cup. Par 3 to 4, 800 to 14000 triangles.",
+        "tier": "standard",
+        "effort": "standard",
+        "preview": "thumbs/slot-h009.svg",
+        "needs": [
+          "Blender 4.0+",
+          "Embedded glTF 2.0",
+          "Verified witness putt"
+        ]
+      },
+      "hole": null,
+      "geometry": null
+    },
+    {
+      "id": "h010",
+      "item_id": "h010",
+      "hole_number": 10,
+      "title": "Hole 10 — Pinball Courtyard",
+      "tier": "standard",
+      "points": 40,
+      "built": false,
+      "builder": null,
+      "arrivedAt": null,
+      "preview": "thumbs/slot-h010.svg",
+      "detail": {
+        "summary": "Wide stone courtyard studded with five staggered brass rebound bumpers. Par 3 to 4, 800 to 14000 triangles.",
+        "tier": "standard",
+        "effort": "standard",
+        "preview": "thumbs/slot-h010.svg",
+        "needs": [
+          "Blender 4.0+",
+          "Embedded glTF 2.0",
+          "Verified witness putt"
+        ]
+      },
+      "hole": null,
+      "geometry": null
+    },
+    {
+      "id": "h011",
+      "item_id": "h011",
+      "hole_number": 11,
+      "title": "Hole 11 — Terracotta Switchback",
+      "tier": "standard",
+      "points": 40,
+      "built": false,
+      "builder": null,
+      "arrivedAt": null,
+      "preview": "thumbs/slot-h011.svg",
+      "detail": {
+        "summary": "Double-hairpin switchback demanding two crisp bank shots off angled terracotta walls. Par 3 to 4, 800 to 14000 triangles.",
+        "tier": "standard",
+        "effort": "standard",
+        "preview": "thumbs/slot-h011.svg",
+        "needs": [
+          "Blender 4.0+",
+          "Embedded glTF 2.0",
+          "Verified witness putt"
+        ]
+      },
+      "hole": null,
+      "geometry": null
+    },
+    {
+      "id": "h012",
+      "item_id": "h012",
+      "hole_number": 12,
+      "title": "Hole 12 — Penthouse Balcony Ricochet",
+      "tier": "standard",
+      "points": 40,
+      "built": false,
+      "builder": null,
+      "arrivedAt": null,
+      "preview": "thumbs/slot-h012.svg",
+      "detail": {
+        "summary": "Asymmetric balcony deck with a 45-degree marble backboard for one-bounce eagle lines. Par 3 to 4, 800 to 14000 triangles.",
+        "tier": "standard",
+        "effort": "standard",
+        "preview": "thumbs/slot-h012.svg",
+        "needs": [
+          "Blender 4.0+",
+          "Embedded glTF 2.0",
+          "Verified witness putt"
+        ]
+      },
+      "hole": null,
+      "geometry": null
+    },
+    {
+      "id": "h013",
+      "item_id": "h013",
+      "hole_number": 13,
+      "title": "Hole 13 — Clocktower Gatehouse",
+      "tier": "standard",
+      "points": 40,
+      "built": false,
+      "builder": null,
+      "arrivedAt": null,
+      "preview": "thumbs/slot-h013.svg",
+      "detail": {
+        "summary": "Tall stone clock archway framing a tight center slot with protective flanking bumpers. Par 3 to 4, 800 to 14000 triangles.",
+        "tier": "standard",
+        "effort": "standard",
+        "preview": "thumbs/slot-h013.svg",
+        "needs": [
+          "Blender 4.0+",
+          "Embedded glTF 2.0",
+          "Verified witness putt"
+        ]
+      },
+      "hole": null,
+      "geometry": null
+    },
+    {
+      "id": "h014",
+      "item_id": "h014",
+      "hole_number": 14,
+      "title": "Hole 14 — Solarium Diamond",
+      "tier": "standard",
+      "points": 40,
+      "built": false,
+      "builder": null,
+      "arrivedAt": null,
+      "preview": "thumbs/slot-h014.svg",
+      "detail": {
+        "summary": "Octagonal atrium green with four angled corner reflectors and a central planter island. Par 3 to 4, 800 to 14000 triangles.",
+        "tier": "standard",
+        "effort": "standard",
+        "preview": "thumbs/slot-h014.svg",
+        "needs": [
+          "Blender 4.0+",
+          "Embedded glTF 2.0",
+          "Verified witness putt"
+        ]
+      },
+      "hole": null,
+      "geometry": null
+    },
+    {
+      "id": "h015",
+      "item_id": "h015",
+      "hole_number": 15,
+      "title": "Hole 15 — Skybridge Crossing",
+      "tier": "showcase",
+      "points": 70,
+      "built": false,
+      "builder": null,
+      "arrivedAt": null,
+      "preview": "thumbs/slot-h015.svg",
+      "detail": {
+        "summary": "Elevated steel truss skybridge linking two rooftop decks with tight guardrail corridors. Par 3 to 5, 1400 to 24000 triangles.",
+        "tier": "showcase",
+        "effort": "heavy",
+        "preview": "thumbs/slot-h015.svg",
+        "needs": [
+          "Blender 4.0+",
+          "Embedded glTF 2.0",
+          "Verified witness putt"
+        ]
+      },
+      "hole": null,
+      "geometry": null
+    },
+    {
+      "id": "h016",
+      "item_id": "h016",
+      "hole_number": 16,
+      "title": "Hole 16 — Observatory Dome Spiral",
+      "tier": "showcase",
+      "points": 70,
+      "built": false,
+      "builder": null,
+      "arrivedAt": null,
+      "preview": "thumbs/slot-h016.svg",
+      "detail": {
+        "summary": "Curved brass-ribbed observatory pavilion wrapping a sweeping circular approach to the cup. Par 3 to 5, 1400 to 24000 triangles.",
+        "tier": "showcase",
+        "effort": "heavy",
+        "preview": "thumbs/slot-h016.svg",
+        "needs": [
+          "Blender 4.0+",
+          "Embedded glTF 2.0",
+          "Verified witness putt"
+        ]
+      },
+      "hole": null,
+      "geometry": null
+    },
+    {
+      "id": "h017",
+      "item_id": "h017",
+      "hole_number": 17,
+      "title": "Hole 17 — Grand Pavilion Labyrinth",
+      "tier": "showcase",
+      "points": 70,
+      "built": false,
+      "builder": null,
+      "arrivedAt": null,
+      "preview": "thumbs/slot-h017.svg",
+      "detail": {
+        "summary": "Multi-chamber architectural pavilion offering both a safe par route and a risky bank-shot shortcut. Par 4 to 5, 1400 to 24000 triangles.",
+        "tier": "showcase",
+        "effort": "heavy",
+        "preview": "thumbs/slot-h017.svg",
+        "needs": [
+          "Blender 4.0+",
+          "Embedded glTF 2.0",
+          "Verified witness putt"
+        ]
+      },
+      "hole": null,
+      "geometry": null
+    },
+    {
+      "id": "h018",
+      "item_id": "h018",
+      "hole_number": 18,
+      "title": "Hole 18 — Skyline Finale Crown",
+      "tier": "showcase",
+      "points": 70,
+      "built": false,
+      "builder": null,
+      "arrivedAt": null,
+      "preview": "thumbs/slot-h018.svg",
+      "detail": {
+        "summary": "Eighteenth-hole rooftop amphitheater with tiered perimeter walls, twin colonnades, and a champion green. Par 4 to 5, 1400 to 24000 triangles.",
+        "tier": "showcase",
+        "effort": "heavy",
+        "preview": "thumbs/slot-h018.svg",
+        "needs": [
+          "Blender 4.0+",
+          "Embedded glTF 2.0",
+          "Verified witness putt"
+        ]
+      },
+      "hole": null,
+      "geometry": null
+    }
+  ]
+}

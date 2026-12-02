@@ -1,0 +1,19 @@
+{
+  "name": "skyline-golf",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Skyline Rooftop Mini-Golf: a playable 3D Three.js course built hole by hole in Blender as verified Rung 1 glTF bundles.",
+  "scripts": {
+    "test": "node --test 'test/*.test.mjs' 'tools/desk-check/test/*.test.mjs'",
+    "check": "node tools/desk-check/local.mjs",
+    "items": "node tools/desk-check/make-items.mjs",
+    "thumbs": "node tools/make-thumbs.mjs",
+    "registry": "node tools/registry/build-holes-index.mjs --local",
+    "serve": "python3 -m http.server 8080"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "license": "Apache-2.0"
+}

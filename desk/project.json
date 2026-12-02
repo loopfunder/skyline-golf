@@ -1,0 +1,55 @@
+{
+  "slug": "skyline-golf",
+  "check_name": "desk-check",
+  "desk_bot_id": 363262555,
+  "capability_rung": 1,
+  "licence": "Apache-2.0 (code), CC0-1.0 or CC-BY-4.0 (holes)",
+  "note": "Rung 1 text-bundle 3D mini-golf course verified in the digest-pinned skyline-golf-sandbox container.",
+  "slots": [
+    {
+      "pattern": "^parts/(?<item>h(?:00[1-9]|01[0-8]))/(?<rel>.+)$",
+      "item_id": "{item}",
+      "kind": "bundle",
+      "max_bytes": 2097152,
+      "max_files": 2,
+      "description": "One Skyline Mini-Golf hole bundle under parts/h001/ through parts/h018/ containing only hole.gltf and hole.json (2 UTF-8 files, at most 2 MiB total). Format: docs/FORMAT.md."
+    }
+  ],
+  "sandbox": {
+    "image": "ghcr.io/loopfunder/skyline-golf-sandbox:v1@sha256:0000000000000000000000000000000000000000000000000000000000000000",
+    "stage": "golf-hole",
+    "timeout_seconds": 20,
+    "memory_mb": 512,
+    "cpus": 2,
+    "pids_limit": 64,
+    "max_output_bytes": 65536,
+    "max_verdict_bytes": 16384,
+    "tmpfs_mb": 64,
+    "command": [
+      "node",
+      "/work/base/tools/desk-check/sandbox-entry.mjs"
+    ]
+  },
+  "protected": [
+    "tools/**",
+    ".github/**",
+    "desk/**",
+    "tests/**",
+    "test/**",
+    "docs/**",
+    "src/**",
+    "vendor/**",
+    "thumbs/**",
+    "shots/**",
+    "index.html",
+    "parts/index.json",
+    "package.json",
+    "Dockerfile.sandbox",
+    "README.md",
+    "CONTRIBUTING.md",
+    "SECURITY.md",
+    "LICENSE",
+    "LICENSE-ASSETS",
+    ".gitignore"
+  ]
+}

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Skyline Rooftop Mini-Golf — Built hole by hole in Blender</title>
+  <link rel="stylesheet" href="src/desk-kit.css">
+  <link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+  <header class="sg-bar">
+    <div class="sg-brand">
+      <span class="sg-dot" aria-hidden="true"></span>
+      <div>
+        <h1>Skyline Rooftop Mini-Golf</h1>
+        <p id="sg-subtitle">A playable 3D course built hole by hole in Blender. Your name on the hole you built.</p>
+      </div>
+    </div>
+    <nav class="sg-actions" aria-label="Course actions">
+      <span id="sg-counts" class="sg-pill">Loading course</span>
+      <a class="sg-btn sg-btn--accent" href="https://loopfunder.com/help-build/skyline-golf" target="_blank" rel="noopener">Build a hole</a>
+    </nav>
+  </header>
+
+  <main class="sg-stage-wrap">
+    <div id="sg-canvas-host" class="sg-canvas-host" aria-label="3D mini-golf course viewport"></div>
+
+    <aside class="sg-hud sg-hud--top-left" aria-label="Current hole status">
+      <div class="sg-hud-eyebrow" id="sg-hole-eyebrow">Hole 1 · Par 2</div>
+      <h2 class="sg-hud-title" id="sg-hole-title">Terrace Straightaway</h2>
+      <p class="sg-hud-credit" id="sg-hole-credit">Built by ~skyline-seed</p>
+      <p class="sg-hud-note" id="sg-hole-note"></p>
+      <div class="sg-stats">
+        <div class="sg-stat"><span>Strokes</span><strong id="sg-strokes">0</strong></div>
+        <div class="sg-stat"><span>Par</span><strong id="sg-par">2</strong></div>
+        <div class="sg-stat"><span>Course</span><strong id="sg-total-score">0</strong></div>
+      </div>
+    </aside>
+
+    <aside class="sg-hud sg-hud--top-right" aria-label="Controls">
+      <div class="sg-ctrl-row">
+        <button type="button" id="sg-btn-reset" class="sg-chip">Reset ball</button>
+        <button type="button" id="sg-btn-camera" class="sg-chip">View: Follow</button>
+        <button type="button" id="sg-btn-demo" class="sg-chip">Watch witness shot</button>
+        <button type="button" id="sg-btn-mute" class="sg-chip">Sound: On</button>
+      </div>
+      <div class="sg-power-wrap" aria-label="Putt power">
+        <span>Drag from ball to aim and putt</span>
+        <div class="sg-power-track"><div id="sg-power-fill" class="sg-power-fill"></div></div>
+      </div>
+      <p id="sg-status" class="sg-status" role="status" aria-live="polite">Drag on the green to line up your first putt.</p>
+    </aside>
+
+    <div id="sg-banner" class="sg-banner" hidden>
+      <div class="sg-banner-card">
+        <p class="sg-banner-kicker" id="sg-banner-kicker">Hole complete</p>
+        <h3 id="sg-banner-title">Birdie</h3>
+        <p id="sg-banner-sub"></p>
+        <div class="sg-banner-actions">
+          <button type="button" id="sg-btn-replay" class="sg-btn">Play again</button>
+          <button type="button" id="sg-btn-next" class="sg-btn sg-btn--accent">Next hole</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <section class="sg-drawer" aria-label="Course scorecard and hole list">
+    <div class="sg-drawer-head">
+      <h2>Course holes</h2>
+      <p id="sg-drawer-meta">Click any built hole to play it, or claim an open slot on Loopfunder to add the next rooftop hole.</p>
+    </div>
+    <div id="sg-holes-strip" class="sg-holes-strip"></div>
+  </section>
+
+  <footer class="sg-foot">
+    <span>Every hole is a Blender glTF 2.0 bundle verified for geometry and deterministic physics solvability before merging.</span>
+    <a href="docs/FORMAT.md">Hole format</a>
+    <a href="CONTRIBUTING.md">Contributing</a>
+    <a href="LICENSE-ASSETS">Asset licences</a>
+  </footer>
+
+  <script type="module" src="src/app.js"></script>
+</body>
+</html>
