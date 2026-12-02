@@ -11,7 +11,11 @@
   "detail": {
     "summary": "Dual-lane fairway splitting around timber water-tower stilts before converging on the cup. Par 3 to 4, 800 to 14000 triangles.",
     "tier": "standard",
-    "effort": "standard",
+    "effort": {
+      "minutes": 35,
+      "model": "standard",
+      "why": "Multi-obstacle architectural rooftop hole with angled bank walls or twin lanes."
+    },
     "preview": "thumbs/slot-h009.svg",
     "needs": [
       "Blender 4.0+",

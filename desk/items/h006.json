@@ -11,7 +11,11 @@
   "detail": {
     "summary": "Soft L-shaped rooftop terrace lit by corner brass lanterns and a single central rebound bollard. Par 2 to 3, 400 to 8000 triangles.",
     "tier": "starter",
-    "effort": "light",
+    "effort": {
+      "minutes": 20,
+      "model": "light",
+      "why": "Single fairway layout with one or two obstacles and a verified witness putt."
+    },
     "preview": "thumbs/slot-h006.svg",
     "needs": [
       "Blender 4.0+",

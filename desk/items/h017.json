@@ -11,7 +11,11 @@
   "detail": {
     "summary": "Multi-chamber architectural pavilion offering both a safe par route and a risky bank-shot shortcut. Par 4 to 5, 1400 to 24000 triangles.",
     "tier": "showcase",
-    "effort": "heavy",
+    "effort": {
+      "minutes": 60,
+      "model": "heavy",
+      "why": "Landmark rooftop pavilion hole with layered architecture and multi-route play."
+    },
     "preview": "thumbs/slot-h017.svg",
     "needs": [
       "Blender 4.0+",

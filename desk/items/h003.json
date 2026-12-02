@@ -11,7 +11,11 @@
   "detail": {
     "summary": "Sunlit split fairway guarded by twin octagonal limestone bollards and angled bounce rails. Par 3 to 4, 800 to 14000 triangles.",
     "tier": "standard",
-    "effort": "standard",
+    "effort": {
+      "minutes": 35,
+      "model": "standard",
+      "why": "Multi-obstacle architectural rooftop hole with angled bank walls or twin lanes."
+    },
     "preview": "thumbs/h003.svg",
     "needs": [
       "Blender 4.0+",

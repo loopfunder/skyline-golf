@@ -11,7 +11,11 @@
   "detail": {
     "summary": "Octagonal atrium green with four angled corner reflectors and a central planter island. Par 3 to 4, 800 to 14000 triangles.",
     "tier": "standard",
-    "effort": "standard",
+    "effort": {
+      "minutes": 35,
+      "model": "standard",
+      "why": "Multi-obstacle architectural rooftop hole with angled bank walls or twin lanes."
+    },
     "preview": "thumbs/slot-h014.svg",
     "needs": [
       "Blender 4.0+",

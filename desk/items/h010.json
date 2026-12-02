@@ -11,7 +11,11 @@
   "detail": {
     "summary": "Wide stone courtyard studded with five staggered brass rebound bumpers. Par 3 to 4, 800 to 14000 triangles.",
     "tier": "standard",
-    "effort": "standard",
+    "effort": {
+      "minutes": 35,
+      "model": "standard",
+      "why": "Multi-obstacle architectural rooftop hole with angled bank walls or twin lanes."
+    },
     "preview": "thumbs/slot-h010.svg",
     "needs": [
       "Blender 4.0+",

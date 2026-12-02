@@ -42,7 +42,11 @@
       "detail": {
         "summary": "Clean timber-trimmed opening straightaway with a single copper center post and rooftop parapet planters. Par 2 to 3, 400 to 8000 triangles.",
         "tier": "starter",
-        "effort": "light",
+        "effort": {
+          "minutes": 20,
+          "model": "light",
+          "why": "Single fairway layout with one or two obstacles and a verified witness putt."
+        },
         "preview": "thumbs/h001.svg",
         "needs": [
           "Blender 4.0+",
@@ -166,7 +170,11 @@
       "detail": {
         "summary": "Right-hand rooftop dogleg framed by a terracotta brick archway and chamfered bank wall. Par 2 to 3, 400 to 8000 triangles.",
         "tier": "starter",
-        "effort": "light",
+        "effort": {
+          "minutes": 20,
+          "model": "light",
+          "why": "Single fairway layout with one or two obstacles and a verified witness putt."
+        },
         "preview": "thumbs/h002.svg",
         "needs": [
           "Blender 4.0+",
@@ -302,7 +310,11 @@
       "detail": {
         "summary": "Sunlit split fairway guarded by twin octagonal limestone bollards and angled bounce rails. Par 3 to 4, 800 to 14000 triangles.",
         "tier": "standard",
-        "effort": "standard",
+        "effort": {
+          "minutes": 35,
+          "model": "standard",
+          "why": "Multi-obstacle architectural rooftop hole with angled bank walls or twin lanes."
+        },
         "preview": "thumbs/h003.svg",
         "needs": [
           "Blender 4.0+",
@@ -448,7 +460,11 @@
       "detail": {
         "summary": "Angled chevron wall guiding bank shots past a recessed skylight frame toward a corner cup. Par 2 to 3, 400 to 8000 triangles.",
         "tier": "starter",
-        "effort": "light",
+        "effort": {
+          "minutes": 20,
+          "model": "light",
+          "why": "Single fairway layout with one or two obstacles and a verified witness putt."
+        },
         "preview": "thumbs/slot-h004.svg",
         "needs": [
           "Blender 4.0+",
@@ -473,7 +489,11 @@
       "detail": {
         "summary": "Slatted cedar pergola beams overhead with two staggered timber baffles down a long narrow lane. Par 2 to 3, 400 to 8000 triangles.",
         "tier": "starter",
-        "effort": "light",
+        "effort": {
+          "minutes": 20,
+          "model": "light",
+          "why": "Single fairway layout with one or two obstacles and a verified witness putt."
+        },
         "preview": "thumbs/slot-h005.svg",
         "needs": [
           "Blender 4.0+",
@@ -498,7 +518,11 @@
       "detail": {
         "summary": "Soft L-shaped rooftop terrace lit by corner brass lanterns and a single central rebound bollard. Par 2 to 3, 400 to 8000 triangles.",
         "tier": "starter",
-        "effort": "light",
+        "effort": {
+          "minutes": 20,
+          "model": "light",
+          "why": "Single fairway layout with one or two obstacles and a verified witness putt."
+        },
         "preview": "thumbs/slot-h006.svg",
         "needs": [
           "Blender 4.0+",
@@ -523,7 +547,11 @@
       "detail": {
         "summary": "S-bend fairway weaving cleanly between two warm brick rooftop chimney stacks. Par 2 to 3, 400 to 8000 triangles.",
         "tier": "starter",
-        "effort": "light",
+        "effort": {
+          "minutes": 20,
+          "model": "light",
+          "why": "Single fairway layout with one or two obstacles and a verified witness putt."
+        },
         "preview": "thumbs/slot-h007.svg",
         "needs": [
           "Blender 4.0+",
@@ -548,7 +576,11 @@
       "detail": {
         "summary": "Steel-framed conservatory arch opening onto a diamond putting green. Par 2 to 3, 400 to 8000 triangles.",
         "tier": "starter",
-        "effort": "light",
+        "effort": {
+          "minutes": 20,
+          "model": "light",
+          "why": "Single fairway layout with one or two obstacles and a verified witness putt."
+        },
         "preview": "thumbs/slot-h008.svg",
         "needs": [
           "Blender 4.0+",
@@ -573,7 +605,11 @@
       "detail": {
         "summary": "Dual-lane fairway splitting around timber water-tower stilts before converging on the cup. Par 3 to 4, 800 to 14000 triangles.",
         "tier": "standard",
-        "effort": "standard",
+        "effort": {
+          "minutes": 35,
+          "model": "standard",
+          "why": "Multi-obstacle architectural rooftop hole with angled bank walls or twin lanes."
+        },
         "preview": "thumbs/slot-h009.svg",
         "needs": [
           "Blender 4.0+",
@@ -598,7 +634,11 @@
       "detail": {
         "summary": "Wide stone courtyard studded with five staggered brass rebound bumpers. Par 3 to 4, 800 to 14000 triangles.",
         "tier": "standard",
-        "effort": "standard",
+        "effort": {
+          "minutes": 35,
+          "model": "standard",
+          "why": "Multi-obstacle architectural rooftop hole with angled bank walls or twin lanes."
+        },
         "preview": "thumbs/slot-h010.svg",
         "needs": [
           "Blender 4.0+",
@@ -623,7 +663,11 @@
       "detail": {
         "summary": "Double-hairpin switchback demanding two crisp bank shots off angled terracotta walls. Par 3 to 4, 800 to 14000 triangles.",
         "tier": "standard",
-        "effort": "standard",
+        "effort": {
+          "minutes": 35,
+          "model": "standard",
+          "why": "Multi-obstacle architectural rooftop hole with angled bank walls or twin lanes."
+        },
         "preview": "thumbs/slot-h011.svg",
         "needs": [
           "Blender 4.0+",
@@ -648,7 +692,11 @@
       "detail": {
         "summary": "Asymmetric balcony deck with a 45-degree marble backboard for one-bounce eagle lines. Par 3 to 4, 800 to 14000 triangles.",
         "tier": "standard",
-        "effort": "standard",
+        "effort": {
+          "minutes": 35,
+          "model": "standard",
+          "why": "Multi-obstacle architectural rooftop hole with angled bank walls or twin lanes."
+        },
         "preview": "thumbs/slot-h012.svg",
         "needs": [
           "Blender 4.0+",
@@ -673,7 +721,11 @@
       "detail": {
         "summary": "Tall stone clock archway framing a tight center slot with protective flanking bumpers. Par 3 to 4, 800 to 14000 triangles.",
         "tier": "standard",
-        "effort": "standard",
+        "effort": {
+          "minutes": 35,
+          "model": "standard",
+          "why": "Multi-obstacle architectural rooftop hole with angled bank walls or twin lanes."
+        },
         "preview": "thumbs/slot-h013.svg",
         "needs": [
           "Blender 4.0+",
@@ -698,7 +750,11 @@
       "detail": {
         "summary": "Octagonal atrium green with four angled corner reflectors and a central planter island. Par 3 to 4, 800 to 14000 triangles.",
         "tier": "standard",
-        "effort": "standard",
+        "effort": {
+          "minutes": 35,
+          "model": "standard",
+          "why": "Multi-obstacle architectural rooftop hole with angled bank walls or twin lanes."
+        },
         "preview": "thumbs/slot-h014.svg",
         "needs": [
           "Blender 4.0+",
@@ -723,7 +779,11 @@
       "detail": {
         "summary": "Elevated steel truss skybridge linking two rooftop decks with tight guardrail corridors. Par 3 to 5, 1400 to 24000 triangles.",
         "tier": "showcase",
-        "effort": "heavy",
+        "effort": {
+          "minutes": 60,
+          "model": "heavy",
+          "why": "Landmark rooftop pavilion hole with layered architecture and multi-route play."
+        },
         "preview": "thumbs/slot-h015.svg",
         "needs": [
           "Blender 4.0+",
@@ -748,7 +808,11 @@
       "detail": {
         "summary": "Curved brass-ribbed observatory pavilion wrapping a sweeping circular approach to the cup. Par 3 to 5, 1400 to 24000 triangles.",
         "tier": "showcase",
-        "effort": "heavy",
+        "effort": {
+          "minutes": 60,
+          "model": "heavy",
+          "why": "Landmark rooftop pavilion hole with layered architecture and multi-route play."
+        },
         "preview": "thumbs/slot-h016.svg",
         "needs": [
           "Blender 4.0+",
@@ -773,7 +837,11 @@
       "detail": {
         "summary": "Multi-chamber architectural pavilion offering both a safe par route and a risky bank-shot shortcut. Par 4 to 5, 1400 to 24000 triangles.",
         "tier": "showcase",
-        "effort": "heavy",
+        "effort": {
+          "minutes": 60,
+          "model": "heavy",
+          "why": "Landmark rooftop pavilion hole with layered architecture and multi-route play."
+        },
         "preview": "thumbs/slot-h017.svg",
         "needs": [
           "Blender 4.0+",
@@ -798,7 +866,11 @@
       "detail": {
         "summary": "Eighteenth-hole rooftop amphitheater with tiered perimeter walls, twin colonnades, and a champion green. Par 4 to 5, 1400 to 24000 triangles.",
         "tier": "showcase",
-        "effort": "heavy",
+        "effort": {
+          "minutes": 60,
+          "model": "heavy",
+          "why": "Landmark rooftop pavilion hole with layered architecture and multi-route play."
+        },
         "preview": "thumbs/slot-h018.svg",
         "needs": [
           "Blender 4.0+",

@@ -37,6 +37,12 @@ export const HOLES = [
 
 const TIER_POINTS = { starter: 20, standard: 40, showcase: 70 };
 
+const TIER_EFFORT = {
+  starter: { minutes: 20, model: 'light', why: 'Single fairway layout with one or two obstacles and a verified witness putt.' },
+  standard: { minutes: 35, model: 'standard', why: 'Multi-obstacle architectural rooftop hole with angled bank walls or twin lanes.' },
+  showcase: { minutes: 60, model: 'heavy', why: 'Landmark rooftop pavilion hole with layered architecture and multi-route play.' },
+};
+
 export function buildItemDoc(h, index) {
   const tri = TIER_TRIANGLE_RANGES[h.tier];
   const holeNum = index + 1;
@@ -69,7 +75,7 @@ export function buildItemDoc(h, index) {
     detail: {
       summary: `${h.theme} Par ${h.parRange[0]} to ${h.parRange[1]}, ${tri.min} to ${tri.max} triangles.`,
       tier: h.tier,
-      effort: h.effort,
+      effort: TIER_EFFORT[h.tier],
       preview: h.seed ? `thumbs/${h.id}.svg` : `thumbs/slot-${h.id}.svg`,
       needs: ['Blender 4.0+', 'Embedded glTF 2.0', 'Verified witness putt'],
     },
