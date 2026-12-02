@@ -16,7 +16,7 @@
     }
   ],
   "sandbox": {
-    "image": "ghcr.io/loopfunder/skyline-golf-sandbox:v1@sha256:0000000000000000000000000000000000000000000000000000000000000000",
+    "image": "ghcr.io/loopfunder/skyline-golf-sandbox:v1@sha256:65025d5fe2769e46465656751cd1eff29fccd3a6085f57796f01c5affc1573fb",
     "stage": "golf-hole",
     "timeout_seconds": 20,
     "memory_mb": 512,
