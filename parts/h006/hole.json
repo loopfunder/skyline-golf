@@ -1,0 +1,79 @@
+{
+  "title": "Copper Lantern Bend",
+  "note": "L-shaped terracotta and cedar rooftop dogleg banked by a 45-degree burnished copper deflector around a glowing courtyard lantern pier.",
+  "licence": "CC-BY-4.0",
+  "tool": "Blender",
+  "tool_version": "5.3.0",
+  "par": 3,
+  "tee": [
+    -0.8,
+    6.0
+  ],
+  "cup": [
+    4.0,
+    -3.2
+  ],
+  "walls": [
+    [
+      -2.8,
+      7.4,
+      2.2,
+      7.4
+    ],
+    [
+      2.2,
+      7.4,
+      2.2,
+      0.4
+    ],
+    [
+      2.2,
+      0.4,
+      5.6,
+      0.4
+    ],
+    [
+      5.6,
+      0.4,
+      5.6,
+      -5.4
+    ],
+    [
+      5.6,
+      -5.4,
+      -2.8,
+      -5.4
+    ],
+    [
+      -2.8,
+      -5.4,
+      -2.8,
+      7.4
+    ],
+    [
+      -2.8,
+      -3.0,
+      -0.4,
+      -5.4
+    ],
+    [
+      1.6,
+      -2.0,
+      2.6,
+      -2.0
+    ]
+  ],
+  "bumpers": [
+    [
+      0.0,
+      1.4,
+      0.42
+    ]
+  ],
+  "solution": [
+    {
+      "angle": -2.37365,
+      "power": 12.5
+    }
+  ]
+}
