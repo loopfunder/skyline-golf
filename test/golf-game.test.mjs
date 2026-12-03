@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { readdirSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
@@ -139,8 +139,17 @@ test('physics engine settles deterministically and rejects impossible direct wal
 test('registry builds complete 18-hole index and site obeys wording and safety rules', () => {
   const idx = buildIndexData(ROOT, { local: true });
   assert.equal(idx.counts.total, 18);
-  assert.equal(idx.counts.built, 3);
-  assert.equal(idx.counts.open, 15);
+  const installed = readdirSync(join(ROOT, 'parts'), { withFileTypes: true })
+    .filter(entry => entry.isDirectory())
+    .map(entry => entry.name)
+    .sort();
+  for (const id of installed) {
+    assert.ok(existsSync(join(ROOT, 'parts', id, 'hole.gltf')), id);
+    assert.ok(existsSync(join(ROOT, 'parts', id, 'hole.json')), id);
+  }
+  assert.deepEqual(idx.items.filter(item => item.built).map(item => item.id).sort(), installed);
+  assert.equal(idx.counts.built, installed.length);
+  assert.equal(idx.counts.open, idx.counts.total - installed.length);
 
   const html = readFileSync(join(ROOT, 'index.html'), 'utf8');
   assert.doesNotMatch(html, /https:\/\/(cdn|unpkg|jsdelivr|esm\.sh)/i);
