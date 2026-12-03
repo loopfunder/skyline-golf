@@ -398,3 +398,6 @@ html, body {
     min-height: 320px;
   }
 }
+
+.sg-hud-credit a { color: #fcd34d; text-decoration: underline; text-underline-offset: 2px; }
+.sg-hud-credit a:hover { color: #fef3c7; }
