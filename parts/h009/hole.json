@@ -1,0 +1,96 @@
+{
+  "title": "Water Tower Split",
+  "note": "Dual-lane rooftop fairway splitting around four cedar water-tower trestle stilts before converging on the north green.",
+  "licence": "CC-BY-4.0",
+  "tool": "Blender",
+  "tool_version": "5.3.0",
+  "par": 3,
+  "tee": [
+    0.0,
+    7.4
+  ],
+  "cup": [
+    0.0,
+    -7.0
+  ],
+  "walls": [
+    [
+      -4.0,
+      -8.6,
+      4.0,
+      -8.6
+    ],
+    [
+      4.0,
+      -8.6,
+      4.0,
+      8.6
+    ],
+    [
+      4.0,
+      8.6,
+      -4.0,
+      8.6
+    ],
+    [
+      -4.0,
+      8.6,
+      -4.0,
+      -8.6
+    ],
+    [
+      -1.3,
+      2.4,
+      1.3,
+      2.4
+    ],
+    [
+      1.3,
+      2.4,
+      1.3,
+      -2.2
+    ],
+    [
+      1.3,
+      -2.2,
+      -1.3,
+      -2.2
+    ],
+    [
+      -1.3,
+      -2.2,
+      -1.3,
+      2.4
+    ],
+    [
+      -4.0,
+      -6.2,
+      -1.6,
+      -8.6
+    ],
+    [
+      4.0,
+      -6.2,
+      1.6,
+      -8.6
+    ]
+  ],
+  "bumpers": [
+    [
+      -2.6,
+      0.2,
+      0.36
+    ],
+    [
+      2.6,
+      0.2,
+      0.36
+    ]
+  ],
+  "solution": [
+    {
+      "angle": -2.40855,
+      "power": 12.7
+    }
+  ]
+}
