@@ -1,0 +1,104 @@
+{
+  "title": "Grand Pavilion Labyrinth",
+  "note": "Multi-chamber limestone pavilion offering a clean lateral bank lane and dual bronze-ringed chambers around a central plinth.",
+  "licence": "CC-BY-4.0",
+  "tool": "Blender",
+  "tool_version": "5.3.0",
+  "par": 4,
+  "tee": [
+    -3.2,
+    8.4
+  ],
+  "cup": [
+    3.2,
+    -8.2
+  ],
+  "walls": [
+    [
+      -5.0,
+      -9.8,
+      5.0,
+      -9.8
+    ],
+    [
+      5.0,
+      -9.8,
+      5.0,
+      9.8
+    ],
+    [
+      5.0,
+      9.8,
+      -5.0,
+      9.8
+    ],
+    [
+      -5.0,
+      9.8,
+      -5.0,
+      -9.8
+    ],
+    [
+      -5.0,
+      3.4,
+      1.4,
+      3.4
+    ],
+    [
+      5.0,
+      -3.4,
+      -1.4,
+      -3.4
+    ],
+    [
+      -1.2,
+      0.0,
+      1.2,
+      0.0
+    ],
+    [
+      5.0,
+      7.6,
+      2.8,
+      9.8
+    ],
+    [
+      -5.0,
+      -7.6,
+      -2.8,
+      -9.8
+    ]
+  ],
+  "bumpers": [
+    [
+      3.1,
+      6.2,
+      0.42
+    ],
+    [
+      -3.1,
+      -6.2,
+      0.42
+    ],
+    [
+      0.0,
+      6.4,
+      0.36
+    ],
+    [
+      0.0,
+      -6.4,
+      0.36
+    ]
+  ],
+  "solution": [
+    {
+      "angle": 0.9163,
+      "power": 12.5
+    },
+    {
+      "angle": -1.85677,
+      "power": 9.0
+    }
+  ]
+}
