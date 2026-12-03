@@ -1,0 +1,84 @@
+{
+  "title": "Penthouse Balcony Ricochet",
+  "note": "Asymmetric stone penthouse balcony angled into a 45-degree marble backboard built for crisp ricochet approaches.",
+  "licence": "CC-BY-4.0",
+  "tool": "Blender",
+  "tool_version": "5.3.0",
+  "par": 3,
+  "tee": [
+    -3.2,
+    6.2
+  ],
+  "cup": [
+    4.0,
+    -4.4
+  ],
+  "walls": [
+    [
+      -5.2,
+      7.6,
+      -0.8,
+      7.6
+    ],
+    [
+      -0.8,
+      7.6,
+      -0.8,
+      0.6
+    ],
+    [
+      -0.8,
+      0.6,
+      5.8,
+      0.6
+    ],
+    [
+      5.8,
+      0.6,
+      5.8,
+      -6.4
+    ],
+    [
+      5.8,
+      -6.4,
+      -2.0,
+      -6.4
+    ],
+    [
+      -2.0,
+      -6.4,
+      -5.2,
+      -3.2
+    ],
+    [
+      -5.2,
+      -3.2,
+      -5.2,
+      7.6
+    ],
+    [
+      1.6,
+      -2.6,
+      3.2,
+      -2.6
+    ]
+  ],
+  "bumpers": [
+    [
+      -2.4,
+      -1.6,
+      0.4
+    ],
+    [
+      2.4,
+      -4.8,
+      0.36
+    ]
+  ],
+  "solution": [
+    {
+      "angle": -2.40855,
+      "power": 9.55
+    }
+  ]
+}
