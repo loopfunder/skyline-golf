@@ -54,7 +54,15 @@ async function init() {
       renderStrip();
       $('sg-banner-kicker').textContent = `Hole ${item.hole_number} complete`;
       $('sg-banner-title').textContent = scoreWord(currentStrokes, par);
-      $('sg-banner-sub').textContent = `Finished in ${currentStrokes} stroke${currentStrokes === 1 ? '' : 's'} (Par ${par}). Hole built by ${item.builder}.`;
+      const bannerSub = $('sg-banner-sub');
+      bannerSub.textContent = '';
+      bannerSub.append(document.createTextNode(`Finished in ${currentStrokes} stroke${currentStrokes === 1 ? '' : 's'} (Par ${par}). Hole built by `));
+      const bLink = document.createElement('a');
+      bLink.href = `https://loopfunder.com/help-build/skyline-golf/by/${encodeURIComponent(item.builder)}`;
+      bLink.target = '_blank';
+      bLink.rel = 'noopener noreferrer';
+      bLink.textContent = item.builder;
+      bannerSub.append(bLink, document.createTextNode('.'));
       $('sg-banner').hidden = false;
       $('sg-status').textContent = `Sunk in ${currentStrokes} stroke${currentStrokes === 1 ? '' : 's'}.`;
     },
@@ -80,7 +88,15 @@ async function init() {
     const item = builtHoles[idx];
     $('sg-hole-eyebrow').textContent = `Hole ${item.hole_number} · Par ${item.hole.par}`;
     $('sg-hole-title').textContent = item.hole.title;
-    $('sg-hole-credit').textContent = `Built by ${item.builder} · ${item.hole.licence}`;
+    const creditEl = $('sg-hole-credit');
+    creditEl.textContent = '';
+    creditEl.append(document.createTextNode('Built by '));
+    const cLink = document.createElement('a');
+    cLink.href = `https://loopfunder.com/help-build/skyline-golf/by/${encodeURIComponent(item.builder)}`;
+    cLink.target = '_blank';
+    cLink.rel = 'noopener noreferrer';
+    cLink.textContent = item.builder;
+    creditEl.append(cLink, document.createTextNode(` · ${item.hole.licence}`));
     $('sg-hole-note').textContent = item.hole.note;
     updateScoreHud();
     renderStrip();
