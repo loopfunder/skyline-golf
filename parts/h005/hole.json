@@ -1,0 +1,79 @@
+{
+  "title": "Cedar Pergola Alley",
+  "note": "Slatted western red cedar pergola colonnade casting golden-hour shadows across a narrow rooftop alley with two staggered timber baffles.",
+  "licence": "CC-BY-4.0",
+  "tool": "Blender",
+  "tool_version": "5.3.0",
+  "par": 3,
+  "tee": [
+    0,
+    8.2
+  ],
+  "cup": [
+    0,
+    -8.2
+  ],
+  "walls": [
+    [
+      -2.4,
+      -10,
+      2.4,
+      -10
+    ],
+    [
+      2.4,
+      -10,
+      2.4,
+      10
+    ],
+    [
+      2.4,
+      10,
+      -2.4,
+      10
+    ],
+    [
+      -2.4,
+      10,
+      -2.4,
+      -10
+    ],
+    [
+      -2.4,
+      -8.3,
+      -1.1,
+      -10
+    ],
+    [
+      2.4,
+      -8.3,
+      1.1,
+      -10
+    ],
+    [
+      -2.4,
+      2.8,
+      0.55,
+      2.2
+    ],
+    [
+      2.4,
+      -2.4,
+      -0.55,
+      -3
+    ]
+  ],
+  "bumpers": [
+    [
+      -1.1,
+      -5.7,
+      0.34
+    ]
+  ],
+  "solution": [
+    {
+      "angle": -1.0472,
+      "power": 11.184
+    }
+  ]
+}
