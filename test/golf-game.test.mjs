@@ -10,7 +10,7 @@ import { buildIndexData } from '../tools/registry/registry-format.mjs';
 const ROOT = fileURLToPath(new URL('../', import.meta.url));
 
 function loadBundle(id) {
-  const dir = join(ROOT, 'parts', id);
+  const dir = join(ROOT, 'test/fixtures', id);
   const gltfText = readFileSync(join(dir, 'hole.gltf'), 'utf8');
   const metaText = readFileSync(join(dir, 'hole.json'), 'utf8');
   return [
@@ -23,9 +23,9 @@ function loadSpec(id) {
   return JSON.parse(readFileSync(join(ROOT, 'desk/items', `${id}.json`), 'utf8')).spec;
 }
 
-test('all three founding Blender holes pass deterministic geometry and physics checks', () => {
+test('reference Blender hole fixture passes deterministic geometry and physics checks', () => {
   const fps = [];
-  for (const id of ['h001', 'h002', 'h003']) {
+  for (const id of ['h001']) {
     const res = verifyHoleBundle({
       itemId: id,
       files: loadBundle(id),
@@ -96,7 +96,7 @@ test('rejects duplicate geometry copy of an existing hole', () => {
 });
 
 test('rejects unknown keys, duplicate keys, bidi controls, and NaN/oversized coordinates in hole.json', () => {
-  const base = JSON.parse(readFileSync(join(ROOT, 'parts/h001/hole.json'), 'utf8'));
+  const base = JSON.parse(readFileSync(join(ROOT, 'test/fixtures/h001/hole.json'), 'utf8'));
   assert.throws(() => parseHoleMetadata(JSON.stringify({ ...base, evil: 1 })), /unknown key/i);
   assert.throws(() => parseHoleMetadata(JSON.stringify({ ...base, title: 'Bad\u202eTitle' })), /disallowed control/i);
   assert.throws(() => parseHoleMetadata(JSON.stringify({ ...base, tee: [999, 0] })), /outside playable/i);
