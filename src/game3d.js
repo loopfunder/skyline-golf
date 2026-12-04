@@ -1,6 +1,8 @@
 // Interactive Three.js 3D viewport + drag-to-aim putting controller for Skyline Rooftop Mini-Golf.
 import * as THREE from '../vendor/three.mjs';
-import { loadPartModel } from './gltf-loader.js';
+import { applyModelTextures, disposeModel, loadPartModel, modelTextureBytes } from './gltf-loader.js';
+import { detectBrowserDevice, renderCaps } from './gpu-budget.js';
+import { overheadHeight } from './camera-fit.js';
 import {
   BALL_RADIUS,
   FIXED_DT,
@@ -181,12 +183,13 @@ export function createGolfGame3D({ host, audio, onStroke, onSink, onStatus, onPo
   const camera = new THREE.PerspectiveCamera(46, Math.max(1, host.clientWidth) / Math.max(1, host.clientHeight), 0.1, 220);
   camera.position.set(0, 10.5, 14.5);
 
+  const caps = renderCaps(detectBrowserDevice());
   const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.setPixelRatio(caps.pixelRatio);
   renderer.setSize(Math.max(1, host.clientWidth), Math.max(1, host.clientHeight));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.shadowMap.enabled = true;
-  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.shadowMap.type = THREE.PCFShadowMap;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.08;
   host.appendChild(renderer.domElement);
@@ -202,7 +205,7 @@ export function createGolfGame3D({ host, audio, onStroke, onSink, onStatus, onPo
   const sun = new THREE.DirectionalLight('#ffe6bc', 2.45);
   sun.position.set(17, 21, 12);
   sun.castShadow = true;
-  sun.shadow.mapSize.set(2048, 2048);
+  sun.shadow.mapSize.set(caps.shadowMapSize, caps.shadowMapSize);
   sun.shadow.camera.near = 4;
   sun.shadow.camera.far = 62;
   sun.shadow.camera.left = -15;
@@ -211,7 +214,7 @@ export function createGolfGame3D({ host, audio, onStroke, onSink, onStatus, onPo
   sun.shadow.camera.bottom = -15;
   sun.shadow.bias = -0.0003;
   sun.shadow.normalBias = 0.025;
-  sun.shadow.radius = 2.5;
+  sun.shadow.radius = caps.softShadows ? 2.5 : 1;
   scene.add(sun);
 
   const rimLight = new THREE.DirectionalLight('#8ec0f2', 0.55);
@@ -311,6 +314,24 @@ export function createGolfGame3D({ host, audio, onStroke, onSink, onStatus, onPo
   // Active hole container
   let holeGroup = new THREE.Group();
   scene.add(holeGroup);
+  // One hole is on the GPU at a time: the previous one is disposed before the next loads.
+  let holeModel = null;
+  let holeLoad = 0;
+  const holeBox = new THREE.Box3();
+  const holeSize = new THREE.Vector3();
+  const holeMid = new THREE.Vector3();
+  let holeMeasured = false;
+  const maxAnisotropy = Math.min(caps.maxAnisotropy, renderer.capabilities.getMaxAnisotropy());
+  if (typeof window !== 'undefined') {
+    window.__gpuBudget = () => ({
+      tier: caps.tier,
+      pieces: holeModel ? 1 : 0,
+      full: holeModel && modelTextureBytes(holeModel) > 0 ? 1 : 0,
+      textureBytes: holeModel ? modelTextureBytes(holeModel) : 0,
+      textureBudgetBytes: caps.textureBudgetBytes,
+      maxTextureDim: caps.maxTextureDim,
+    });
+  }
 
   // Golf ball + soft ground contact shadow
   const ballGeo = new THREE.SphereGeometry(BALL_RADIUS, 24, 18);
@@ -506,15 +527,12 @@ export function createGolfGame3D({ host, audio, onStroke, onSink, onStatus, onPo
     aimGroup.visible = false;
     onPower?.(0);
 
-    // Clear previous hole mesh
+    // Free the previous hole (geometry, materials and textures) before the next one loads
+    const load = ++holeLoad;
     scene.remove(holeGroup);
-    holeGroup.traverse((obj) => {
-      if (obj.isMesh) {
-        obj.geometry?.dispose();
-        if (Array.isArray(obj.material)) obj.material.forEach((m) => m.dispose());
-        else obj.material?.dispose();
-      }
-    });
+    if (holeModel) disposeModel(holeModel);
+    holeModel = null;
+    holeMeasured = false;
     holeGroup = new THREE.Group();
     scene.add(holeGroup);
 
@@ -522,14 +540,29 @@ export function createGolfGame3D({ host, audio, onStroke, onSink, onStatus, onPo
     placeBall(currentHole.tee[0], currentHole.tee[1]);
     orbitAngle = Math.atan2(currentHole.tee[0] - currentHole.cup[0], currentHole.tee[1] - currentHole.cup[1]);
 
-    const loaded = await loadPartModel(currentHole.gltfUrl);
+    // merged to one mesh per material: a hole is static, and this cuts its draw calls
+    const loaded = await loadPartModel(item.hole.gltfUrl, { merge: true });
+    if (load !== holeLoad) {
+      // another hole was picked while this one was downloading
+      disposeModel(loaded);
+      return;
+    }
     loaded.traverse((obj) => {
       if (obj.isMesh) {
         obj.castShadow = true;
         obj.receiveShadow = true;
       }
     });
+    holeModel = loaded;
     holeGroup.add(loaded);
+    holeBox.setFromObject(loaded);
+    if (!holeBox.isEmpty()) {
+      holeBox.getSize(holeSize);
+      holeBox.getCenter(holeMid);
+      holeMeasured = true;
+    }
+    applyModelTextures(loaded, { maxDim: caps.maxTextureDim, anisotropy: maxAnisotropy })
+      .catch((err) => console.warn('Hole textures unavailable:', err?.message ?? err));
     onStatus?.('Drag backward from the ball to aim and release to putt.');
   }
 
@@ -615,8 +648,15 @@ export function createGolfGame3D({ host, audio, onStroke, onSink, onStatus, onPo
       if (cameraMode === 'overhead') {
         const mx = (currentHole.tee[0] + currentHole.cup[0]) * 0.5;
         const mz = (currentHole.tee[1] + currentHole.cup[1]) * 0.5;
-        target.set(mx, 0, mz);
-        desiredPos.set(mx, 21.5, mz + 3.2);
+        if (holeMeasured) {
+          // frame the whole course, whatever the canvas shape
+          const y = overheadHeight(holeSize.x, holeSize.z + 3.2, camera.aspect, camera.fov);
+          target.set(holeMid.x, 0, holeMid.z);
+          desiredPos.set(holeMid.x, y, holeMid.z + y * 0.15);
+        } else {
+          target.set(mx, 0, mz);
+          desiredPos.set(mx, 21.5, mz + 3.2);
+        }
       } else if (cameraMode === 'orbit') {
         const mx = (currentHole.tee[0] + currentHole.cup[0]) * 0.5;
         const mz = (currentHole.tee[1] + currentHole.cup[1]) * 0.5;
