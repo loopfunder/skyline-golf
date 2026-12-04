@@ -100,7 +100,7 @@ html, body {
   height: min(72vh, 680px);
   min-height: 460px;
   overflow: hidden;
-  background: radial-gradient(circle at 50% 25%, #273e5a 0%, #111926 70%, #0b1018 100%);
+  background: linear-gradient(180deg, #356ba8 0%, #80add6 54%, #ecd0ad 100%);
 }
 
 .sg-canvas-host {

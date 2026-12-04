@@ -10,76 +10,335 @@ import {
   stepBall,
 } from './golf-physics.mjs';
 
+function buildSkylineEnvironment(renderer) {
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  const envScene = new THREE.Scene();
+  envScene.background = new THREE.Color(0x5b89b8);
+
+  // Sky zenith dome gradient via stacked hemisphere bands for rich golden-afternoon IBL
+  const skyDome = new THREE.Mesh(
+    new THREE.SphereGeometry(28, 24, 16),
+    new THREE.ShaderMaterial({
+      uniforms: {
+        uZenith: { value: new THREE.Color(0x2e64a6) },
+        uMidSky: { value: new THREE.Color(0x88b4dc) },
+        uHorizon: { value: new THREE.Color(0xf8cfa0) },
+        uGround: { value: new THREE.Color(0x4b535e) },
+      },
+      vertexShader: `
+        varying vec3 vDir;
+        void main() {
+          vDir = normalize(position);
+          gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+        }
+      `,
+      fragmentShader: `
+        uniform vec3 uZenith;
+        uniform vec3 uMidSky;
+        uniform vec3 uHorizon;
+        uniform vec3 uGround;
+        varying vec3 vDir;
+        void main() {
+          float y = vDir.y;
+          vec3 col;
+          if (y >= 0.0) {
+            vec3 low = mix(uHorizon, uMidSky, smoothstep(0.0, 0.32, y));
+            col = mix(low, uZenith, smoothstep(0.28, 0.9, y));
+          } else {
+            col = mix(uHorizon * 0.72, uGround, smoothstep(0.0, 0.45, -y));
+          }
+          gl_FragColor = vec4(col, 1.0);
+        }
+      `,
+      side: THREE.BackSide,
+    }),
+  );
+  envScene.add(skyDome);
+
+  // Warm golden-afternoon solar disc + soft halo for crisp glossy specular reflections
+  const sunDisc = new THREE.Mesh(
+    new THREE.SphereGeometry(2.2, 16, 12),
+    new THREE.MeshBasicMaterial({ color: new THREE.Color().setRGB(6.2, 4.9, 3.2) }),
+  );
+  sunDisc.position.set(14, 13, 10);
+  envScene.add(sunDisc);
+
+  const cloudFill = new THREE.Mesh(
+    new THREE.PlaneGeometry(24, 9),
+    new THREE.MeshBasicMaterial({ color: new THREE.Color().setRGB(1.85, 1.65, 1.4), side: THREE.DoubleSide }),
+  );
+  cloudFill.position.set(-14, 8, -10);
+  cloudFill.lookAt(0, 0, 0);
+  envScene.add(cloudFill);
+
+  const rt = pmrem.fromScene(envScene, 0.04);
+  envScene.traverse((obj) => {
+    if (obj.isMesh) {
+      obj.geometry?.dispose();
+      obj.material?.dispose();
+    }
+  });
+  pmrem.dispose();
+  return rt;
+}
+
+function createSkyDome(sunDir) {
+  return new THREE.Mesh(
+    new THREE.SphereGeometry(165, 32, 24),
+    new THREE.ShaderMaterial({
+      uniforms: {
+        uSunDir: { value: sunDir.clone().normalize() },
+        uZenith: { value: new THREE.Color('#356ba8') },
+        uMidSky: { value: new THREE.Color('#80add6') },
+        uHorizon: { value: new THREE.Color('#ecd0ad') },
+        uBelow: { value: new THREE.Color('#2d3e52') },
+        uSunGlow: { value: new THREE.Color('#ffdfa4') },
+      },
+      vertexShader: `
+        varying vec3 vWorldDir;
+        void main() {
+          vWorldDir = normalize(position);
+          gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+        }
+      `,
+      fragmentShader: `
+        uniform vec3 uSunDir;
+        uniform vec3 uZenith;
+        uniform vec3 uMidSky;
+        uniform vec3 uHorizon;
+        uniform vec3 uBelow;
+        uniform vec3 uSunGlow;
+        varying vec3 vWorldDir;
+        void main() {
+          vec3 d = normalize(vWorldDir);
+          float y = d.y;
+          vec3 col;
+          if (y >= 0.0) {
+            vec3 lower = mix(uHorizon, uMidSky, smoothstep(0.0, 0.34, y));
+            col = mix(lower, uZenith, smoothstep(0.24, 0.88, y));
+          } else {
+            col = mix(uHorizon * 0.72, uBelow, smoothstep(0.0, 0.38, -y));
+          }
+          float sunAmt = max(dot(d, uSunDir), 0.0);
+          col += uSunGlow * (pow(sunAmt, 10.0) * 0.28 + pow(sunAmt, 96.0) * 0.72);
+          gl_FragColor = vec4(col, 1.0);
+        }
+      `,
+      side: THREE.BackSide,
+      depthWrite: false,
+    }),
+  );
+}
+
+function createContactShadowTexture() {
+  if (typeof document === 'undefined') return null;
+  const c = document.createElement('canvas');
+  c.width = 64;
+  c.height = 64;
+  const ctx = c.getContext('2d');
+  if (!ctx) return null;
+  const g = ctx.createRadialGradient(32, 32, 2, 32, 32, 30);
+  g.addColorStop(0.0, 'rgba(12, 20, 26, 0.56)');
+  g.addColorStop(0.45, 'rgba(12, 20, 26, 0.28)');
+  g.addColorStop(1.0, 'rgba(12, 20, 26, 0.0)');
+  ctx.fillStyle = g;
+  ctx.fillRect(0, 0, 64, 64);
+  return new THREE.CanvasTexture(c);
+}
+
+function createFacadeTexture() {
+  if (typeof document === 'undefined') return null;
+  const c = document.createElement('canvas');
+  c.width = 128;
+  c.height = 256;
+  const ctx = c.getContext('2d');
+  if (!ctx) return null;
+  ctx.fillStyle = '#3f5166';
+  ctx.fillRect(0, 0, 128, 256);
+  for (let row = 0; row < 28; row++) {
+    const y = 6 + row * 9;
+    ctx.fillStyle = row % 4 === 0 ? 'rgba(24, 34, 48, 0.55)' : 'rgba(195, 212, 228, 0.18)';
+    ctx.fillRect(6, y, 116, 4);
+    for (let col = 0; col < 6; col++) {
+      if ((row * 7 + col * 11) % 9 === 0) {
+        ctx.fillStyle = 'rgba(255, 222, 162, 0.42)';
+        ctx.fillRect(10 + col * 19, y, 13, 4);
+      }
+    }
+  }
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.wrapS = THREE.RepeatWrapping;
+  tex.wrapT = THREE.RepeatWrapping;
+  return tex;
+}
+
 export function createGolfGame3D({ host, audio, onStroke, onSink, onStatus, onPower }) {
   const scene = new THREE.Scene();
-  scene.background = new THREE.Color('#19283b');
-  scene.fog = new THREE.Fog('#19283b', 28, 86);
+  scene.background = new THREE.Color('#c8baa8');
+  scene.fog = new THREE.Fog('#d9c7b2', 42, 146);
 
-  const camera = new THREE.PerspectiveCamera(46, Math.max(1, host.clientWidth) / Math.max(1, host.clientHeight), 0.1, 180);
+  const camera = new THREE.PerspectiveCamera(46, Math.max(1, host.clientWidth) / Math.max(1, host.clientHeight), 0.1, 220);
   camera.position.set(0, 10.5, 14.5);
 
   const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
   renderer.setSize(Math.max(1, host.clientWidth), Math.max(1, host.clientHeight));
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.12;
+  renderer.toneMappingExposure = 1.08;
   host.appendChild(renderer.domElement);
 
-  // Golden-hour rooftop lighting
-  const hemi = new THREE.HemisphereLight('#ffdca8', '#253954', 0.85);
+  const envRT = buildSkylineEnvironment(renderer);
+  scene.environment = envRT.texture;
+  scene.environmentIntensity = 0.85;
+
+  // Golden-afternoon rooftop sunlight + cool sky hemisphere fill + sky rim
+  const hemi = new THREE.HemisphereLight('#b8dbfa', '#4f473e', 0.78);
   scene.add(hemi);
 
-  const sun = new THREE.DirectionalLight('#fff0d2', 1.65);
-  sun.position.set(14, 24, 11);
+  const sun = new THREE.DirectionalLight('#ffe6bc', 2.45);
+  sun.position.set(17, 21, 12);
   sun.castShadow = true;
-  sun.shadow.mapSize.set(1024, 1024);
-  sun.shadow.camera.near = 2;
-  sun.shadow.camera.far = 65;
-  sun.shadow.camera.left = -16;
-  sun.shadow.camera.right = 16;
-  sun.shadow.camera.top = 16;
-  sun.shadow.camera.bottom = -16;
+  sun.shadow.mapSize.set(2048, 2048);
+  sun.shadow.camera.near = 4;
+  sun.shadow.camera.far = 62;
+  sun.shadow.camera.left = -15;
+  sun.shadow.camera.right = 15;
+  sun.shadow.camera.top = 15;
+  sun.shadow.camera.bottom = -15;
+  sun.shadow.bias = -0.0003;
+  sun.shadow.normalBias = 0.025;
+  sun.shadow.radius = 2.5;
   scene.add(sun);
 
-  const rimLight = new THREE.DirectionalLight('#7bb3e8', 0.55);
-  rimLight.position.set(-16, 10, -14);
+  const rimLight = new THREE.DirectionalLight('#8ec0f2', 0.55);
+  rimLight.position.set(-16, 11, -14);
   scene.add(rimLight);
 
-  // Surrounding distant twilight skyline silhouettes so the rooftop feels suspended above a city
+  // Golden-afternoon sky dome backdrop
+  const skyDome = createSkyDome(sun.position);
+  scene.add(skyDome);
+
+  // Layered distant city skyline silhouettes perched around the rooftop terrace
   const skylineGroup = new THREE.Group();
-  const towerMat = new THREE.MeshStandardMaterial({ color: '#132030', roughness: 0.9, metalness: 0.1 });
-  const winMat = new THREE.MeshBasicMaterial({ color: '#f5cb7a' });
-  const ring = 26;
-  for (let i = 0; i < ring; i++) {
-    const a = (i / ring) * Math.PI * 2;
-    const dist = 26 + (i % 4) * 5.5;
-    const h = 10 + ((i * 7) % 18);
-    const w = 3.2 + (i % 3) * 1.4;
-    const d = 3.2 + ((i + 1) % 3) * 1.2;
-    const mesh = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), towerMat);
-    mesh.position.set(Math.cos(a) * dist, h * 0.5 - 16, Math.sin(a) * dist);
+  const facadeTex = createFacadeTexture();
+  const midTowerMat = new THREE.MeshStandardMaterial({
+    color: '#5a6a7d',
+    map: facadeTex,
+    roughness: 0.72,
+    metalness: 0.18,
+    envMapIntensity: 0.85,
+  });
+  const farTowerMat = new THREE.MeshStandardMaterial({
+    color: '#6b7a8c',
+    roughness: 0.88,
+    metalness: 0.08,
+    envMapIntensity: 0.5,
+  });
+  const crownMat = new THREE.MeshStandardMaterial({
+    color: '#8f98a3',
+    roughness: 0.52,
+    metalness: 0.35,
+  });
+  const warmBeaconMat = new THREE.MeshBasicMaterial({ color: '#ffe1a8' });
+
+  // Inner mid-distance towers with architectural setbacks & rooftop mechanical crowns
+  const innerRing = 28;
+  for (let i = 0; i < innerRing; i++) {
+    const a = (i / innerRing) * Math.PI * 2 + 0.08;
+    const dist = 32 + (i % 4) * 6.5;
+    const h = 16 + ((i * 11) % 24);
+    const w = 4.2 + (i % 3) * 1.9;
+    const d = 4.0 + ((i + 1) % 3) * 1.6;
+    const baseY = -28;
+    const mesh = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), midTowerMat);
+    mesh.position.set(Math.cos(a) * dist, baseY + h * 0.5, Math.sin(a) * dist);
+    mesh.rotation.y = -a + ((i % 3) - 1) * 0.14;
     skylineGroup.add(mesh);
+
     if (i % 2 === 0) {
-      const beacon = new THREE.Mesh(new THREE.BoxGeometry(w * 0.5, 0.25, d * 0.5), winMat);
-      beacon.position.set(mesh.position.x, mesh.position.y + h * 0.5 + 0.15, mesh.position.z);
-      skylineGroup.add(beacon);
+      const tierH = 2.6 + (i % 4) * 1.4;
+      const crown = new THREE.Mesh(new THREE.BoxGeometry(w * 0.64, tierH, d * 0.64), crownMat);
+      crown.position.set(mesh.position.x, baseY + h + tierH * 0.5, mesh.position.z);
+      crown.rotation.y = mesh.rotation.y;
+      skylineGroup.add(crown);
+      if (i % 4 === 0) {
+        const spire = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.16, 4.8, 8), crownMat);
+        spire.position.set(mesh.position.x, baseY + h + tierH + 2.4, mesh.position.z);
+        skylineGroup.add(spire);
+        const beacon = new THREE.Mesh(new THREE.SphereGeometry(0.18, 8, 8), warmBeaconMat);
+        beacon.position.set(mesh.position.x, baseY + h + tierH + 4.9, mesh.position.z);
+        skylineGroup.add(beacon);
+      }
     }
   }
+
+  // Far metropolitan horizon silhouette fading into the golden-afternoon haze
+  const outerRing = 42;
+  for (let i = 0; i < outerRing; i++) {
+    const a = (i / outerRing) * Math.PI * 2 + 0.04;
+    const dist = 66 + (i % 5) * 9.0;
+    const h = 22 + ((i * 17) % 34);
+    const w = 5.5 + (i % 4) * 2.4;
+    const d = 5.2 + ((i + 2) % 3) * 2.1;
+    const mesh = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), farTowerMat);
+    mesh.position.set(Math.cos(a) * dist, -34 + h * 0.5, Math.sin(a) * dist);
+    mesh.rotation.y = -a;
+    skylineGroup.add(mesh);
+  }
   scene.add(skylineGroup);
+
+  // Subtle architectural concrete rooftop tower structure beneath the playing deck
+  const roofUnderSlab = new THREE.Mesh(
+    new THREE.BoxGeometry(15.2, 22, 18.8),
+    new THREE.MeshStandardMaterial({ color: '#4c545e', roughness: 0.86, metalness: 0.08 }),
+  );
+  roofUnderSlab.position.set(0, -11.35, 0);
+  roofUnderSlab.receiveShadow = true;
+  scene.add(roofUnderSlab);
+
+  const roofCoping = new THREE.Mesh(
+    new THREE.BoxGeometry(15.8, 0.42, 19.4),
+    new THREE.MeshStandardMaterial({ color: '#787e85', roughness: 0.72, metalness: 0.12 }),
+  );
+  roofCoping.position.set(0, -0.45, 0);
+  roofCoping.receiveShadow = true;
+  scene.add(roofCoping);
 
   // Active hole container
   let holeGroup = new THREE.Group();
   scene.add(holeGroup);
 
-  // Golf ball
-  const ballGeo = new THREE.SphereGeometry(BALL_RADIUS, 20, 16);
-  const ballMat = new THREE.MeshStandardMaterial({ color: '#fcfaf5', roughness: 0.26, metalness: 0.05 });
+  // Golf ball + soft ground contact shadow
+  const ballGeo = new THREE.SphereGeometry(BALL_RADIUS, 24, 18);
+  const ballMat = new THREE.MeshStandardMaterial({
+    color: '#fdfbf7',
+    roughness: 0.22,
+    metalness: 0.04,
+    envMapIntensity: 1.15,
+  });
   const ballMesh = new THREE.Mesh(ballGeo, ballMat);
   ballMesh.castShadow = true;
   ballMesh.receiveShadow = true;
   scene.add(ballMesh);
+
+  const contactShadowTex = createContactShadowTexture();
+  const ballContactShadow = new THREE.Mesh(
+    new THREE.CircleGeometry(BALL_RADIUS * 1.9, 24),
+    new THREE.MeshBasicMaterial({
+      color: 0xffffff,
+      map: contactShadowTex,
+      transparent: true,
+      opacity: contactShadowTex ? 0.85 : 0.35,
+      depthWrite: false,
+    }),
+  );
+  ballContactShadow.rotation.x = -Math.PI / 2;
+  ballContactShadow.position.set(0, 0.008, 0);
+  scene.add(ballContactShadow);
 
   // Aiming arrow + trajectory preview line
   const aimGroup = new THREE.Group();
@@ -143,6 +402,8 @@ export function createGolfGame3D({ host, audio, onStroke, onSink, onStatus, onPo
     ballMesh.position.set(x, BALL_RADIUS, z);
     ballMesh.scale.set(1, 1, 1);
     ballMesh.visible = true;
+    ballContactShadow.position.set(x, 0.008, z);
+    ballContactShadow.visible = true;
   }
 
   function updateAimVisual() {
@@ -327,6 +588,7 @@ export function createGolfGame3D({ host, audio, onStroke, onSink, onStatus, onPo
         if (next.sunk) {
           ballMesh.position.set(currentHole.cup[0], BALL_RADIUS * 0.25, currentHole.cup[1]);
           ballMesh.scale.set(0.75, 0.75, 0.75);
+          ballContactShadow.visible = false;
           audio?.playCupSink();
           demoQueue = [];
           onSink?.();
@@ -335,6 +597,7 @@ export function createGolfGame3D({ host, audio, onStroke, onSink, onStatus, onPo
       }
       if (!ball.sunk) {
         ballMesh.position.set(ball.x, BALL_RADIUS, ball.z);
+        ballContactShadow.position.set(ball.x, 0.008, ball.z);
       }
       if (!ball.moving && !ball.sunk && demoQueue.length > 0 && demoTimer === null) {
         const nextShot = demoQueue.shift();
