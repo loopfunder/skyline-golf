@@ -1,0 +1,85 @@
+{
+  "title": "Copper Lantern Bend",
+  "note": "Soft L-shaped rooftop terrace framed by six corner brass-and-copper lanterns, a patinated copper arch, and a central rebound bollard.",
+  "licence": "CC-BY-4.0",
+  "tool": "Blender",
+  "tool_version": "5.3.0",
+  "par": 3,
+  "tee": [
+    -3,
+    5.8
+  ],
+  "cup": [
+    4,
+    -4.3
+  ],
+  "walls": [
+    [
+      -5.4,
+      7.6,
+      -0.6,
+      7.6
+    ],
+    [
+      -0.6,
+      7.6,
+      -0.6,
+      -0.6
+    ],
+    [
+      -0.6,
+      -0.6,
+      0.6,
+      -1.8
+    ],
+    [
+      0.6,
+      -1.8,
+      5.8,
+      -1.8
+    ],
+    [
+      5.8,
+      -1.8,
+      5.8,
+      -6.8
+    ],
+    [
+      5.8,
+      -6.8,
+      -2.6,
+      -6.8
+    ],
+    [
+      -2.6,
+      -6.8,
+      -5.4,
+      -4
+    ],
+    [
+      -5.4,
+      -4,
+      -5.4,
+      7.6
+    ],
+    [
+      4.5,
+      -6.8,
+      5.8,
+      -5.5
+    ]
+  ],
+  "bumpers": [
+    [
+      -2.3,
+      -3.7,
+      0.5
+    ]
+  ],
+  "solution": [
+    {
+      "angle": -1.26474,
+      "power": 12
+    }
+  ]
+}
