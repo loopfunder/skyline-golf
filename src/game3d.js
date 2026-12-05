@@ -12,6 +12,32 @@ import {
   stepBall,
 } from './golf-physics.mjs';
 
+// Flat putting green over a hole's walls, shown when its model cannot be loaded (refused by the
+// glTF policy, malformed or unreachable) so the course still reads and stays playable.
+export function createHolePlaceholder(hole) {
+  const xs = [];
+  const zs = [];
+  for (const w of hole?.walls ?? []) { xs.push(w[0], w[2]); zs.push(w[1], w[3]); }
+  for (const p of [hole?.tee, hole?.cup]) if (Array.isArray(p)) { xs.push(p[0]); zs.push(p[1]); }
+  const finite = (list, fallback) => (list.filter(Number.isFinite).length ? list.filter(Number.isFinite) : fallback);
+  const x = finite(xs, [-4, 4]);
+  const z = finite(zs, [-8, 8]);
+  const minX = Math.min(...x) - 0.3;
+  const maxX = Math.max(...x) + 0.3;
+  const minZ = Math.min(...z) - 0.3;
+  const maxZ = Math.max(...z) + 0.3;
+  const group = new THREE.Group();
+  group.name = 'hole-placeholder';
+  const green = new THREE.Mesh(
+    new THREE.BoxGeometry(maxX - minX, 0.08, maxZ - minZ),
+    new THREE.MeshStandardMaterial({ color: '#3f7d4e', roughness: 0.9, metalness: 0 }),
+  );
+  green.position.set((minX + maxX) / 2, 0.04, (minZ + maxZ) / 2);
+  green.receiveShadow = true;
+  group.add(green);
+  return group;
+}
+
 function buildSkylineEnvironment(renderer) {
   const pmrem = new THREE.PMREMGenerator(renderer);
   const envScene = new THREE.Scene();
@@ -184,7 +210,7 @@ export function createGolfGame3D({ host, audio, onStroke, onSink, onStatus, onPo
   camera.position.set(0, 10.5, 14.5);
 
   const caps = renderCaps(detectBrowserDevice());
-  const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+  const renderer = new THREE.WebGLRenderer({ antialias: true });
   renderer.setPixelRatio(caps.pixelRatio);
   renderer.setSize(Math.max(1, host.clientWidth), Math.max(1, host.clientHeight));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -541,7 +567,19 @@ export function createGolfGame3D({ host, audio, onStroke, onSink, onStatus, onPo
     orbitAngle = Math.atan2(currentHole.tee[0] - currentHole.cup[0], currentHole.tee[1] - currentHole.cup[1]);
 
     // merged to one mesh per material: a hole is static, and this cuts its draw calls
-    const loaded = await loadPartModel(item.hole.gltfUrl, { merge: true });
+    let loaded;
+    try {
+      loaded = await loadPartModel(item.hole.gltfUrl, { merge: true });
+    } catch (err) {
+      if (load !== holeLoad) return;
+      console.error(`Failed to load ${item.id}:`, err);
+      // the hole fails alone: a plain green stands in and the walls still play
+      loaded = createHolePlaceholder(item.hole);
+      holeModel = loaded;
+      holeGroup.add(loaded);
+      onStatus?.('This hole\'s model could not be loaded; playing it on a plain green.');
+      return;
+    }
     if (load !== holeLoad) {
       // another hole was picked while this one was downloading
       disposeModel(loaded);
