@@ -6,3 +6,6 @@ node_modules/
 .kit-test-*/
 .sandbox-test-*/
 __pycache__/
+/_site/
+/dist/
+/catalog.json
