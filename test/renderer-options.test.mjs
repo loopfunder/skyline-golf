@@ -16,7 +16,14 @@ test('the course canvas does not keep its drawing buffer, and nothing reads the 
   const game = readFileSync(join(ROOT, 'src/game3d.js'), 'utf8');
   assert.doesNotMatch(game, /preserveDrawingBuffer\s*:\s*true/, 'keeping the buffer costs phones a copy every frame');
   for (const rel of pageSources()) {
-    const text = readFileSync(join(ROOT, rel), 'utf8');
+    let text = readFileSync(join(ROOT, rel), 'utf8');
+    if (rel === 'src/app.js') {
+      // The one allowed read-back is the scorecard picture: its own 2D canvas, never the course.
+      assert.match(text, /const scoreCanvas = document\.createElement\('canvas'\);/);
+      assert.match(text, /scoreCanvas\.getContext\('2d'\)/);
+      assert.doesNotMatch(text, /scoreCanvas\.getContext\('(webgl2?|experimental-webgl)'\)/);
+      text = text.replace(/scoreCanvas\.toDataURL\('image\/png'\)/g, '');
+    }
     assert.doesNotMatch(text, /\b(toDataURL|toBlob|readPixels|captureStream)\s*\(/, `${rel} reads the canvas back`);
   }
 });

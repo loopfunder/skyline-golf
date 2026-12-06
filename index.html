@@ -26,13 +26,13 @@
     <div id="sg-canvas-host" class="sg-canvas-host" aria-label="3D mini-golf course viewport"></div>
 
     <aside class="sg-hud sg-hud--top-left" aria-label="Current hole status">
-      <div class="sg-hud-eyebrow" id="sg-hole-eyebrow">Hole 1 · Par 2</div>
-      <h2 class="sg-hud-title" id="sg-hole-title">Terrace Straightaway</h2>
-      <p class="sg-hud-credit" id="sg-hole-credit">Built by ~skyline-seed</p>
+      <div class="sg-hud-eyebrow" id="sg-hole-eyebrow">Loading course</div>
+      <h2 class="sg-hud-title" id="sg-hole-title"></h2>
+      <p class="sg-hud-credit" id="sg-hole-credit"></p>
       <p class="sg-hud-note" id="sg-hole-note"></p>
       <div class="sg-stats">
         <div class="sg-stat"><span>Strokes</span><strong id="sg-strokes">0</strong></div>
-        <div class="sg-stat"><span>Par</span><strong id="sg-par">2</strong></div>
+        <div class="sg-stat"><span>Par</span><strong id="sg-par">–</strong></div>
         <div class="sg-stat"><span>Course</span><strong id="sg-total-score">0</strong></div>
       </div>
     </aside>
@@ -43,6 +43,7 @@
         <button type="button" id="sg-btn-camera" class="sg-chip">View: Follow</button>
         <button type="button" id="sg-btn-demo" class="sg-chip">Watch witness shot</button>
         <button type="button" id="sg-btn-mute" class="sg-chip">Sound: On</button>
+        <button type="button" id="sg-btn-scorecard" class="sg-chip sg-chip--accent">Scorecard</button>
       </div>
       <div class="sg-power-wrap" aria-label="Putt power">
         <span>Drag from ball to aim and putt</span>
@@ -63,6 +64,43 @@
       </div>
     </div>
   </main>
+
+  <dialog id="sg-scorecard" class="sg-card" aria-labelledby="sg-card-title">
+    <div class="sg-card-head">
+      <div>
+        <p class="sg-banner-kicker" id="sg-card-kicker">Scorecard</p>
+        <h2 id="sg-card-title">Your scorecard</h2>
+      </div>
+      <button type="button" id="sg-btn-card-close" class="sg-chip" aria-label="Close scorecard">Close</button>
+    </div>
+    <p id="sg-card-note" class="sg-card-note" hidden></p>
+    <div class="sg-card-table-wrap">
+      <table class="sg-card-table">
+        <thead>
+          <tr><th scope="col">Hole</th><th scope="col">Name</th><th scope="col">Built by</th><th scope="col" class="sg-num">Par</th><th scope="col" class="sg-num">Strokes</th></tr>
+        </thead>
+        <tbody id="sg-card-rows"></tbody>
+      </table>
+    </div>
+    <p id="sg-card-summary" class="sg-card-summary"></p>
+    <div class="sg-card-actions">
+      <button type="button" id="sg-btn-card-again" class="sg-btn">Play again</button>
+      <button type="button" id="sg-btn-card-share" class="sg-btn sg-btn--accent">Share scorecard</button>
+    </div>
+    <div id="sg-card-share" class="sg-card-share" hidden>
+      <img id="sg-card-picture" class="sg-card-picture" alt="">
+      <div class="sg-card-share-row">
+        <a id="sg-card-save" class="sg-btn" download="skyline-golf-scorecard.png" href="#">Save picture</a>
+        <button type="button" id="sg-btn-card-sheet" class="sg-btn" hidden>Share</button>
+      </div>
+      <label class="sg-card-link-label" for="sg-card-link">Link to this scorecard</label>
+      <div class="sg-card-share-row">
+        <input id="sg-card-link" class="sg-card-link" type="text" readonly>
+        <button type="button" id="sg-btn-card-copy" class="sg-btn">Copy link</button>
+      </div>
+      <p id="sg-card-share-status" class="sg-card-note" role="status" aria-live="polite"></p>
+    </div>
+  </dialog>
 
   <section class="sg-drawer" aria-label="Course scorecard and hole list">
     <div class="sg-drawer-head">
