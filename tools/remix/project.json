@@ -42,5 +42,8 @@
     "KHR_materials_emissive_strength"
   ],
   "gltf_file": "hole.gltf",
-  "meta_file": "hole.json"
+  "meta_file": "hole.json",
+  "companion_files": [
+    "build.py"
+  ]
 }

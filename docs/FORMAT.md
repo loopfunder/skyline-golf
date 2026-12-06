@@ -1,6 +1,6 @@
 # Hole Bundle Format (`parts/<id>/`)
 
-Each hole submission consists of exactly 2 UTF-8 files (at most 2 MiB combined):
+Each hole submission consists of up to 3 UTF-8 files (at most 2 MiB combined):
 
 1. `hole.gltf`: Embedded glTF 2.0 JSON (`data:application/octet-stream;base64,...` buffer URI, zero external URIs, zero cameras/lights/skins/animations, unnormalized `float32` `POSITION` accessors).
    - Playable fairway surface sits at `Y = 0.0` m.
@@ -17,3 +17,4 @@ Each hole submission consists of exactly 2 UTF-8 files (at most 2 MiB combined):
    - `walls`: 4 to 48 wall segments `[[x1, z1, x2, z2], ...]`
    - `bumpers`: 0 to 16 circular bumpers `[[x, z, radius], ...]`
    - `solution`: 1 to `par` witness shots `[{ "angle": rad, "power": 0.4..14.0 }]` verified by `src/golf-physics.mjs`
+3. `build.py` (optional companion script): Reproducible Blender `bpy` generator script producing `hole.gltf` via `--out <path>`.

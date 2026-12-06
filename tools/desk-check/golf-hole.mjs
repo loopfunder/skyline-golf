@@ -17,9 +17,9 @@ import {
 } from '../../src/golf-physics.mjs';
 
 export const STAGE = 'golf-hole';
-export const MAX_BUNDLE_FILES = 2;
+export const MAX_BUNDLE_FILES = 3;
 export const MAX_BUNDLE_BYTES = 2 * 1024 * 1024;
-export const ALLOWED_BUNDLE_FILES = new Set(['hole.gltf', 'hole.json']);
+export const ALLOWED_BUNDLE_FILES = new Set(['build.py', 'hole.gltf', 'hole.json']);
 export const ALLOWED_LICENCES = new Set(['CC0-1.0', 'CC-BY-4.0']);
 
 export const TIER_TRIANGLE_RANGES = {
@@ -255,11 +255,11 @@ export function verifyHoleBundle({
   });
 
   if (!Array.isArray(files) || files.length === 0) {
-    return fail('found 0 files in bundle, need exactly 2 files: hole.gltf and hole.json');
+    return fail('found 0 files in bundle, need hole.gltf and hole.json (plus optional build.py)');
   }
   const maxFiles = Math.min(spec?.limits?.max_files ?? MAX_BUNDLE_FILES, MAX_BUNDLE_FILES);
   if (files.length > maxFiles) {
-    return fail(`found ${files.length} files in bundle, maximum allowed is ${maxFiles} (only hole.gltf and hole.json)`);
+    return fail(`found ${files.length} files in bundle, maximum allowed is ${maxFiles} (build.py, hole.gltf, and hole.json)`);
   }
 
   const maxBytes = spec?.limits?.max_bytes ?? MAX_BUNDLE_BYTES;
@@ -268,7 +268,7 @@ export function verifyHoleBundle({
   for (const file of files) {
     const rel = String(file.rel ?? '');
     if (!ALLOWED_BUNDLE_FILES.has(rel)) {
-      return fail(`unexpected bundle file '${rel}', only hole.gltf and hole.json are allowed`);
+      return fail(`unexpected bundle file '${rel}', only build.py, hole.gltf, and hole.json are allowed`);
     }
     if (byRel.has(rel)) {
       return fail(`duplicate bundle file '${rel}'`);

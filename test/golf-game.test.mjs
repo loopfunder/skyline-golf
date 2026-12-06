@@ -42,6 +42,45 @@ test('reference Blender hole fixture passes deterministic geometry and physics c
   }
 });
 
+test('accepts 3-file bundle with build.py and rejects unexpected or 4th files', () => {
+  const buildPy = 'import bpy\n\ndef build():\n    pass\n';
+  const files3 = [
+    ...loadBundle('h001'),
+    { rel: 'build.py', bytes: Buffer.byteLength(buildPy, 'utf8'), text: buildPy },
+  ];
+  const accepted = verifyHoleBundle({
+    itemId: 'h001',
+    files: files3,
+    spec: loadSpec('h001'),
+    bundleSha256: 'b'.repeat(64),
+  });
+  assert.equal(accepted.accepted, true, `3-file bundle should pass: ${accepted.reason}`);
+
+  const filesUnexpected = [
+    ...loadBundle('h001'),
+    { rel: 'notes.txt', bytes: 5, text: 'hello' },
+  ];
+  const rejectedUnexpected = verifyHoleBundle({
+    itemId: 'h001',
+    files: filesUnexpected,
+    spec: loadSpec('h001'),
+  });
+  assert.equal(rejectedUnexpected.accepted, false);
+  assert.match(rejectedUnexpected.reason, /unexpected bundle file/i);
+
+  const files4 = [
+    ...files3,
+    { rel: 'extra.txt', bytes: 5, text: 'extra' },
+  ];
+  const rejected4 = verifyHoleBundle({
+    itemId: 'h001',
+    files: files4,
+    spec: loadSpec('h001'),
+  });
+  assert.equal(rejected4.accepted, false);
+  assert.match(rejected4.reason, /maximum allowed is 3/i);
+});
+
 test('rejects an impossible/unplayable hole whose witness shot misses the cup', () => {
   const files = loadBundle('h001');
   const meta = JSON.parse(files[1].text);

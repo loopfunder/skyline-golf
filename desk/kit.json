@@ -2,6 +2,7 @@
   "catalog": "parts",
   "index": "parts/index.json",
   "slotKind": "bundle",
+  "bundleFiles": ["build.py", "hole.gltf", "hole.json"],
   "stage": "golf-hole",
   "probeFile": "hole.json",
   "seedIds": ["h001", "h002", "h003"],
