@@ -5,7 +5,10 @@ Exports the current Blender scene (mesh objects only) into a self-contained Rung
   - hole.json  (title, note, licence, tool, par, tee, cup, walls, bumpers, verified witness solution)
 
 Coordinate system:
-  glTF Y up: X in [-8, 8] m, Z in [-12, 12] m, Y = 0.0 m is the green fairway surface.
+  glTF Y up: Y = 0.0 m is the green fairway surface.
+  Playable hole.json deck bounds (tee, cup, walls, bumpers): X in [-8.0, 8.0] m, Z in [-12.0, 12.0] m.
+  Outer hole.gltf 3D mesh envelope: X in [-8.8, 8.8] m, Z in [-12.8, 12.8] m, Y in [-1.6, 7.5] m.
+  Texture budget: at most 8 embedded images/textures (PNG or JPEG, up to 1024 px per side).
   Blender Z up: export_yup=True maps Blender (bx, by, bz) -> glTF (x=bx, y=bz, z=-by),
   so a glTF point (x, y, z) sits at Blender (x, -z, y).
 """
@@ -72,6 +75,28 @@ def _glb_bytes_to_embedded_gltf(glb_bytes: bytes) -> str:
         bin_data = glb_bytes[bin_off + 8 : bin_off + 8 + bin_len]
     for forbidden in ("cameras", "lights", "skins", "animations"):
         doc.pop(forbidden, None)
+    if doc.get("textures"):
+        seen = {}
+        new_texs = []
+        remap = {}
+        for idx, tex in enumerate(doc["textures"]):
+            key = (tex.get("source"), tex.get("sampler"))
+            if key not in seen:
+                seen[key] = len(new_texs)
+                new_texs.append(tex)
+            remap[idx] = seen[key]
+        doc["textures"] = new_texs
+        for mat in doc.get("materials", []):
+            pbr = mat.get("pbrMetallicRoughness") or {}
+            for info in (
+                pbr.get("baseColorTexture"),
+                pbr.get("metallicRoughnessTexture"),
+                mat.get("normalTexture"),
+                mat.get("occlusionTexture"),
+                mat.get("emissiveTexture"),
+            ):
+                if isinstance(info, dict) and "index" in info and info["index"] in remap:
+                    info["index"] = remap[info["index"]]
     if doc.get("buffers"):
         exact_len = int(doc["buffers"][0]["byteLength"])
         b64 = base64.b64encode(bin_data[:exact_len]).decode("ascii")
@@ -106,11 +131,13 @@ def export_hole_bundle(
         bpy.ops.export_scene.gltf(
             filepath=str(tmp_glb),
             export_format="GLB",
+            export_image_format="JPEG",
+            export_jpeg_quality=85,
             export_yup=True,
             export_apply=True,
             export_materials="EXPORT",
             export_normals=True,
-            export_texcoords=False,
+            export_texcoords=True,
             export_cameras=False,
             export_lights=False,
             export_animations=False,

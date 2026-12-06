@@ -4,9 +4,10 @@
   "generated_by": "tools/registry/build-holes-index.mjs",
   "counts": {
     "total": 18,
-    "built": 5,
-    "open": 13,
-    "total_par": 14
+    "built": 9,
+    "reserved": 3,
+    "open": 6,
+    "total_par": 27
   },
   "credits": [
     {
@@ -38,6 +39,27 @@
           "title": "Greenhouse Glass Gate"
         }
       ]
+    },
+    {
+      "handle": "~skyline-terrace-guild",
+      "holes": [
+        {
+          "id": "h009",
+          "title": "Water Tower Split"
+        },
+        {
+          "id": "h010",
+          "title": "Pinball Courtyard"
+        },
+        {
+          "id": "h011",
+          "title": "Terracotta Switchback"
+        },
+        {
+          "id": "h012",
+          "title": "Penthouse Balcony Ricochet"
+        }
+      ]
     }
   ],
   "items": [
@@ -48,12 +70,14 @@
       "title": "Hole 1 — Terrace Straightaway",
       "tier": "starter",
       "points": 20,
+      "reserved": true,
+      "status": "reserved",
       "built": false,
       "builder": null,
       "arrivedAt": null,
       "preview": "thumbs/slot-h001.svg",
       "detail": {
-        "summary": "Clean timber-trimmed opening straightaway with a single copper center post and rooftop parapet planters. Par 2 to 3, 400 to 8000 triangles.",
+        "summary": "Reserved founding seed slot (not open on the desk). Clean timber-trimmed opening straightaway with a single copper center post and rooftop parapet planters. Par 2 to 3, 400 to 8000 triangles.",
         "tier": "starter",
         "effort": {
           "minutes": 20,
@@ -63,7 +87,7 @@
         "preview": "thumbs/h001.svg",
         "needs": [
           "Blender 4.0+",
-          "Embedded glTF 2.0",
+          "Embedded glTF 2.0 (<= 8 images/textures)",
           "Verified witness putt"
         ]
       },
@@ -77,12 +101,14 @@
       "title": "Hole 2 — Brick Arch Dogleg",
       "tier": "starter",
       "points": 20,
+      "reserved": true,
+      "status": "reserved",
       "built": false,
       "builder": null,
       "arrivedAt": null,
       "preview": "thumbs/slot-h002.svg",
       "detail": {
-        "summary": "Right-hand rooftop dogleg framed by a terracotta brick archway and chamfered bank wall. Par 2 to 3, 400 to 8000 triangles.",
+        "summary": "Reserved founding seed slot (not open on the desk). Right-hand rooftop dogleg framed by a terracotta brick archway and chamfered bank wall. Par 2 to 3, 400 to 8000 triangles.",
         "tier": "starter",
         "effort": {
           "minutes": 20,
@@ -92,7 +118,7 @@
         "preview": "thumbs/h002.svg",
         "needs": [
           "Blender 4.0+",
-          "Embedded glTF 2.0",
+          "Embedded glTF 2.0 (<= 8 images/textures)",
           "Verified witness putt"
         ]
       },
@@ -106,12 +132,14 @@
       "title": "Hole 3 — Twin Pillar Bank Shot",
       "tier": "standard",
       "points": 40,
+      "reserved": true,
+      "status": "reserved",
       "built": false,
       "builder": null,
       "arrivedAt": null,
       "preview": "thumbs/slot-h003.svg",
       "detail": {
-        "summary": "Sunlit split fairway guarded by twin octagonal limestone bollards and angled bounce rails. Par 3 to 4, 800 to 14000 triangles.",
+        "summary": "Reserved founding seed slot (not open on the desk). Sunlit split fairway guarded by twin octagonal limestone bollards and angled bounce rails. Par 3 to 4, 800 to 14000 triangles.",
         "tier": "standard",
         "effort": {
           "minutes": 35,
@@ -121,7 +149,7 @@
         "preview": "thumbs/h003.svg",
         "needs": [
           "Blender 4.0+",
-          "Embedded glTF 2.0",
+          "Embedded glTF 2.0 (<= 8 images/textures)",
           "Verified witness putt"
         ]
       },
@@ -135,6 +163,8 @@
       "title": "Hole 4 — Skylight Chevron Run",
       "tier": "starter",
       "points": 20,
+      "reserved": false,
+      "status": "built",
       "built": true,
       "builder": "~census-lark",
       "arrivedAt": null,
@@ -150,7 +180,7 @@
         "preview": "thumbs/slot-h004.svg",
         "needs": [
           "Blender 4.0+",
-          "Embedded glTF 2.0",
+          "Embedded glTF 2.0 (<= 8 images/textures)",
           "Verified witness putt"
         ]
       },
@@ -299,6 +329,8 @@
       "title": "Hole 5 — Cedar Pergola Alley",
       "tier": "starter",
       "points": 20,
+      "reserved": false,
+      "status": "built",
       "built": true,
       "builder": "~census-lark",
       "arrivedAt": null,
@@ -314,7 +346,7 @@
         "preview": "thumbs/slot-h005.svg",
         "needs": [
           "Blender 4.0+",
-          "Embedded glTF 2.0",
+          "Embedded glTF 2.0 (<= 8 images/textures)",
           "Verified witness putt"
         ]
       },
@@ -439,6 +471,8 @@
       "title": "Hole 6 — Copper Lantern Bend",
       "tier": "starter",
       "points": 20,
+      "reserved": false,
+      "status": "built",
       "built": true,
       "builder": "~census-lark",
       "arrivedAt": null,
@@ -454,7 +488,7 @@
         "preview": "thumbs/slot-h006.svg",
         "needs": [
           "Blender 4.0+",
-          "Embedded glTF 2.0",
+          "Embedded glTF 2.0 (<= 8 images/textures)",
           "Verified witness putt"
         ]
       },
@@ -585,6 +619,8 @@
       "title": "Hole 7 — Chimney Stack Chicane",
       "tier": "starter",
       "points": 20,
+      "reserved": false,
+      "status": "built",
       "built": true,
       "builder": "~rooftop-architect",
       "arrivedAt": null,
@@ -600,7 +636,7 @@
         "preview": "thumbs/slot-h007.svg",
         "needs": [
           "Blender 4.0+",
-          "Embedded glTF 2.0",
+          "Embedded glTF 2.0 (<= 8 images/textures)",
           "Verified witness putt"
         ]
       },
@@ -773,6 +809,8 @@
       "title": "Hole 8 — Greenhouse Glass Gate",
       "tier": "starter",
       "points": 20,
+      "reserved": false,
+      "status": "built",
       "built": true,
       "builder": "~rooftop-architect",
       "arrivedAt": null,
@@ -788,7 +826,7 @@
         "preview": "thumbs/slot-h008.svg",
         "needs": [
           "Blender 4.0+",
-          "Embedded glTF 2.0",
+          "Embedded glTF 2.0 (<= 8 images/textures)",
           "Verified witness putt"
         ]
       },
@@ -949,10 +987,12 @@
       "title": "Hole 9 — Water Tower Split",
       "tier": "standard",
       "points": 40,
-      "built": false,
-      "builder": null,
+      "reserved": false,
+      "status": "built",
+      "built": true,
+      "builder": "~skyline-terrace-guild",
       "arrivedAt": null,
-      "preview": "thumbs/slot-h009.svg",
+      "preview": "thumbs/h009.svg",
       "detail": {
         "summary": "Dual-lane fairway splitting around timber water-tower stilts before converging on the cup. Par 3 to 4, 800 to 14000 triangles.",
         "tier": "standard",
@@ -964,12 +1004,212 @@
         "preview": "thumbs/slot-h009.svg",
         "needs": [
           "Blender 4.0+",
-          "Embedded glTF 2.0",
+          "Embedded glTF 2.0 (<= 8 images/textures)",
           "Verified witness putt"
         ]
       },
-      "hole": null,
-      "geometry": null
+      "hole": {
+        "gltfUrl": "parts/h009/hole.gltf",
+        "metaUrl": "parts/h009/hole.json",
+        "title": "Water Tower Split",
+        "note": "Dual-lane rooftop terrace splitting around a steel-braced redwood water tower on creosote timber stilts with twin standpipe bumpers before converging on the cup.",
+        "licence": "CC-BY-4.0",
+        "tool": "Blender",
+        "tool_version": "5.3.0",
+        "par": 3,
+        "tee": [
+          0,
+          7.6
+        ],
+        "cup": [
+          0,
+          -7.6
+        ],
+        "walls": [
+          [
+            -2,
+            9.4,
+            2,
+            9.4
+          ],
+          [
+            2,
+            9.4,
+            3.2,
+            8.2
+          ],
+          [
+            3.2,
+            8.2,
+            3.2,
+            4.6
+          ],
+          [
+            3.2,
+            4.6,
+            5,
+            2.6
+          ],
+          [
+            5,
+            2.6,
+            5,
+            -2.6
+          ],
+          [
+            5,
+            -2.6,
+            3.2,
+            -4.6
+          ],
+          [
+            3.2,
+            -4.6,
+            3.2,
+            -8.2
+          ],
+          [
+            3.2,
+            -8.2,
+            2,
+            -9.4
+          ],
+          [
+            2,
+            -9.4,
+            -2,
+            -9.4
+          ],
+          [
+            -2,
+            -9.4,
+            -3.2,
+            -8.2
+          ],
+          [
+            -3.2,
+            -8.2,
+            -3.2,
+            -4.6
+          ],
+          [
+            -3.2,
+            -4.6,
+            -5,
+            -2.6
+          ],
+          [
+            -5,
+            -2.6,
+            -5,
+            2.6
+          ],
+          [
+            -5,
+            2.6,
+            -3.2,
+            4.6
+          ],
+          [
+            -3.2,
+            4.6,
+            -3.2,
+            8.2
+          ],
+          [
+            -3.2,
+            8.2,
+            -2,
+            9.4
+          ],
+          [
+            0,
+            2.55,
+            1.45,
+            1.35
+          ],
+          [
+            1.45,
+            1.35,
+            1.45,
+            -1.35
+          ],
+          [
+            1.45,
+            -1.35,
+            0,
+            -2.55
+          ],
+          [
+            0,
+            -2.55,
+            -1.45,
+            -1.35
+          ],
+          [
+            -1.45,
+            -1.35,
+            -1.45,
+            1.35
+          ],
+          [
+            -1.45,
+            1.35,
+            0,
+            2.55
+          ]
+        ],
+        "bumpers": [
+          [
+            -3.25,
+            -0.85,
+            0.38
+          ],
+          [
+            3.25,
+            0.85,
+            0.38
+          ]
+        ],
+        "solution": [
+          {
+            "angle": -1.8958,
+            "power": 10.547
+          }
+        ],
+        "bundle_sha256": "bf78993dd8ced4033fe99a3fb07fde7f7489deec7ffeb7eb092e91a7ee203ce1",
+        "total_bytes": 1276985
+      },
+      "geometry": {
+        "total_bytes": 1276985,
+        "gltf_bytes": 1275159,
+        "meta_bytes": 1826,
+        "triangles": 10900,
+        "vertices": 21984,
+        "materials": 19,
+        "par": 3,
+        "witness_strokes": 1,
+        "witness_bounces": 2,
+        "walls": 22,
+        "bumpers": 2,
+        "bbox": {
+          "min": [
+            -5.72,
+            -0.74,
+            -10.12
+          ],
+          "max": [
+            5.72,
+            6.95,
+            10.12
+          ],
+          "size": [
+            11.44,
+            7.69,
+            20.24
+          ]
+        }
+      }
     },
     {
       "id": "h010",
@@ -978,10 +1218,12 @@
       "title": "Hole 10 — Pinball Courtyard",
       "tier": "standard",
       "points": 40,
-      "built": false,
-      "builder": null,
+      "reserved": false,
+      "status": "built",
+      "built": true,
+      "builder": "~skyline-terrace-guild",
       "arrivedAt": null,
-      "preview": "thumbs/slot-h010.svg",
+      "preview": "thumbs/h010.svg",
       "detail": {
         "summary": "Wide stone courtyard studded with five staggered brass rebound bumpers. Par 3 to 4, 800 to 14000 triangles.",
         "tier": "standard",
@@ -993,12 +1235,191 @@
         "preview": "thumbs/slot-h010.svg",
         "needs": [
           "Blender 4.0+",
-          "Embedded glTF 2.0",
+          "Embedded glTF 2.0 (<= 8 images/textures)",
           "Verified witness putt"
         ]
       },
-      "hole": null,
-      "geometry": null
+      "hole": {
+        "gltfUrl": "parts/h010/hole.gltf",
+        "metaUrl": "parts/h010/hole.json",
+        "title": "Pinball Courtyard",
+        "note": "Wide ashlar limestone rooftop courtyard framed by twin stone colonnade loggias, side rebound wedges, and five staggered brushed-brass bell bumpers.",
+        "licence": "CC-BY-4.0",
+        "tool": "Blender",
+        "tool_version": "5.3.0",
+        "par": 3,
+        "tee": [
+          0,
+          7.4
+        ],
+        "cup": [
+          0,
+          -7.4
+        ],
+        "walls": [
+          [
+            -2.6,
+            9.2,
+            2.6,
+            9.2
+          ],
+          [
+            2.6,
+            9.2,
+            4.4,
+            7.4
+          ],
+          [
+            4.4,
+            7.4,
+            5.6,
+            4.8
+          ],
+          [
+            5.6,
+            4.8,
+            5.6,
+            -4.8
+          ],
+          [
+            5.6,
+            -4.8,
+            4.4,
+            -7.4
+          ],
+          [
+            4.4,
+            -7.4,
+            2.6,
+            -9.2
+          ],
+          [
+            2.6,
+            -9.2,
+            -2.6,
+            -9.2
+          ],
+          [
+            -2.6,
+            -9.2,
+            -4.4,
+            -7.4
+          ],
+          [
+            -4.4,
+            -7.4,
+            -5.6,
+            -4.8
+          ],
+          [
+            -5.6,
+            -4.8,
+            -5.6,
+            4.8
+          ],
+          [
+            -5.6,
+            4.8,
+            -4.4,
+            7.4
+          ],
+          [
+            -4.4,
+            7.4,
+            -2.6,
+            9.2
+          ],
+          [
+            -5.6,
+            1.1,
+            -4.45,
+            0
+          ],
+          [
+            -4.45,
+            0,
+            -5.6,
+            -1.1
+          ],
+          [
+            5.6,
+            1.1,
+            4.45,
+            0
+          ],
+          [
+            4.45,
+            0,
+            5.6,
+            -1.1
+          ]
+        ],
+        "bumpers": [
+          [
+            -2.15,
+            2.75,
+            0.56
+          ],
+          [
+            2.15,
+            2.75,
+            0.56
+          ],
+          [
+            0,
+            0,
+            0.78
+          ],
+          [
+            -2.35,
+            -2.85,
+            0.56
+          ],
+          [
+            2.35,
+            -2.85,
+            0.56
+          ]
+        ],
+        "solution": [
+          {
+            "angle": -1.8958,
+            "power": 12
+          }
+        ],
+        "bundle_sha256": "660aaf79bdf338c5be5c5d7c4d21d32e8c6f7fa54d8f5bd9826ce38ea14f8751",
+        "total_bytes": 1302099
+      },
+      "geometry": {
+        "total_bytes": 1302099,
+        "gltf_bytes": 1300483,
+        "meta_bytes": 1616,
+        "triangles": 11860,
+        "vertices": 22968,
+        "materials": 18,
+        "par": 3,
+        "witness_strokes": 1,
+        "witness_bounces": 3,
+        "walls": 16,
+        "bumpers": 5,
+        "bbox": {
+          "min": [
+            -6.66,
+            -0.74,
+            -9.92
+          ],
+          "max": [
+            6.66,
+            3.86,
+            9.92
+          ],
+          "size": [
+            13.32,
+            4.6,
+            19.84
+          ]
+        }
+      }
     },
     {
       "id": "h011",
@@ -1007,10 +1428,12 @@
       "title": "Hole 11 — Terracotta Switchback",
       "tier": "standard",
       "points": 40,
-      "built": false,
-      "builder": null,
+      "reserved": false,
+      "status": "built",
+      "built": true,
+      "builder": "~skyline-terrace-guild",
       "arrivedAt": null,
-      "preview": "thumbs/slot-h011.svg",
+      "preview": "thumbs/h011.svg",
       "detail": {
         "summary": "Double-hairpin switchback demanding two crisp bank shots off angled terracotta walls. Par 3 to 4, 800 to 14000 triangles.",
         "tier": "standard",
@@ -1022,12 +1445,180 @@
         "preview": "thumbs/slot-h011.svg",
         "needs": [
           "Blender 4.0+",
-          "Embedded glTF 2.0",
+          "Embedded glTF 2.0 (<= 8 images/textures)",
           "Verified witness putt"
         ]
       },
-      "hole": null,
-      "geometry": null
+      "hole": {
+        "gltfUrl": "parts/h011/hole.gltf",
+        "metaUrl": "parts/h011/hole.json",
+        "title": "Terracotta Switchback",
+        "note": "Double-hairpin terracotta rooftop switchback divided by twin barrel-tiled masonry arcades with angled 45-degree bank wedges and brass-banded bollards.",
+        "licence": "CC-BY-4.0",
+        "tool": "Blender",
+        "tool_version": "5.3.0",
+        "par": 4,
+        "tee": [
+          -3.2,
+          6.2
+        ],
+        "cup": [
+          3,
+          -6.4
+        ],
+        "walls": [
+          [
+            -3,
+            9,
+            3,
+            9
+          ],
+          [
+            3,
+            9,
+            5.4,
+            6.6
+          ],
+          [
+            5.4,
+            6.6,
+            5.4,
+            -6.6
+          ],
+          [
+            5.4,
+            -6.6,
+            3,
+            -9
+          ],
+          [
+            3,
+            -9,
+            -3,
+            -9
+          ],
+          [
+            -3,
+            -9,
+            -5.4,
+            -6.6
+          ],
+          [
+            -5.4,
+            -6.6,
+            -5.4,
+            6.6
+          ],
+          [
+            -5.4,
+            6.6,
+            -3,
+            9
+          ],
+          [
+            -5.4,
+            3.4,
+            1.7,
+            3.4
+          ],
+          [
+            1.7,
+            3.4,
+            1.7,
+            2.6
+          ],
+          [
+            1.7,
+            2.6,
+            -5.4,
+            2.6
+          ],
+          [
+            5.4,
+            -2.6,
+            -1.7,
+            -2.6
+          ],
+          [
+            -1.7,
+            -2.6,
+            -1.7,
+            -3.4
+          ],
+          [
+            -1.7,
+            -3.4,
+            5.4,
+            -3.4
+          ],
+          [
+            3.2,
+            -2.6,
+            5.4,
+            -0.4
+          ],
+          [
+            -3.2,
+            2.6,
+            -5.4,
+            0.4
+          ]
+        ],
+        "bumpers": [
+          [
+            0,
+            0,
+            0.42
+          ],
+          [
+            3.4,
+            4.8,
+            0.34
+          ]
+        ],
+        "solution": [
+          {
+            "angle": 0.5236,
+            "power": 10.5
+          },
+          {
+            "angle": 2.35619,
+            "power": 13
+          }
+        ],
+        "bundle_sha256": "94418e4e34ed116d64fa11419f1f531da35a71a0da706c86704a83ad3facd9f9",
+        "total_bytes": 1123271
+      },
+      "geometry": {
+        "total_bytes": 1123271,
+        "gltf_bytes": 1121765,
+        "meta_bytes": 1506,
+        "triangles": 9252,
+        "vertices": 18684,
+        "materials": 18,
+        "par": 4,
+        "witness_strokes": 2,
+        "witness_bounces": 7,
+        "walls": 16,
+        "bumpers": 2,
+        "bbox": {
+          "min": [
+            -6.12,
+            -0.74,
+            -9.72
+          ],
+          "max": [
+            6.12,
+            3.54,
+            9.72
+          ],
+          "size": [
+            12.24,
+            4.28,
+            19.44
+          ]
+        }
+      }
     },
     {
       "id": "h012",
@@ -1036,10 +1627,12 @@
       "title": "Hole 12 — Penthouse Balcony Ricochet",
       "tier": "standard",
       "points": 40,
-      "built": false,
-      "builder": null,
+      "reserved": false,
+      "status": "built",
+      "built": true,
+      "builder": "~skyline-terrace-guild",
       "arrivedAt": null,
-      "preview": "thumbs/slot-h012.svg",
+      "preview": "thumbs/h012.svg",
       "detail": {
         "summary": "Asymmetric balcony deck with a 45-degree marble backboard for one-bounce eagle lines. Par 3 to 4, 800 to 14000 triangles.",
         "tier": "standard",
@@ -1051,12 +1644,146 @@
         "preview": "thumbs/slot-h012.svg",
         "needs": [
           "Blender 4.0+",
-          "Embedded glTF 2.0",
+          "Embedded glTF 2.0 (<= 8 images/textures)",
           "Verified witness putt"
         ]
       },
-      "hole": null,
-      "geometry": null
+      "hole": {
+        "gltfUrl": "parts/h012/hole.gltf",
+        "metaUrl": "parts/h012/hole.json",
+        "title": "Penthouse Balcony Ricochet",
+        "note": "Asymmetric Art-Deco penthouse balcony with a grand 45-degree veined-marble backboard, smoked-glass canopy, bronze pilasters, and twin marble-and-brass bollards for one-bounce eagle lines.",
+        "licence": "CC-BY-4.0",
+        "tool": "Blender",
+        "tool_version": "5.3.0",
+        "par": 3,
+        "tee": [
+          -3.2,
+          6.8
+        ],
+        "cup": [
+          4,
+          -5.2
+        ],
+        "walls": [
+          [
+            -5.2,
+            8.8,
+            -0.8,
+            8.8
+          ],
+          [
+            -0.8,
+            8.8,
+            -0.8,
+            0.2
+          ],
+          [
+            -0.8,
+            0.2,
+            1.2,
+            -1.8
+          ],
+          [
+            1.2,
+            -1.8,
+            6,
+            -1.8
+          ],
+          [
+            6,
+            -1.8,
+            6,
+            -7
+          ],
+          [
+            6,
+            -7,
+            -1.4,
+            -7
+          ],
+          [
+            -1.4,
+            -7,
+            -5.2,
+            -3.2
+          ],
+          [
+            -5.2,
+            -3.2,
+            -5.2,
+            8.8
+          ],
+          [
+            0.6,
+            -1.8,
+            0.6,
+            -3.2
+          ],
+          [
+            0.6,
+            -3.2,
+            1.4,
+            -3.2
+          ],
+          [
+            1.4,
+            -3.2,
+            1.4,
+            -1.8
+          ]
+        ],
+        "bumpers": [
+          [
+            -1.6,
+            -3,
+            0.44
+          ],
+          [
+            -2.1,
+            2,
+            0.38
+          ]
+        ],
+        "solution": [
+          {
+            "angle": -1.6208,
+            "power": 10.1
+          }
+        ],
+        "bundle_sha256": "b5b6924fbb7cfbf208ce12b216eeb93e901f70b4239cfcc5949d8d81f97a39ac",
+        "total_bytes": 831867
+      },
+      "geometry": {
+        "total_bytes": 831867,
+        "gltf_bytes": 830640,
+        "meta_bytes": 1227,
+        "triangles": 6932,
+        "vertices": 13968,
+        "materials": 15,
+        "par": 3,
+        "witness_strokes": 1,
+        "witness_bounces": 1,
+        "walls": 11,
+        "bumpers": 2,
+        "bbox": {
+          "min": [
+            -6.14,
+            -0.74,
+            -7.94
+          ],
+          "max": [
+            6.72,
+            4.14,
+            9.52
+          ],
+          "size": [
+            12.86,
+            4.88,
+            17.46
+          ]
+        }
+      }
     },
     {
       "id": "h013",
@@ -1065,6 +1792,8 @@
       "title": "Hole 13 — Clocktower Gatehouse",
       "tier": "standard",
       "points": 40,
+      "reserved": false,
+      "status": "open",
       "built": false,
       "builder": null,
       "arrivedAt": null,
@@ -1080,7 +1809,7 @@
         "preview": "thumbs/slot-h013.svg",
         "needs": [
           "Blender 4.0+",
-          "Embedded glTF 2.0",
+          "Embedded glTF 2.0 (<= 8 images/textures)",
           "Verified witness putt"
         ]
       },
@@ -1094,6 +1823,8 @@
       "title": "Hole 14 — Solarium Diamond",
       "tier": "standard",
       "points": 40,
+      "reserved": false,
+      "status": "open",
       "built": false,
       "builder": null,
       "arrivedAt": null,
@@ -1109,7 +1840,7 @@
         "preview": "thumbs/slot-h014.svg",
         "needs": [
           "Blender 4.0+",
-          "Embedded glTF 2.0",
+          "Embedded glTF 2.0 (<= 8 images/textures)",
           "Verified witness putt"
         ]
       },
@@ -1123,6 +1854,8 @@
       "title": "Hole 15 — Skybridge Crossing",
       "tier": "showcase",
       "points": 70,
+      "reserved": false,
+      "status": "open",
       "built": false,
       "builder": null,
       "arrivedAt": null,
@@ -1138,7 +1871,7 @@
         "preview": "thumbs/slot-h015.svg",
         "needs": [
           "Blender 4.0+",
-          "Embedded glTF 2.0",
+          "Embedded glTF 2.0 (<= 8 images/textures)",
           "Verified witness putt"
         ]
       },
@@ -1152,6 +1885,8 @@
       "title": "Hole 16 — Observatory Dome Spiral",
       "tier": "showcase",
       "points": 70,
+      "reserved": false,
+      "status": "open",
       "built": false,
       "builder": null,
       "arrivedAt": null,
@@ -1167,7 +1902,7 @@
         "preview": "thumbs/slot-h016.svg",
         "needs": [
           "Blender 4.0+",
-          "Embedded glTF 2.0",
+          "Embedded glTF 2.0 (<= 8 images/textures)",
           "Verified witness putt"
         ]
       },
@@ -1181,6 +1916,8 @@
       "title": "Hole 17 — Grand Pavilion Labyrinth",
       "tier": "showcase",
       "points": 70,
+      "reserved": false,
+      "status": "open",
       "built": false,
       "builder": null,
       "arrivedAt": null,
@@ -1196,7 +1933,7 @@
         "preview": "thumbs/slot-h017.svg",
         "needs": [
           "Blender 4.0+",
-          "Embedded glTF 2.0",
+          "Embedded glTF 2.0 (<= 8 images/textures)",
           "Verified witness putt"
         ]
       },
@@ -1210,6 +1947,8 @@
       "title": "Hole 18 — Skyline Finale Crown",
       "tier": "showcase",
       "points": 70,
+      "reserved": false,
+      "status": "open",
       "built": false,
       "builder": null,
       "arrivedAt": null,
@@ -1225,7 +1964,7 @@
         "preview": "thumbs/slot-h018.svg",
         "needs": [
           "Blender 4.0+",
-          "Embedded glTF 2.0",
+          "Embedded glTF 2.0 (<= 8 images/textures)",
           "Verified witness putt"
         ]
       },

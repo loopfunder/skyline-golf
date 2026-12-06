@@ -143,6 +143,9 @@ export function buildIndexData(root = ROOT, { local = false } = {}) {
       }
     }
 
+    const reserved = seedSet.has(id);
+    const status = built ? 'built' : (reserved ? 'reserved' : 'open');
+
     items.push({
       id,
       item_id: id,
@@ -150,6 +153,8 @@ export function buildIndexData(root = ROOT, { local = false } = {}) {
       title: item.title,
       tier: item.spec.tier,
       points: item.points,
+      reserved,
+      status,
       built,
       builder,
       arrivedAt,
@@ -161,6 +166,8 @@ export function buildIndexData(root = ROOT, { local = false } = {}) {
   }
 
   const builtItems = items.filter((it) => it.built);
+  const reservedItems = items.filter((it) => !it.built && it.reserved);
+  const openItems = items.filter((it) => !it.built && !it.reserved);
   const totalPar = builtItems.reduce((acc, it) => acc + (it.hole?.par ?? 0), 0);
   const creditsMap = new Map();
   for (const it of builtItems) {
@@ -176,7 +183,8 @@ export function buildIndexData(root = ROOT, { local = false } = {}) {
     counts: {
       total: items.length,
       built: builtItems.length,
-      open: items.length - builtItems.length,
+      reserved: reservedItems.length,
+      open: openItems.length,
       total_par: totalPar,
     },
     credits: [...creditsMap.entries()].map(([handle, holes]) => ({ handle, holes })),
@@ -189,6 +197,6 @@ export function main() {
   const index = buildIndexData(ROOT, { local });
   generateAllThumbs(ROOT);
   writeFileSync(INDEX_PATH, `${JSON.stringify(index, null, 2)}\n`, 'utf8');
-  console.log(`INDEX OK: ${index.counts.built} built, ${index.counts.open} open (${index.counts.total} total holes, course par ${index.counts.total_par})`);
+  console.log(`INDEX OK: ${index.counts.built} built, ${index.counts.open} open, ${index.counts.reserved} reserved (${index.counts.total} total holes, course par ${index.counts.total_par})`);
   return index;
 }

@@ -29,6 +29,30 @@
       "makers": [
         "~rooftop-architect"
       ]
+    },
+    "h009": {
+      "maker": "~skyline-terrace-guild",
+      "makers": [
+        "~skyline-terrace-guild"
+      ]
+    },
+    "h010": {
+      "maker": "~skyline-terrace-guild",
+      "makers": [
+        "~skyline-terrace-guild"
+      ]
+    },
+    "h011": {
+      "maker": "~skyline-terrace-guild",
+      "makers": [
+        "~skyline-terrace-guild"
+      ]
+    },
+    "h012": {
+      "maker": "~skyline-terrace-guild",
+      "makers": [
+        "~skyline-terrace-guild"
+      ]
     }
   },
   "schema": "loopfunder-desk-credits-v1",

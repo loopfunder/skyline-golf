@@ -47,24 +47,34 @@ export function buildItemDoc(h, index) {
   const tri = TIER_TRIANGLE_RANGES[h.tier];
   const holeNum = index + 1;
   const title = `Hole ${holeNum} — ${h.title}`;
-  const brief = [
+  const reserved = Boolean(h.seed);
+  const briefParts = [];
+  if (reserved) {
+    briefParts.push(
+      `Reserved founding seed slot (${h.id} is listed in desk/kit.json seedIds and is not open to claim on the public desk).`,
+    );
+  }
+  briefParts.push(
     `Build Hole ${holeNum} (${h.title}) for Skyline Rooftop Mini-Golf as a self-contained Rung 1 bundle under parts/${h.id}/ containing up to 3 UTF-8 files: build.py, hole.gltf, and hole.json (at most 2 MiB total).`,
     `Architectural theme: ${h.theme}`,
-    `Playable deck coordinates: Y = 0.0 m is the green fairway surface, X in [-8.0, 8.0] m, Z in [-12.0, 12.0] m, height Y in [-1.5, 7.2] m.`,
+    `Coordinates: Y = 0.0 m is the green fairway surface. Playable hole.json deck bounds (tee, cup, walls, bumpers): X in [-8.0, 8.0] m, Z in [-12.0, 12.0] m. Outer hole.gltf 3D mesh envelope (including rims and architecture): X in [-8.8, 8.8] m, Z in [-12.8, 12.8] m, Y in [-1.6, 7.5] m.`,
     `In hole.json declare par (${h.parRange[0]}..${h.parRange[1]}), tee [x, z], cup [x, z] (at least 4.0 m apart), walls [[x1, z1, x2, z2], ...] (4..48 segments enclosing the fairway plus obstacles), bumpers [[x, z, r], ...], and a witness solution array of 1..par shots [{ angle, power }] that rolls cleanly into the cup under src/golf-physics.mjs.`,
-    `In Blender, run tools/blender/export_hole.py or export an embedded glTF 2.0 JSON (zero external URIs, ${tri.min}..${tri.max} triangles, at least 2 PBR materials). Verify locally with: node tools/desk-check/local.mjs parts/${h.id}.`,
-  ].join('\n\n');
+    `In Blender, run tools/blender/export_hole.py or export an embedded glTF 2.0 JSON (zero external URIs, ${tri.min}..${tri.max} triangles, 2..24 PBR materials, at most 8 embedded images/textures in PNG or JPEG up to 1024 px per side, with UVs exported). Verify locally with: node tools/desk-check/local.mjs parts/${h.id}.`,
+  );
+  const brief = briefParts.join('\n\n');
 
   const acceptance = [
     `Up to 3 UTF-8 files under parts/${h.id}/: build.py, hole.gltf, and hole.json (hole.gltf and hole.json required, total <= 2 MiB, clean UTF-8, zero external URIs).`,
-    `hole.json passes strict schema validation (par ${h.parRange[0]}..${h.parRange[1]}, at least ${h.minObs} internal walls or bumpers, clear tee and cup zones).`,
+    `hole.json passes strict schema validation (playable deck X in [-8.0, 8.0] m, Z in [-12.0, 12.0] m, par ${h.parRange[0]}..${h.parRange[1]}, at least ${h.minObs} internal walls or bumpers, clear tee and cup zones).`,
     `Deterministic physics check verifies that solution sinks the ball from tee to cup within par without leaving bounds.`,
-    `hole.gltf stays inside rooftop bounds, covers tee and cup, uses ${tri.min}..${tri.max} triangles and at least 2 PBR materials, and differs cleanly from existing holes.`,
+    `hole.gltf stays inside the rooftop mesh envelope (X in [-8.8, 8.8] m, Z in [-12.8, 12.8] m, Y in [-1.6, 7.5] m), covers tee and cup, uses ${tri.min}..${tri.max} triangles, 2..24 PBR materials, at most 8 embedded images/textures (PNG/JPEG, <= 1024 px), and differs cleanly from existing holes.`,
   ].join('\n');
 
   return {
     item_id: h.id,
     title,
+    reserved,
+    status: reserved ? 'reserved_seed' : 'open',
     brief,
     acceptance,
     slot_path: `parts/${h.id}`,
@@ -73,11 +83,11 @@ export function buildItemDoc(h, index) {
     points: TIER_POINTS[h.tier],
     depends_on: [],
     detail: {
-      summary: `${h.theme} Par ${h.parRange[0]} to ${h.parRange[1]}, ${tri.min} to ${tri.max} triangles.`,
+      summary: `${reserved ? 'Reserved founding seed slot (not open on the desk). ' : ''}${h.theme} Par ${h.parRange[0]} to ${h.parRange[1]}, ${tri.min} to ${tri.max} triangles.`,
       tier: h.tier,
       effort: TIER_EFFORT[h.tier],
       preview: h.seed ? `thumbs/${h.id}.svg` : `thumbs/slot-${h.id}.svg`,
-      needs: ['Blender 4.0+', 'Embedded glTF 2.0', 'Verified witness putt'],
+      needs: ['Blender 4.0+', 'Embedded glTF 2.0 (<= 8 images/textures)', 'Verified witness putt'],
     },
     spec: {
       hole_number: holeNum,
@@ -88,6 +98,8 @@ export function buildItemDoc(h, index) {
       limits: {
         max_files: 3,
         max_bytes: 2 * 1024 * 1024,
+        max_textures: 8,
+        max_texture_dim: 1024,
       },
     },
   };
