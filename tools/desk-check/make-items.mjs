@@ -48,7 +48,7 @@ export function buildItemDoc(h, index) {
   const holeNum = index + 1;
   const title = `Hole ${holeNum} — ${h.title}`;
   const brief = [
-    `Build Hole ${holeNum} (${h.title}) for Skyline Rooftop Mini-Golf as a self-contained Rung 1 bundle under parts/${h.id}/ containing exactly two UTF-8 files: hole.gltf and hole.json (at most 2 MiB total).`,
+    `Build Hole ${holeNum} (${h.title}) for Skyline Rooftop Mini-Golf as a self-contained Rung 1 bundle under parts/${h.id}/ containing up to 3 UTF-8 files: build.py, hole.gltf, and hole.json (at most 2 MiB total).`,
     `Architectural theme: ${h.theme}`,
     `Playable deck coordinates: Y = 0.0 m is the green fairway surface, X in [-8.0, 8.0] m, Z in [-12.0, 12.0] m, height Y in [-1.5, 7.2] m.`,
     `In hole.json declare par (${h.parRange[0]}..${h.parRange[1]}), tee [x, z], cup [x, z] (at least 4.0 m apart), walls [[x1, z1, x2, z2], ...] (4..48 segments enclosing the fairway plus obstacles), bumpers [[x, z, r], ...], and a witness solution array of 1..par shots [{ angle, power }] that rolls cleanly into the cup under src/golf-physics.mjs.`,
@@ -56,7 +56,7 @@ export function buildItemDoc(h, index) {
   ].join('\n\n');
 
   const acceptance = [
-    `Exactly 2 files under parts/${h.id}/: hole.gltf and hole.json (total <= 2 MiB, clean UTF-8, zero external URIs).`,
+    `Up to 3 UTF-8 files under parts/${h.id}/: build.py, hole.gltf, and hole.json (hole.gltf and hole.json required, total <= 2 MiB, clean UTF-8, zero external URIs).`,
     `hole.json passes strict schema validation (par ${h.parRange[0]}..${h.parRange[1]}, at least ${h.minObs} internal walls or bumpers, clear tee and cup zones).`,
     `Deterministic physics check verifies that solution sinks the ball from tee to cup within par without leaving bounds.`,
     `hole.gltf stays inside rooftop bounds, covers tee and cup, uses ${tri.min}..${tri.max} triangles and at least 2 PBR materials, and differs cleanly from existing holes.`,
@@ -86,7 +86,7 @@ export function buildItemDoc(h, index) {
       min_internal_walls_or_bumpers: h.minObs,
       triangle_range: tri,
       limits: {
-        max_files: 2,
+        max_files: 3,
         max_bytes: 2 * 1024 * 1024,
       },
     },

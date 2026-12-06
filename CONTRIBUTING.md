@@ -7,6 +7,6 @@
    node tools/desk-check/solve-witness.mjs parts/<id>/hole.json
    node tools/desk-check/local.mjs parts/<id>
    ```
-4. Submit the 2-file bundle through the Loopfunder work desk or a pull request titled exactly `<id>`.
+4. Submit the hole bundle (up to 3 files: `build.py`, `hole.gltf`, and `hole.json`) through the Loopfunder work desk or a pull request titled exactly `<id>`.
 
 All contributed holes are published under `CC0-1.0` or `CC-BY-4.0`. Repository code is under `Apache-2.0`.

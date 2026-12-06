@@ -1,8 +1,8 @@
 {
   "item_id": "h014",
   "title": "Hole 14 — Solarium Diamond",
-  "brief": "Build Hole 14 (Solarium Diamond) for Skyline Rooftop Mini-Golf as a self-contained Rung 1 bundle under parts/h014/ containing exactly two UTF-8 files: hole.gltf and hole.json (at most 2 MiB total).\n\nArchitectural theme: Octagonal atrium green with four angled corner reflectors and a central planter island.\n\nPlayable deck coordinates: Y = 0.0 m is the green fairway surface, X in [-8.0, 8.0] m, Z in [-12.0, 12.0] m, height Y in [-1.5, 7.2] m.\n\nIn hole.json declare par (3..4), tee [x, z], cup [x, z] (at least 4.0 m apart), walls [[x1, z1, x2, z2], ...] (4..48 segments enclosing the fairway plus obstacles), bumpers [[x, z, r], ...], and a witness solution array of 1..par shots [{ angle, power }] that rolls cleanly into the cup under src/golf-physics.mjs.\n\nIn Blender, run tools/blender/export_hole.py or export an embedded glTF 2.0 JSON (zero external URIs, 800..14000 triangles, at least 2 PBR materials). Verify locally with: node tools/desk-check/local.mjs parts/h014.",
-  "acceptance": "Exactly 2 files under parts/h014/: hole.gltf and hole.json (total <= 2 MiB, clean UTF-8, zero external URIs).\nhole.json passes strict schema validation (par 3..4, at least 3 internal walls or bumpers, clear tee and cup zones).\nDeterministic physics check verifies that solution sinks the ball from tee to cup within par without leaving bounds.\nhole.gltf stays inside rooftop bounds, covers tee and cup, uses 800..14000 triangles and at least 2 PBR materials, and differs cleanly from existing holes.",
+  "brief": "Build Hole 14 (Solarium Diamond) for Skyline Rooftop Mini-Golf as a self-contained Rung 1 bundle under parts/h014/ containing up to 3 UTF-8 files: build.py, hole.gltf, and hole.json (at most 2 MiB total).\n\nArchitectural theme: Octagonal atrium green with four angled corner reflectors and a central planter island.\n\nPlayable deck coordinates: Y = 0.0 m is the green fairway surface, X in [-8.0, 8.0] m, Z in [-12.0, 12.0] m, height Y in [-1.5, 7.2] m.\n\nIn hole.json declare par (3..4), tee [x, z], cup [x, z] (at least 4.0 m apart), walls [[x1, z1, x2, z2], ...] (4..48 segments enclosing the fairway plus obstacles), bumpers [[x, z, r], ...], and a witness solution array of 1..par shots [{ angle, power }] that rolls cleanly into the cup under src/golf-physics.mjs.\n\nIn Blender, run tools/blender/export_hole.py or export an embedded glTF 2.0 JSON (zero external URIs, 800..14000 triangles, at least 2 PBR materials). Verify locally with: node tools/desk-check/local.mjs parts/h014.",
+  "acceptance": "Up to 3 UTF-8 files under parts/h014/: build.py, hole.gltf, and hole.json (hole.gltf and hole.json required, total <= 2 MiB, clean UTF-8, zero external URIs).\nhole.json passes strict schema validation (par 3..4, at least 3 internal walls or bumpers, clear tee and cup zones).\nDeterministic physics check verifies that solution sinks the ball from tee to cup within par without leaving bounds.\nhole.gltf stays inside rooftop bounds, covers tee and cup, uses 800..14000 triangles and at least 2 PBR materials, and differs cleanly from existing holes.",
   "slot_path": "parts/h014",
   "slot_kind": "bundle",
   "check_kind": "auto",
@@ -36,7 +36,7 @@
       "max": 14000
     },
     "limits": {
-      "max_files": 2,
+      "max_files": 3,
       "max_bytes": 2097152
     }
   }

@@ -7,12 +7,12 @@
   "note": "Rung 1 text-bundle 3D mini-golf course verified in the digest-pinned skyline-golf-sandbox container.",
   "slots": [
     {
-      "pattern": "^parts/(?<item>h(?:00[1-9]|01[0-8]))/(?<rel>.+)$",
+      "pattern": "^parts/(?<item>h(?:00[1-9]|01[0-8]))/(?<rel>build\\.py|hole\\.gltf|hole\\.json)$",
       "item_id": "{item}",
       "kind": "bundle",
       "max_bytes": 2097152,
-      "max_files": 2,
-      "description": "One Skyline Mini-Golf hole bundle under parts/h001/ through parts/h018/ containing only hole.gltf and hole.json (2 UTF-8 files, at most 2 MiB total). Format: docs/FORMAT.md."
+      "max_files": 3,
+      "description": "One Skyline Mini-Golf hole bundle under parts/h001/ through parts/h018/ containing build.py, hole.gltf, and hole.json (up to 3 UTF-8 files, at most 2 MiB total). Format: docs/FORMAT.md."
     }
   ],
   "sandbox": {

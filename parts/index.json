@@ -258,15 +258,15 @@
             "power": 12.5
           }
         ],
-        "bundle_sha256": "9d7fe16b1a03221f4c316447fc46ec059b54cd149132497e18ea16d9827b941f",
-        "total_bytes": 903269
+        "bundle_sha256": "02864dcab77dc81d8fe3a55b1505a416a1b1a23f4077a3aa74ddde9d30588051",
+        "total_bytes": 684312
       },
       "geometry": {
-        "total_bytes": 903269,
-        "gltf_bytes": 902079,
+        "total_bytes": 684312,
+        "gltf_bytes": 658297,
         "meta_bytes": 1190,
-        "triangles": 5556,
-        "vertices": 11034,
+        "triangles": 6928,
+        "vertices": 11490,
         "materials": 19,
         "par": 2,
         "witness_strokes": 1,
@@ -398,15 +398,15 @@
             "power": 11.184
           }
         ],
-        "bundle_sha256": "c4ee410403ccd8d6e48334c4c6de4ddf4c5de2051a024bffc94341ae5beba281",
-        "total_bytes": 1072038
+        "bundle_sha256": "def2f87dd7ce7c5be58cf70203f7879c2838f08a6b736f7e48c08b4b67a11910",
+        "total_bytes": 827040
       },
       "geometry": {
-        "total_bytes": 1072038,
-        "gltf_bytes": 1071083,
+        "total_bytes": 827040,
+        "gltf_bytes": 804741,
         "meta_bytes": 955,
-        "triangles": 7332,
-        "vertices": 14844,
+        "triangles": 7300,
+        "vertices": 14796,
         "materials": 17,
         "par": 3,
         "witness_strokes": 1,
@@ -544,15 +544,15 @@
             "power": 12
           }
         ],
-        "bundle_sha256": "96487dc50216f7b9f30a8391cd7ca60837f406fbc1d8f067e9c89f746c2eb3a9",
-        "total_bytes": 1009408
+        "bundle_sha256": "1023b51eec7dde8c645c43dfab809e682bb399058c27947d9b159652ecd7c37c",
+        "total_bytes": 778058
       },
       "geometry": {
-        "total_bytes": 1009408,
-        "gltf_bytes": 1008391,
+        "total_bytes": 778058,
+        "gltf_bytes": 752778,
         "meta_bytes": 1017,
-        "triangles": 6572,
-        "vertices": 12996,
+        "triangles": 7972,
+        "vertices": 13206,
         "materials": 17,
         "par": 3,
         "witness_strokes": 1,
@@ -561,19 +561,19 @@
         "bumpers": 1,
         "bbox": {
           "min": [
-            -6.2,
+            -6.18,
             -0.72,
-            -7.53
+            -7.55
           ],
           "max": [
-            6.5,
+            6.55,
             3.744,
-            8.3
+            8.35
           ],
           "size": [
-            12.7,
+            12.73,
             4.464,
-            15.83
+            15.9
           ]
         }
       }
@@ -732,15 +732,15 @@
             "power": 11
           }
         ],
-        "bundle_sha256": "652ad46d7ea81e0eba65b25d26c73c4db7da4e7dc2d4eab7affa4961a60e7937",
-        "total_bytes": 1068944
+        "bundle_sha256": "6c87149932fdda3484293fc8b7361a095d475e22bebc02727a4b6b0df31a4f1c",
+        "total_bytes": 829067
       },
       "geometry": {
-        "total_bytes": 1068944,
-        "gltf_bytes": 1067501,
+        "total_bytes": 829067,
+        "gltf_bytes": 801188,
         "meta_bytes": 1443,
-        "triangles": 6712,
-        "vertices": 12964,
+        "triangles": 7928,
+        "vertices": 13428,
         "materials": 18,
         "par": 3,
         "witness_strokes": 1,
@@ -755,12 +755,12 @@
           ],
           "max": [
             4.92,
-            5.094,
+            5.095,
             9.52
           ],
           "size": [
             9.84,
-            5.834,
+            5.835,
             19.04
           ]
         }
@@ -908,15 +908,15 @@
             "power": 10
           }
         ],
-        "bundle_sha256": "46e5132afc3f7cf9e87426c9644e22c8d52ff2969dbc58a5effe689fa1b6a4cb",
-        "total_bytes": 971697
+        "bundle_sha256": "ee68a68409060ba4946f906edb637d81fc3e4acf2db2e6f86aa8441c5f14ec07",
+        "total_bytes": 825884
       },
       "geometry": {
-        "total_bytes": 971697,
-        "gltf_bytes": 970399,
+        "total_bytes": 825884,
+        "gltf_bytes": 796800,
         "meta_bytes": 1298,
-        "triangles": 6364,
-        "vertices": 12208,
+        "triangles": 6476,
+        "vertices": 13024,
         "materials": 18,
         "par": 3,
         "witness_strokes": 1,
