@@ -100,3 +100,55 @@ export function buildCourse(board, localIndex) {
   const counts = { slots: slots.length, built: slots.filter((s) => s.built).length };
   return finish(slots, counts, 'desk');
 }
+
+export function resolveHashTarget(hash, course, localIndex = null) {
+  const id = typeof hash === 'string' ? hash.replace(/^#/, '').trim() : '';
+  if (!id) return { kind: 'default' };
+  const play = Array.isArray(course?.play) ? course.play : [];
+  const playIndex = play.findIndex((h) => h.id === id);
+  if (playIndex >= 0) {
+    return { kind: 'playable', id, playIndex, slot: play[playIndex] };
+  }
+  const number = holeNumberFromId(id);
+  if (number === null) return { kind: 'default' };
+
+  const slot = Array.isArray(course?.slots) ? course.slots.find((s) => s.id === id) ?? null : null;
+  const localItem = Array.isArray(localIndex?.items) ? localIndex.items.find((it) => it?.id === id) ?? null : null;
+  const name = slot?.name || holeName(localItem?.title) || `Hole ${number}`;
+
+  if (slot?.built && !slot.playable) {
+    return { kind: 'pending', id, number, name, maker: slot.maker ?? null };
+  }
+  const reserved = Boolean(localItem?.reserved || localItem?.status === 'reserved');
+  return { kind: 'unbuilt', id, number, name, reserved, open: Boolean(slot && !slot.built) };
+}
+
+export function unbuiltHoleNotice(target) {
+  if (!target || (target.kind !== 'unbuilt' && target.kind !== 'pending')) return null;
+  const code = target.id.toUpperCase();
+  if (target.kind === 'pending') {
+    return {
+      kicker: `${code} · Publishing shortly`,
+      title: `Hole ${target.number} not published yet`,
+      message: `${target.name} was merged by ${target.maker ?? 'a builder'} and is arriving on this page shortly. Play any built hole while it publishes.`,
+      status: `Hole ${target.number} (${target.name}) is not published yet.`,
+      showBuildLink: false,
+    };
+  }
+  if (target.reserved) {
+    return {
+      kicker: `${code} · Not built yet`,
+      title: `Hole ${target.number} not built yet`,
+      message: `${target.name} is a reserved founding slot and is not built yet. Play one of the built holes below or claim an open slot on Loopfunder.`,
+      status: `Hole ${target.number} (${target.name}) is not built yet.`,
+      showBuildLink: true,
+    };
+  }
+  return {
+    kicker: `${code} · Not built yet`,
+    title: `Hole ${target.number} not built yet`,
+    message: `${target.name} is not built yet. Claim this open slot on Loopfunder to build it, or play one of the built holes on the course.`,
+    status: `Hole ${target.number} (${target.name}) is not built yet.`,
+    showBuildLink: true,
+  };
+}

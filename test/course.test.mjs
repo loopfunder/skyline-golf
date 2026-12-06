@@ -5,6 +5,7 @@ import test from 'node:test';
 import { fileURLToPath } from 'node:url';
 import {
   buildCourse, courseCountsText, DESK_BOARD_URL, holeName, holeNumberFromId, holePositionLabel,
+  resolveHashTarget, unbuiltHoleNotice,
 } from '../src/course.mjs';
 
 const ROOT = fileURLToPath(new URL('../', import.meta.url));
@@ -91,13 +92,13 @@ test('new holes 1, 2, 3 and 9 are picked up from the desk with no code change', 
 
 test('a hole merged on the desk but not yet published on the site is listed but not played', () => {
   const board = liveBoard();
-  const it = board.items.find((x) => x.item_id === 'h009');
+  const it = board.items.find((x) => x.item_id === 'h013');
   it.state = 'merged';
   it.by = '~another-builder';
   const course = buildCourse(board, localIndex);
   assert.deepEqual(course.counts, { slots: 15, built: 6 });
   assert.equal(course.play.length, 5);
-  const slot = course.slots.find((s) => s.id === 'h009');
+  const slot = course.slots.find((s) => s.id === 'h013');
   assert.equal(slot.built, true);
   assert.equal(slot.playable, false);
 });
@@ -125,8 +126,43 @@ test('without the desk the published holes still play, and no count is shown', (
   assert.equal(course.source, 'site');
   assert.equal(course.counts, null);
   assert.equal(courseCountsText(course.counts), '');
-  assert.deepEqual(course.play.map((h) => h.id), ['h004', 'h005', 'h006', 'h007', 'h008']);
+  const expectedBuilt = localIndex.items.filter((it) => it.built).map((it) => it.id);
+  assert.deepEqual(course.play.map((h) => h.id), expectedBuilt);
   assert.equal(course.play[0].maker, '~census-lark');
+});
+
+test('unbuilt hole anchors (#h001 reserved and #h013 open) resolve to a clear not-built-yet notice', () => {
+  const course = buildCourse(liveBoard(), localIndex);
+
+  const playable = resolveHashTarget('#h005', course, localIndex);
+  assert.equal(playable.kind, 'playable');
+  assert.equal(playable.playIndex, 1);
+
+  const reservedTarget = resolveHashTarget('#h001', course, localIndex);
+  assert.equal(reservedTarget.kind, 'unbuilt');
+  assert.equal(reservedTarget.number, 1);
+  assert.equal(reservedTarget.reserved, true);
+  const reservedNotice = unbuiltHoleNotice(reservedTarget);
+  assert.match(reservedNotice.title, /Hole 1 not built yet/i);
+  assert.match(reservedNotice.message, /reserved founding slot/i);
+  assert.match(reservedNotice.status, /not built yet/i);
+
+  const openTarget = resolveHashTarget('#h013', course, localIndex);
+  assert.equal(openTarget.kind, 'unbuilt');
+  assert.equal(openTarget.number, 13);
+  assert.equal(openTarget.reserved, false);
+  assert.equal(openTarget.open, true);
+  const openNotice = unbuiltHoleNotice(openTarget);
+  assert.match(openNotice.title, /Hole 13 not built yet/i);
+  assert.match(openNotice.message, /not built yet/i);
+  assert.match(openNotice.status, /not built yet/i);
+
+  assert.equal(resolveHashTarget('', course, localIndex).kind, 'default');
+  assert.equal(resolveHashTarget('#not-a-hole', course, localIndex).kind, 'default');
+
+  const html = readFileSync(join(ROOT, 'index.html'), 'utf8');
+  assert.match(html, /id="sg-unbuilt"/);
+  assert.match(html, /id="sg-btn-play-built"/);
 });
 
 test('the desk is read with one plain GET that carries nothing about the player', () => {

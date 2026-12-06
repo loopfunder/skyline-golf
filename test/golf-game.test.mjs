@@ -188,7 +188,24 @@ test('registry builds complete 18-hole index and site obeys wording and safety r
   }
   assert.deepEqual(idx.items.filter(item => item.built).map(item => item.id).sort(), installed);
   assert.equal(idx.counts.built, installed.length);
-  assert.equal(idx.counts.open, idx.counts.total - installed.length);
+  assert.equal(idx.counts.reserved, 3);
+  assert.equal(idx.counts.open, idx.counts.total - installed.length - idx.counts.reserved);
+  for (const seedId of ['h001', 'h002', 'h003']) {
+    const idxEntry = idx.items.find(item => item.id === seedId);
+    assert.equal(idxEntry.reserved, true, `${seedId} should be marked reserved in parts/index.json`);
+    assert.equal(idxEntry.status, 'reserved', `${seedId} should have status=reserved in parts/index.json`);
+    const itemDoc = JSON.parse(readFileSync(join(ROOT, 'desk/items', `${seedId}.json`), 'utf8'));
+    assert.equal(itemDoc.reserved, true, `${seedId} should be marked reserved in desk/items`);
+    assert.equal(itemDoc.status, 'reserved_seed', `${seedId} should have status=reserved_seed in desk/items`);
+  }
+
+  const formatDoc = readFileSync(join(ROOT, 'docs/FORMAT.md'), 'utf8');
+  assert.match(formatDoc, /8 embedded images\/textures/);
+  assert.match(formatDoc, /\[-8\.0, 8\.0\]/);
+  assert.match(formatDoc, /\[-8\.8, 8\.8\]/);
+
+  const exportHelper = readFileSync(join(ROOT, 'tools/blender/export_hole.py'), 'utf8');
+  assert.match(exportHelper, /export_texcoords=True/);
 
   const html = readFileSync(join(ROOT, 'index.html'), 'utf8');
   assert.doesNotMatch(html, /https:\/\/(cdn|unpkg|jsdelivr|esm\.sh)/i);
@@ -206,5 +223,9 @@ test('registry builds complete 18-hole index and site obeys wording and safety r
   for (const f of ticketFiles) {
     const txt = readFileSync(join(ROOT, 'desk/items', f), 'utf8');
     assert.doesNotMatch(txt, /!/, `${f} must not contain exclamation marks`);
+    const doc = JSON.parse(txt);
+    assert.equal(doc.spec.limits.max_textures, 8, `${f} should declare max_textures=8`);
+    assert.match(doc.brief, /at most 8 embedded images\/textures/, `${f} brief should document 8-image texture cap`);
+    assert.match(doc.brief, /\[-8\.8, 8\.8\]/, `${f} brief should document glTF mesh envelope`);
   }
 });

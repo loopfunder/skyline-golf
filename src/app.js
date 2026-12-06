@@ -3,7 +3,9 @@
 // playable data comes from this site's parts/index.json. Scores stay in this tab: nothing about a
 // player is stored or sent anywhere.
 import { createGolfAudio } from './audio.js';
-import { buildCourse, courseCountsText, DESK_BOARD_URL, holePositionLabel } from './course.mjs';
+import {
+  buildCourse, courseCountsText, DESK_BOARD_URL, holePositionLabel, resolveHashTarget, unbuiltHoleNotice,
+} from './course.mjs';
 import { createGolfGame3D } from './game3d.js';
 import {
   cardFromSearch, cardLink, createRound, drawScorecard, scorecardRows, summaryLine,
@@ -122,10 +124,27 @@ async function init() {
     },
   });
 
-  async function selectHole(idx) {
+  function showUnbuiltNotice(target) {
+    const notice = unbuiltHoleNotice(target);
+    if (!notice) return;
+    $('sg-unbuilt-kicker').textContent = notice.kicker;
+    $('sg-unbuilt-title').textContent = notice.title;
+    $('sg-unbuilt-sub').textContent = notice.message;
+    const playBuiltBtn = $('sg-btn-play-built');
+    if (playBuiltBtn && play[0]) {
+      playBuiltBtn.textContent = `Play ${play[0].name}`;
+    }
+    const buildLink = $('sg-btn-unbuilt-claim');
+    if (buildLink) buildLink.hidden = !notice.showBuildLink;
+    $('sg-unbuilt').hidden = false;
+    $('sg-status').textContent = notice.status;
+  }
+
+  async function selectHole(idx, { updateHash = true } = {}) {
     if (idx < 0 || idx >= play.length) return;
     activeIndex = idx;
     $('sg-banner').hidden = true;
+    if (updateHash) $('sg-unbuilt').hidden = true;
     const item = play[idx];
     round.start(item.id);
     $('sg-hole-eyebrow').textContent = `${holePositionLabel(item.position, play.length)} · Par ${item.hole.par}`;
@@ -138,7 +157,9 @@ async function init() {
     $('sg-hole-note').textContent = item.hole.note ?? '';
     updateScoreHud();
     renderStrip();
-    window.history.replaceState(null, '', `${window.location.pathname}${window.location.search}#${item.id}`);
+    if (updateHash) {
+      window.history.replaceState(null, '', `${window.location.pathname}${window.location.search}#${item.id}`);
+    }
     await game.loadHole(item);
   }
 
@@ -324,12 +345,25 @@ async function init() {
   });
 
   $('sg-btn-replay').addEventListener('click', () => selectHole(activeIndex));
+  $('sg-btn-play-built')?.addEventListener('click', () => {
+    $('sg-unbuilt').hidden = true;
+    selectHole(0);
+  });
   $('sg-btn-next').addEventListener('click', () => {
     if (activeIndex === play.length - 1) {
       $('sg-banner').hidden = true;
       openScorecard();
     } else {
       selectHole(activeIndex + 1);
+    }
+  });
+
+  window.addEventListener('hashchange', () => {
+    const target = resolveHashTarget(window.location.hash, course, index);
+    if (target.kind === 'playable') {
+      void selectHole(target.playIndex);
+    } else if (target.kind === 'unbuilt' || target.kind === 'pending') {
+      showUnbuiltNotice(target);
     }
   });
 
@@ -353,9 +387,13 @@ async function init() {
   }
 
   const fromLink = cardFromSearch(window.location.search);
-  const hashId = window.location.hash.replace(/^#/, '');
-  const initial = Math.max(0, play.findIndex((h) => h.id === hashId));
-  const loading = selectHole(initial);
+  const hashTarget = resolveHashTarget(window.location.hash, course, index);
+  const isUnbuiltTarget = hashTarget.kind === 'unbuilt' || hashTarget.kind === 'pending';
+  const initial = hashTarget.kind === 'playable' ? hashTarget.playIndex : 0;
+  const loading = selectHole(initial, { updateHash: !isUnbuiltTarget });
+  if (isUnbuiltTarget) {
+    showUnbuiltNotice(hashTarget);
+  }
   if (fromLink.status === 'ok') {
     sharedScores = fromLink.scores;
     openScorecard({ scores: sharedScores, kicker: 'Shared scorecard', shared: true });
@@ -363,7 +401,9 @@ async function init() {
     window.history.replaceState(null, '', `${window.location.pathname}${window.location.hash}`);
   }
   await loading;
-  if (fromLink.status === 'invalid') {
+  if (isUnbuiltTarget) {
+    showUnbuiltNotice(hashTarget);
+  } else if (fromLink.status === 'invalid') {
     $('sg-status').textContent = 'That scorecard link could not be read, so the course opened as normal.';
   }
 }
