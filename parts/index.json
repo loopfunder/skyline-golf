@@ -4,11 +4,42 @@
   "generated_by": "tools/registry/build-holes-index.mjs",
   "counts": {
     "total": 18,
-    "built": 0,
-    "open": 18,
-    "total_par": 0
+    "built": 5,
+    "open": 13,
+    "total_par": 14
   },
-  "credits": [],
+  "credits": [
+    {
+      "handle": "~census-lark",
+      "holes": [
+        {
+          "id": "h004",
+          "title": "Skylight Chevron Run"
+        },
+        {
+          "id": "h005",
+          "title": "Cedar Pergola Alley"
+        },
+        {
+          "id": "h006",
+          "title": "Copper Lantern Bend"
+        }
+      ]
+    },
+    {
+      "handle": "~rooftop-architect",
+      "holes": [
+        {
+          "id": "h007",
+          "title": "Chimney Stack Chicane"
+        },
+        {
+          "id": "h008",
+          "title": "Greenhouse Glass Gate"
+        }
+      ]
+    }
+  ],
   "items": [
     {
       "id": "h001",
@@ -104,10 +135,10 @@
       "title": "Hole 4 — Skylight Chevron Run",
       "tier": "starter",
       "points": 20,
-      "built": false,
-      "builder": null,
+      "built": true,
+      "builder": "~census-lark",
       "arrivedAt": null,
-      "preview": "thumbs/slot-h004.svg",
+      "preview": "shots/parts/h004.jpg",
       "detail": {
         "summary": "Angled chevron wall guiding bank shots past a recessed skylight frame toward a corner cup. Par 2 to 3, 400 to 8000 triangles.",
         "tier": "starter",
@@ -123,8 +154,143 @@
           "Verified witness putt"
         ]
       },
-      "hole": null,
-      "geometry": null
+      "hole": {
+        "gltfUrl": "parts/h004/hole.gltf",
+        "metaUrl": "parts/h004/hole.json",
+        "title": "Skylight Chevron Run",
+        "note": "Angled limestone-and-copper chevron bank walls guiding shots past a recessed pitched-glass rooftop skylight toward a corner cup.",
+        "licence": "CC-BY-4.0",
+        "tool": "Blender",
+        "tool_version": "5.3.0",
+        "par": 2,
+        "tee": [
+          -1.6,
+          6.4
+        ],
+        "cup": [
+          1.8,
+          -6.4
+        ],
+        "walls": [
+          [
+            -3.6,
+            8.4,
+            3.6,
+            8.4
+          ],
+          [
+            3.6,
+            8.4,
+            3.6,
+            -8.4
+          ],
+          [
+            3.6,
+            -8.4,
+            -3.6,
+            -8.4
+          ],
+          [
+            -3.6,
+            -8.4,
+            -3.6,
+            8.4
+          ],
+          [
+            -2.4,
+            -2.2,
+            0.3,
+            -2.2
+          ],
+          [
+            0.3,
+            -2.2,
+            0.3,
+            2.2
+          ],
+          [
+            0.3,
+            2.2,
+            -2.4,
+            2.2
+          ],
+          [
+            -2.4,
+            2.2,
+            -2.4,
+            -2.2
+          ],
+          [
+            3.6,
+            0.6,
+            1.9,
+            -1.5
+          ],
+          [
+            1.9,
+            -1.5,
+            3.6,
+            -3.6
+          ],
+          [
+            -3.6,
+            -4.6,
+            -0.6,
+            -8.4
+          ],
+          [
+            2.4,
+            -8.4,
+            3.6,
+            -7.2
+          ]
+        ],
+        "bumpers": [
+          [
+            1.9,
+            3.4,
+            0.38
+          ]
+        ],
+        "solution": [
+          {
+            "angle": 1.22173,
+            "power": 12.5
+          }
+        ],
+        "bundle_sha256": "9d7fe16b1a03221f4c316447fc46ec059b54cd149132497e18ea16d9827b941f",
+        "total_bytes": 903269
+      },
+      "geometry": {
+        "total_bytes": 903269,
+        "gltf_bytes": 902079,
+        "meta_bytes": 1190,
+        "triangles": 5556,
+        "vertices": 11034,
+        "materials": 19,
+        "par": 2,
+        "witness_strokes": 1,
+        "witness_bounces": 2,
+        "walls": 12,
+        "bumpers": 1,
+        "bbox": {
+          "min": [
+            -4.46,
+            -0.71,
+            -9.1
+          ],
+          "max": [
+            4.46,
+            2.27,
+            9.1
+          ],
+          "size": [
+            8.92,
+            2.98,
+            18.2
+          ]
+        }
+      }
     },
     {
       "id": "h005",
@@ -133,10 +299,10 @@
       "title": "Hole 5 — Cedar Pergola Alley",
       "tier": "starter",
       "points": 20,
-      "built": false,
-      "builder": null,
+      "built": true,
+      "builder": "~census-lark",
       "arrivedAt": null,
-      "preview": "thumbs/slot-h005.svg",
+      "preview": "shots/parts/h005.jpg",
       "detail": {
         "summary": "Slatted cedar pergola beams overhead with two staggered timber baffles down a long narrow lane. Par 2 to 3, 400 to 8000 triangles.",
         "tier": "starter",
@@ -152,8 +318,119 @@
           "Verified witness putt"
         ]
       },
-      "hole": null,
-      "geometry": null
+      "hole": {
+        "gltfUrl": "parts/h005/hole.gltf",
+        "metaUrl": "parts/h005/hole.json",
+        "title": "Cedar Pergola Alley",
+        "note": "Slatted western red cedar pergola colonnade casting golden-hour shadows across a narrow rooftop alley with two staggered timber baffles.",
+        "licence": "CC-BY-4.0",
+        "tool": "Blender",
+        "tool_version": "5.3.0",
+        "par": 3,
+        "tee": [
+          0,
+          8.2
+        ],
+        "cup": [
+          0,
+          -8.2
+        ],
+        "walls": [
+          [
+            -2.4,
+            -10,
+            2.4,
+            -10
+          ],
+          [
+            2.4,
+            -10,
+            2.4,
+            10
+          ],
+          [
+            2.4,
+            10,
+            -2.4,
+            10
+          ],
+          [
+            -2.4,
+            10,
+            -2.4,
+            -10
+          ],
+          [
+            -2.4,
+            -8.3,
+            -1.1,
+            -10
+          ],
+          [
+            2.4,
+            -8.3,
+            1.1,
+            -10
+          ],
+          [
+            -2.4,
+            2.8,
+            0.55,
+            2.2
+          ],
+          [
+            2.4,
+            -2.4,
+            -0.55,
+            -3
+          ]
+        ],
+        "bumpers": [
+          [
+            -1.1,
+            -5.7,
+            0.34
+          ]
+        ],
+        "solution": [
+          {
+            "angle": -1.0472,
+            "power": 11.184
+          }
+        ],
+        "bundle_sha256": "c4ee410403ccd8d6e48334c4c6de4ddf4c5de2051a024bffc94341ae5beba281",
+        "total_bytes": 1072038
+      },
+      "geometry": {
+        "total_bytes": 1072038,
+        "gltf_bytes": 1071083,
+        "meta_bytes": 955,
+        "triangles": 7332,
+        "vertices": 14844,
+        "materials": 17,
+        "par": 3,
+        "witness_strokes": 1,
+        "witness_bounces": 3,
+        "walls": 8,
+        "bumpers": 1,
+        "bbox": {
+          "min": [
+            -3.3,
+            -0.71,
+            -10.8
+          ],
+          "max": [
+            3.3,
+            3.557,
+            10.8
+          ],
+          "size": [
+            6.6,
+            4.267,
+            21.6
+          ]
+        }
+      }
     },
     {
       "id": "h006",
@@ -162,10 +439,10 @@
       "title": "Hole 6 — Copper Lantern Bend",
       "tier": "starter",
       "points": 20,
-      "built": false,
-      "builder": null,
+      "built": true,
+      "builder": "~census-lark",
       "arrivedAt": null,
-      "preview": "thumbs/slot-h006.svg",
+      "preview": "shots/parts/h006.jpg",
       "detail": {
         "summary": "Soft L-shaped rooftop terrace lit by corner brass lanterns and a single central rebound bollard. Par 2 to 3, 400 to 8000 triangles.",
         "tier": "starter",
@@ -181,8 +458,125 @@
           "Verified witness putt"
         ]
       },
-      "hole": null,
-      "geometry": null
+      "hole": {
+        "gltfUrl": "parts/h006/hole.gltf",
+        "metaUrl": "parts/h006/hole.json",
+        "title": "Copper Lantern Bend",
+        "note": "Soft L-shaped rooftop terrace framed by six corner brass-and-copper lanterns, a patinated copper arch, and a central rebound bollard.",
+        "licence": "CC-BY-4.0",
+        "tool": "Blender",
+        "tool_version": "5.3.0",
+        "par": 3,
+        "tee": [
+          -3,
+          5.8
+        ],
+        "cup": [
+          4,
+          -4.3
+        ],
+        "walls": [
+          [
+            -5.4,
+            7.6,
+            -0.6,
+            7.6
+          ],
+          [
+            -0.6,
+            7.6,
+            -0.6,
+            -0.6
+          ],
+          [
+            -0.6,
+            -0.6,
+            0.6,
+            -1.8
+          ],
+          [
+            0.6,
+            -1.8,
+            5.8,
+            -1.8
+          ],
+          [
+            5.8,
+            -1.8,
+            5.8,
+            -6.8
+          ],
+          [
+            5.8,
+            -6.8,
+            -2.6,
+            -6.8
+          ],
+          [
+            -2.6,
+            -6.8,
+            -5.4,
+            -4
+          ],
+          [
+            -5.4,
+            -4,
+            -5.4,
+            7.6
+          ],
+          [
+            4.5,
+            -6.8,
+            5.8,
+            -5.5
+          ]
+        ],
+        "bumpers": [
+          [
+            -2.3,
+            -3.7,
+            0.5
+          ]
+        ],
+        "solution": [
+          {
+            "angle": -1.26474,
+            "power": 12
+          }
+        ],
+        "bundle_sha256": "96487dc50216f7b9f30a8391cd7ca60837f406fbc1d8f067e9c89f746c2eb3a9",
+        "total_bytes": 1009408
+      },
+      "geometry": {
+        "total_bytes": 1009408,
+        "gltf_bytes": 1008391,
+        "meta_bytes": 1017,
+        "triangles": 6572,
+        "vertices": 12996,
+        "materials": 17,
+        "par": 3,
+        "witness_strokes": 1,
+        "witness_bounces": 2,
+        "walls": 9,
+        "bumpers": 1,
+        "bbox": {
+          "min": [
+            -6.2,
+            -0.72,
+            -7.53
+          ],
+          "max": [
+            6.5,
+            3.744,
+            8.3
+          ],
+          "size": [
+            12.7,
+            4.464,
+            15.83
+          ]
+        }
+      }
     },
     {
       "id": "h007",
@@ -191,10 +585,10 @@
       "title": "Hole 7 — Chimney Stack Chicane",
       "tier": "starter",
       "points": 20,
-      "built": false,
-      "builder": null,
+      "built": true,
+      "builder": "~rooftop-architect",
       "arrivedAt": null,
-      "preview": "thumbs/slot-h007.svg",
+      "preview": "shots/parts/h007.jpg",
       "detail": {
         "summary": "S-bend fairway weaving cleanly between two warm brick rooftop chimney stacks. Par 2 to 3, 400 to 8000 triangles.",
         "tier": "starter",
@@ -210,8 +604,167 @@
           "Verified witness putt"
         ]
       },
-      "hole": null,
-      "geometry": null
+      "hole": {
+        "gltfUrl": "parts/h007/hole.gltf",
+        "metaUrl": "parts/h007/hole.json",
+        "title": "Chimney Stack Chicane",
+        "note": "S-bend brick rooftop chicane weaving between twin corbeled kiln-brick chimney stacks with terracotta pots, cast-iron flue caps, and copper flashing.",
+        "licence": "CC-BY-4.0",
+        "tool": "Blender",
+        "tool_version": "5.3.0",
+        "par": 3,
+        "tee": [
+          -1.4,
+          7.1
+        ],
+        "cup": [
+          1.5,
+          -7.1
+        ],
+        "walls": [
+          [
+            -2.4,
+            8.8,
+            1.4,
+            8.8
+          ],
+          [
+            1.4,
+            8.8,
+            1.4,
+            3.2
+          ],
+          [
+            1.4,
+            3.2,
+            4.2,
+            0.6
+          ],
+          [
+            4.2,
+            0.6,
+            4.2,
+            -7
+          ],
+          [
+            4.2,
+            -7,
+            2.4,
+            -8.8
+          ],
+          [
+            2.4,
+            -8.8,
+            -1.4,
+            -8.8
+          ],
+          [
+            -1.4,
+            -8.8,
+            -1.4,
+            -3.2
+          ],
+          [
+            -1.4,
+            -3.2,
+            -4.2,
+            -0.6
+          ],
+          [
+            -4.2,
+            -0.6,
+            -4.2,
+            7
+          ],
+          [
+            -4.2,
+            7,
+            -2.4,
+            8.8
+          ],
+          [
+            -4.2,
+            3.1,
+            -1.55,
+            3.1
+          ],
+          [
+            -1.55,
+            3.1,
+            -1.55,
+            1.1
+          ],
+          [
+            -1.55,
+            1.1,
+            -4.2,
+            1.1
+          ],
+          [
+            4.2,
+            -3.1,
+            1.55,
+            -3.1
+          ],
+          [
+            1.55,
+            -3.1,
+            1.55,
+            -1.1
+          ],
+          [
+            1.55,
+            -1.1,
+            4.2,
+            -1.1
+          ]
+        ],
+        "bumpers": [
+          [
+            -0.25,
+            -5.2,
+            0.4
+          ]
+        ],
+        "solution": [
+          {
+            "angle": -1.44434,
+            "power": 11
+          }
+        ],
+        "bundle_sha256": "652ad46d7ea81e0eba65b25d26c73c4db7da4e7dc2d4eab7affa4961a60e7937",
+        "total_bytes": 1068944
+      },
+      "geometry": {
+        "total_bytes": 1068944,
+        "gltf_bytes": 1067501,
+        "meta_bytes": 1443,
+        "triangles": 6712,
+        "vertices": 12964,
+        "materials": 18,
+        "par": 3,
+        "witness_strokes": 1,
+        "witness_bounces": 2,
+        "walls": 16,
+        "bumpers": 1,
+        "bbox": {
+          "min": [
+            -4.92,
+            -0.74,
+            -9.52
+          ],
+          "max": [
+            4.92,
+            5.094,
+            9.52
+          ],
+          "size": [
+            9.84,
+            5.834,
+            19.04
+          ]
+        }
+      }
     },
     {
       "id": "h008",
@@ -220,10 +773,10 @@
       "title": "Hole 8 — Greenhouse Glass Gate",
       "tier": "starter",
       "points": 20,
-      "built": false,
-      "builder": null,
+      "built": true,
+      "builder": "~rooftop-architect",
       "arrivedAt": null,
-      "preview": "thumbs/slot-h008.svg",
+      "preview": "shots/parts/h008.jpg",
       "detail": {
         "summary": "Steel-framed conservatory arch opening onto a diamond putting green. Par 2 to 3, 400 to 8000 triangles.",
         "tier": "starter",
@@ -239,8 +792,155 @@
           "Verified witness putt"
         ]
       },
-      "hole": null,
-      "geometry": null
+      "hole": {
+        "gltfUrl": "parts/h008/hole.gltf",
+        "metaUrl": "parts/h008/hole.json",
+        "title": "Greenhouse Glass Gate",
+        "note": "Victorian wrought-iron and beveled glass conservatory gate with warm cedar trim and stone coping opening onto a diamond putting green.",
+        "licence": "CC-BY-4.0",
+        "tool": "Blender",
+        "tool_version": "5.3.0",
+        "par": 3,
+        "tee": [
+          0,
+          7.1
+        ],
+        "cup": [
+          0,
+          -6.9
+        ],
+        "walls": [
+          [
+            -2.6,
+            8.8,
+            2.6,
+            8.8
+          ],
+          [
+            2.6,
+            8.8,
+            2.6,
+            1.4
+          ],
+          [
+            2.6,
+            1.4,
+            5.2,
+            -3.5
+          ],
+          [
+            5.2,
+            -3.5,
+            2,
+            -8.8
+          ],
+          [
+            2,
+            -8.8,
+            -2,
+            -8.8
+          ],
+          [
+            -2,
+            -8.8,
+            -5.2,
+            -3.5
+          ],
+          [
+            -5.2,
+            -3.5,
+            -2.6,
+            1.4
+          ],
+          [
+            -2.6,
+            1.4,
+            -2.6,
+            8.8
+          ],
+          [
+            -2.6,
+            2.1,
+            -1.15,
+            2.1
+          ],
+          [
+            -1.15,
+            2.1,
+            -1.15,
+            0.7
+          ],
+          [
+            -1.15,
+            0.7,
+            -2.6,
+            0.7
+          ],
+          [
+            2.6,
+            0.7,
+            1.15,
+            0.7
+          ],
+          [
+            1.15,
+            0.7,
+            1.15,
+            2.1
+          ],
+          [
+            1.15,
+            2.1,
+            2.6,
+            2.1
+          ]
+        ],
+        "bumpers": [
+          [
+            0,
+            -3.5,
+            0.72
+          ]
+        ],
+        "solution": [
+          {
+            "angle": -1.6458,
+            "power": 10
+          }
+        ],
+        "bundle_sha256": "46e5132afc3f7cf9e87426c9644e22c8d52ff2969dbc58a5effe689fa1b6a4cb",
+        "total_bytes": 971697
+      },
+      "geometry": {
+        "total_bytes": 971697,
+        "gltf_bytes": 970399,
+        "meta_bytes": 1298,
+        "triangles": 6364,
+        "vertices": 12208,
+        "materials": 18,
+        "par": 3,
+        "witness_strokes": 1,
+        "witness_bounces": 2,
+        "walls": 14,
+        "bumpers": 1,
+        "bbox": {
+          "min": [
+            -6.027,
+            -0.75,
+            -9.52
+          ],
+          "max": [
+            6.027,
+            3.95,
+            9.52
+          ],
+          "size": [
+            12.054,
+            4.7,
+            19.04
+          ]
+        }
+      }
     },
     {
       "id": "h009",

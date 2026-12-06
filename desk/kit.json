@@ -5,5 +5,9 @@
   "stage": "golf-hole",
   "probeFile": "hole.json",
   "seedIds": ["h001", "h002", "h003"],
-  "pages": ["index.html", "src", "vendor", "parts", "shots", "thumbs", "docs", "LICENSE", "LICENSE-ASSETS", "CONTRIBUTING.md"]
+  "pages": ["index.html", "src", "vendor", "parts", "shots", "thumbs", "docs", "LICENSE", "LICENSE-ASSETS", "CONTRIBUTING.md"],
+  "remix": {
+    "grounded": false,
+    "real_scale": false
+  }
 }
