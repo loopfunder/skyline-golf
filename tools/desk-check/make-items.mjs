@@ -55,7 +55,7 @@ export function buildItemDoc(h, index) {
     );
   }
   briefParts.push(
-    `Build Hole ${holeNum} (${h.title}) for Skyline Rooftop Mini-Golf as a self-contained Rung 1 bundle under parts/${h.id}/ containing up to 3 UTF-8 files: build.py, hole.gltf, and hole.json (at most 2 MiB total).`,
+    `Build Hole ${holeNum} (${h.title}) for Skyline Rooftop Mini-Golf as a self-contained bundle under parts/${h.id}/ containing up to 3 UTF-8 files: build.py, hole.gltf, and hole.json (at most 8 MiB total).`,
     `Architectural theme: ${h.theme}`,
     `Coordinates: Y = 0.0 m is the green fairway surface. Playable hole.json deck bounds (tee, cup, walls, bumpers): X in [-8.0, 8.0] m, Z in [-12.0, 12.0] m. Outer hole.gltf 3D mesh envelope (including rims and architecture): X in [-8.8, 8.8] m, Z in [-12.8, 12.8] m, Y in [-1.6, 7.5] m.`,
     `In hole.json declare par (${h.parRange[0]}..${h.parRange[1]}), tee [x, z], cup [x, z] (at least 4.0 m apart), walls [[x1, z1, x2, z2], ...] (4..48 segments enclosing the fairway plus obstacles), bumpers [[x, z, r], ...], and a witness solution array of 1..par shots [{ angle, power }] that rolls cleanly into the cup under src/golf-physics.mjs.`,
@@ -64,7 +64,7 @@ export function buildItemDoc(h, index) {
   const brief = briefParts.join('\n\n');
 
   const acceptance = [
-    `Up to 3 UTF-8 files under parts/${h.id}/: build.py, hole.gltf, and hole.json (hole.gltf and hole.json required, total <= 2 MiB, clean UTF-8, zero external URIs).`,
+    `Up to 3 UTF-8 files under parts/${h.id}/: build.py, hole.gltf, and hole.json (hole.gltf and hole.json required, total <= 8 MiB, clean UTF-8, zero external URIs).`,
     `hole.json passes strict schema validation (playable deck X in [-8.0, 8.0] m, Z in [-12.0, 12.0] m, par ${h.parRange[0]}..${h.parRange[1]}, at least ${h.minObs} internal walls or bumpers, clear tee and cup zones).`,
     `Deterministic physics check verifies that solution sinks the ball from tee to cup within par without leaving bounds.`,
     `hole.gltf stays inside the rooftop mesh envelope (X in [-8.8, 8.8] m, Z in [-12.8, 12.8] m, Y in [-1.6, 7.5] m), covers tee and cup, uses ${tri.min}..${tri.max} triangles, 2..24 PBR materials, at most 8 embedded images/textures (PNG/JPEG, <= 1024 px), and differs cleanly from existing holes.`,
@@ -97,7 +97,7 @@ export function buildItemDoc(h, index) {
       triangle_range: tri,
       limits: {
         max_files: 3,
-        max_bytes: 2 * 1024 * 1024,
+        max_bytes: 8 * 1024 * 1024,
         max_textures: 8,
         max_texture_dim: 1024,
       },

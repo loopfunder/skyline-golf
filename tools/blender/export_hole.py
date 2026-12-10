@@ -21,7 +21,7 @@ from pathlib import Path
 import bpy
 
 ROOT = Path(__file__).resolve().parents[2]
-MAX_BUNDLE_BYTES = 2 * 1024 * 1024
+MAX_BUNDLE_BYTES = 8 * 1024 * 1024
 ALLOWED_LICENCES = ("CC0-1.0", "CC-BY-4.0")
 
 

@@ -18,7 +18,7 @@ import {
 
 export const STAGE = 'golf-hole';
 export const MAX_BUNDLE_FILES = 3;
-export const MAX_BUNDLE_BYTES = 2 * 1024 * 1024;
+export const MAX_BUNDLE_BYTES = 8 * 1024 * 1024;
 export const ALLOWED_BUNDLE_FILES = new Set(['build.py', 'hole.gltf', 'hole.json']);
 export const ALLOWED_LICENCES = new Set(['CC0-1.0', 'CC-BY-4.0']);
 

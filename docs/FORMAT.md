@@ -1,6 +1,6 @@
 # Hole Bundle Format (`parts/<id>/`)
 
-Each hole submission consists of up to 3 UTF-8 files (at most 2 MiB combined):
+Each hole submission consists of up to 3 UTF-8 files (at most 8 MiB combined):
 
 1. `hole.gltf`: Embedded glTF 2.0 JSON (`data:application/octet-stream;base64,...` buffer URI, zero external URIs, zero cameras/lights/skins/animations, unnormalized `float32` `POSITION` accessors).
    - Playable fairway surface sits at `Y = 0.0` m.
