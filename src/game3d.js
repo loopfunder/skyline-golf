@@ -1,4 +1,5 @@
 // Interactive Three.js 3D viewport + drag-to-aim putting controller for Skyline Rooftop Mini-Golf.
+import { buildScenery } from './scenery.js';
 import * as THREE from '../vendor/three.mjs';
 import { applyModelTextures, disposeModel, loadPartModel, modelTextureBytes } from './gltf-loader.js';
 import { detectBrowserDevice, renderCaps } from './gpu-budget.js';
@@ -115,11 +116,11 @@ function createSkyDome(sunDir) {
     new THREE.SphereGeometry(165, 32, 24),
     new THREE.ShaderMaterial({
       uniforms: {
-        uSunDir: { value: sunDir.clone().normalize() },
-        uZenith: { value: new THREE.Color('#356ba8') },
-        uMidSky: { value: new THREE.Color('#80add6') },
-        uHorizon: { value: new THREE.Color('#ecd0ad') },
-        uBelow: { value: new THREE.Color('#2d3e52') },
+        uSunDir: { value: new THREE.Vector3(-.54, .115, -.95).normalize() },
+        uZenith: { value: new THREE.Color('#214772') },
+        uMidSky: { value: new THREE.Color('#908ba9') },
+        uHorizon: { value: new THREE.Color('#ffc189') },
+        uBelow: { value: new THREE.Color('#796578') },
         uSunGlow: { value: new THREE.Color('#ffdfa4') },
       },
       vertexShader: `
@@ -149,7 +150,9 @@ function createSkyDome(sunDir) {
           }
           float sunAmt = max(dot(d, uSunDir), 0.0);
           col += uSunGlow * (pow(sunAmt, 10.0) * 0.28 + pow(sunAmt, 96.0) * 0.72);
+          col += uSunGlow * (pow(sunAmt, 440.) + 4. * smoothstep(.9988,.999,sunAmt));
           gl_FragColor = vec4(col, 1.0);
+          #include <colorspace_fragment>
         }
       `,
       side: THREE.BackSide,
@@ -181,7 +184,7 @@ function createFacadeTexture() {
   c.height = 256;
   const ctx = c.getContext('2d');
   if (!ctx) return null;
-  ctx.fillStyle = '#3f5166';
+  ctx.fillStyle = '#324258';
   ctx.fillRect(0, 0, 128, 256);
   for (let row = 0; row < 28; row++) {
     const y = 6 + row * 9;
@@ -189,7 +192,7 @@ function createFacadeTexture() {
     ctx.fillRect(6, y, 116, 4);
     for (let col = 0; col < 6; col++) {
       if ((row * 7 + col * 11) % 9 === 0) {
-        ctx.fillStyle = 'rgba(255, 222, 162, 0.42)';
+        ctx.fillStyle = '#ffda91';
         ctx.fillRect(10 + col * 19, y, 13, 4);
       }
     }
@@ -203,8 +206,9 @@ function createFacadeTexture() {
 
 export function createGolfGame3D({ host, audio, onStroke, onSink, onStatus, onPower }) {
   const scene = new THREE.Scene();
+  scene.add(buildScenery());
   scene.background = new THREE.Color('#c8baa8');
-  scene.fog = new THREE.Fog('#d9c7b2', 42, 146);
+  scene.fog = new THREE.Fog('#f3ad8c', 18, 116);
 
   const camera = new THREE.PerspectiveCamera(46, Math.max(1, host.clientWidth) / Math.max(1, host.clientHeight), 0.1, 220);
   camera.position.set(0, 10.5, 14.5);
@@ -222,14 +226,14 @@ export function createGolfGame3D({ host, audio, onStroke, onSink, onStatus, onPo
 
   const envRT = buildSkylineEnvironment(renderer);
   scene.environment = envRT.texture;
-  scene.environmentIntensity = 0.85;
+  scene.environmentIntensity = 0.79;
 
   // Golden-afternoon rooftop sunlight + cool sky hemisphere fill + sky rim
   const hemi = new THREE.HemisphereLight('#b8dbfa', '#4f473e', 0.78);
   scene.add(hemi);
 
-  const sun = new THREE.DirectionalLight('#ffe6bc', 2.45);
-  sun.position.set(17, 21, 12);
+  const sun = new THREE.DirectionalLight('#ffe3b3', 3.55);
+  sun.position.set(-19, 15, -17);
   sun.castShadow = true;
   sun.shadow.mapSize.set(caps.shadowMapSize, caps.shadowMapSize);
   sun.shadow.camera.near = 4;
@@ -255,14 +259,14 @@ export function createGolfGame3D({ host, audio, onStroke, onSink, onStatus, onPo
   const skylineGroup = new THREE.Group();
   const facadeTex = createFacadeTexture();
   const midTowerMat = new THREE.MeshStandardMaterial({
-    color: '#5a6a7d',
+    color: '#a5bfd7',
     map: facadeTex,
     roughness: 0.72,
     metalness: 0.18,
     envMapIntensity: 0.85,
   });
   const farTowerMat = new THREE.MeshStandardMaterial({
-    color: '#6b7a8c',
+    color: '#596582', map: facadeTex,
     roughness: 0.88,
     metalness: 0.08,
     envMapIntensity: 0.5,
@@ -275,11 +279,11 @@ export function createGolfGame3D({ host, audio, onStroke, onSink, onStatus, onPo
   const warmBeaconMat = new THREE.MeshBasicMaterial({ color: '#ffe1a8' });
 
   // Inner mid-distance towers with architectural setbacks & rooftop mechanical crowns
-  const innerRing = 28;
+  const innerRing = 40;
   for (let i = 0; i < innerRing; i++) {
     const a = (i / innerRing) * Math.PI * 2 + 0.08;
-    const dist = 32 + (i % 4) * 6.5;
-    const h = 16 + ((i * 11) % 24);
+    const dist = 33 + (i % 4) * 7.5;
+    const h = 17 + ((i * 13) % 24);
     const w = 4.2 + (i % 3) * 1.9;
     const d = 4.0 + ((i + 1) % 3) * 1.6;
     const baseY = -28;
@@ -306,11 +310,11 @@ export function createGolfGame3D({ host, audio, onStroke, onSink, onStatus, onPo
   }
 
   // Far metropolitan horizon silhouette fading into the golden-afternoon haze
-  const outerRing = 42;
+  const outerRing = 65;
   for (let i = 0; i < outerRing; i++) {
     const a = (i / outerRing) * Math.PI * 2 + 0.04;
     const dist = 66 + (i % 5) * 9.0;
-    const h = 22 + ((i * 17) % 34);
+    const h = 28 + ((i * 17) % 36);
     const w = 5.5 + (i % 4) * 2.4;
     const d = 5.2 + ((i + 2) % 3) * 2.1;
     const mesh = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), farTowerMat);
@@ -711,8 +715,8 @@ export function createGolfGame3D({ host, audio, onStroke, onSink, onStatus, onPo
         const len = Math.max(0.5, Math.hypot(toCupX, toCupZ));
         const dirX = toCupX / len;
         const dirZ = toCupZ / len;
-        target.set(ball.x + dirX * 2.5, 0.3, ball.z + dirZ * 2.5);
-        desiredPos.set(ball.x - dirX * 7.8, 6.2, ball.z - dirZ * 7.8);
+        target.set(ball.x + dirX * 3.3, .96, ball.z + dirZ * 3.3);
+        desiredPos.set(ball.x - dirX * 7.65, 4.68, ball.z - dirZ * 7.65);
       }
       camera.position.lerp(desiredPos, 0.08);
       camera.lookAt(target);
