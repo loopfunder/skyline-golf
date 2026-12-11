@@ -117,6 +117,7 @@ function createSkyDome(sunDir) {
     new THREE.ShaderMaterial({
       uniforms: {
         uSunDir: { value: new THREE.Vector3(-.54, .115, -.95).normalize() },
+        uNight: {value:0},
         uZenith: { value: new THREE.Color('#214772') },
         uMidSky: { value: new THREE.Color('#908ba9') },
         uHorizon: { value: new THREE.Color('#ffc189') },
@@ -136,7 +137,19 @@ function createSkyDome(sunDir) {
         uniform vec3 uMidSky;
         uniform vec3 uHorizon;
         uniform vec3 uBelow;
+        uniform float uNight;
         uniform vec3 uSunGlow;
+        float hash21(vec2 p) {
+          vec3 a=fract(vec3(p.xyx)*.1031);
+          a+=dot(a,a.yzx+33.33);
+          return fract((a.x+a.y)*a.z);
+        }
+        float cloud(vec2 p) {
+          vec2 base=floor(p), t=fract(p);
+          t=t*t*(3.-2.*t);
+          return mix(mix(hash21(base),hash21(base+vec2(1,0)),t.x),
+                     mix(hash21(base+vec2(0,1)),hash21(base+vec2(1)),t.x),t.y);
+        }
         varying vec3 vWorldDir;
         void main() {
           vec3 d = normalize(vWorldDir);
@@ -148,6 +161,12 @@ function createSkyDome(sunDir) {
           } else {
             col = mix(uHorizon * 0.72, uBelow, smoothstep(0.0, 0.38, -y));
           }
+          vec2 uv=d.xz/max(.028,d.y+.024);
+          float haze=cloud(uv*1.4)+cloud(uv*3.4)*.48+cloud(uv*9.)*.18;
+          col=mix(col,mix(vec3(1.,.37,.21),vec3(.15,.1,.25),uNight),
+             .34*smoothstep(.39,1.22,haze)*smoothstep(.0,.11,y));
+          vec2 star=vec2(atan(d.x,d.z)*117.,d.y*114.);
+          col+=vec3(.7,.86,1.)*uNight*step(.984,hash21(floor(star)))*(1.-smoothstep(.02,.15,length(fract(star)-.5)));
           float sunAmt = max(dot(d, uSunDir), 0.0);
           col += uSunGlow * (pow(sunAmt, 10.0) * 0.28 + pow(sunAmt, 96.0) * 0.72);
           col += uSunGlow * (pow(sunAmt, 440.) + 4. * smoothstep(.9988,.999,sunAmt));
@@ -177,21 +196,23 @@ function createContactShadowTexture() {
   return new THREE.CanvasTexture(c);
 }
 
-function createFacadeTexture() {
+function createFacadeTexture(lights=false) {
   if (typeof document === 'undefined') return null;
   const c = document.createElement('canvas');
   c.width = 128;
   c.height = 256;
   const ctx = c.getContext('2d');
   if (!ctx) return null;
-  ctx.fillStyle = '#324258';
+  ctx.fillStyle = lights ? '#000000' : '#324258';
   ctx.fillRect(0, 0, 128, 256);
   for (let row = 0; row < 28; row++) {
     const y = 6 + row * 9;
     ctx.fillStyle = row % 4 === 0 ? 'rgba(24, 34, 48, 0.55)' : 'rgba(195, 212, 228, 0.18)';
-    ctx.fillRect(6, y, 116, 4);
+    if (!lights) ctx.fillRect(6, y, 116, 4);
     for (let col = 0; col < 6; col++) {
-      if ((row * 7 + col * 11) % 9 === 0) {
+      const seed=Math.abs(Math.sin(row*42.14+col*81.64)*4231)%1;
+      if(!lights){ctx.fillStyle=seed>.48?'#213349':'#516078';ctx.fillRect(8+col*19,y-1,14,6)}
+      if (seed > .69) {
         ctx.fillStyle = '#ffda91';
         ctx.fillRect(10 + col * 19, y, 13, 4);
       }
@@ -206,7 +227,8 @@ function createFacadeTexture() {
 
 export function createGolfGame3D({ host, audio, onStroke, onSink, onStatus, onPower }) {
   const scene = new THREE.Scene();
-  scene.add(buildScenery());
+  const terrace=buildScenery();
+  scene.add(terrace);
   scene.background = new THREE.Color('#c8baa8');
   scene.fog = new THREE.Fog('#f3ad8c', 18, 116);
 
@@ -323,6 +345,24 @@ export function createGolfGame3D({ host, audio, onStroke, onSink, onStatus, onPo
     skylineGroup.add(mesh);
   }
   scene.add(skylineGroup);
+  const windowLights=createFacadeTexture(true);
+  for(const facade of [midTowerMat,farTowerMat]){
+    facade.emissiveMap=windowLights;facade.emissive.setHex(0xffcc9c);facade.emissiveIntensity=.8;
+  }
+  function blueHour(on){
+    const sky=skyDome.material.uniforms;
+    sky.uNight.value=on?1:0;
+    sky.uHorizon.value.setHex(on?0x995882:0xffc189);
+    sky.uMidSky.value.setHex(on?0x23375c:0x908ba9);
+    sky.uZenith.value.setHex(on?0x060e29:0x214772);
+    sky.uSunGlow.value.setHex(on?0x7398cf:0xffdfa4);
+    scene.fog.color.setHex(on?0x414478:0xf3ad8c);
+    sun.color.setHex(on?0xa8bdff:0xffe3b3);
+    sun.intensity=on?1.43:3.55;
+    hemi.intensity=on?.63:.78;
+    for(const facade of [midTowerMat,farTowerMat]) facade.emissiveIntensity=on?3:.8;
+    terrace.userData.blueHour(on);
+  }
 
   // Subtle architectural concrete rooftop tower structure beneath the playing deck
   const roofUnderSlab = new THREE.Mesh(
@@ -731,6 +771,7 @@ export function createGolfGame3D({ host, audio, onStroke, onSink, onStatus, onPo
     resetBall,
     playWitnessDemo,
     cycleCameraMode,
+    blueHour,
     setOrbitPreset(angle, pitch, dist) {
       cameraMode = 'orbit';
       orbitAngle = angle;

@@ -85,6 +85,13 @@ async function init() {
     $('sg-total-score').textContent = String(total);
   }
 
+  const lighting=document.getElementById('sg-btn-light');
+  lighting?.addEventListener('click',()=>{
+    const on=lighting.getAttribute('aria-pressed')!=='true';
+    lighting.setAttribute('aria-pressed',String(on));
+    lighting.textContent=on?'Sunset':'Blue hour';
+    game.blueHour(on);
+  });
   const game = createGolfGame3D({
     host: $('sg-canvas-host'),
     audio,

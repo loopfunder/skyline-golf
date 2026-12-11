@@ -43,7 +43,43 @@ export function buildScenery() {
   const leaf = surface(0x38663e, 0.02, 0.7, true);
   const sage = surface(0x739650);
   const opal = luminous(0xffedb5);
+  const glass = spill(0xffcb61, 0.45);
+  const floorLight = spill(0xffac4f, 0.25);
+  const bloom = new THREE.PlaneGeometry(1, 1);
+  const lavender = surface(0xad88cc, 0.01, 0.72);
+  lavender.name = 'lavender';
+  const timber = surface(0x9b5333);
+  const terracotta = surface(0xb45e44);
   const bud = new THREE.SphereGeometry(0.5, 8, 6);
+  // Oil-finished boards with a different cut at every fourth seam.
+  if (typeof document !== 'undefined') {
+    const c = document.createElement('canvas');
+    c.width = 128;
+    c.height = 1024;
+    const ctx = c.getContext('2d');
+    ctx.fillStyle = '#f4e2ce';
+    ctx.fillRect(0, 0, 128, 1024);
+    for (let j = 0; j < 110; j++) {
+      ctx.strokeStyle = j % 3 ? 'rgba(94,56,25,.19)' : 'rgba(245,220,194,.5)';
+      ctx.lineWidth = 1 + (j % 3);
+      ctx.beginPath();
+      const x = (j * 31) % 128;
+      ctx.moveTo(x, -2);
+      ctx.bezierCurveTo(x + 15 * Math.sin(j), 320, x + 8 * Math.cos(j), 680, x, 1024);
+      ctx.stroke();
+    }
+    for (let i = 0; i < 8; i++) {
+      ctx.fillStyle = '#643e2c';
+      ctx.fillRect(0, i * 128, 128, 1.6);
+      for (const x of [17, 111]) {
+        ctx.fillStyle = '#7d6552';
+        ctx.fillRect(x, i * 128 + 4, 4, 2);
+      }
+    }
+    oak.map = new THREE.CanvasTexture(c);
+    oak.map.colorSpace = THREE.SRGBColorSpace;
+    oak.map.anisotropy = 4;
+  }
   // Always leave the 12 x 16 m playing envelope clear. Timber runs underneath the course.
   for (let i = 0; i < 79; i++) place(oak, (i - 39) * 0.2, -0.228, 0, 0.194, 0.018, 19.4);
   for (const side of [-1, 1]) {
@@ -61,6 +97,30 @@ export function buildScenery() {
     for (let j = -2; j <= 2; j++) {
       const x = side * 7,
         z = j * 3.75;
+      place(floorLight, side * 6.56, -0.215, z, 0.94, 2.35, 1, 0, 0, bloom, -Math.PI / 2);
+      for (let t = 0; t < 5; t++) {
+        place(timber, x, 0.03, z + (t - 2) * 0.52, 0.95, 0.47, 0.045);
+        for (const dir of [-1, 1]) place(bronze, x + dir * 0.37, -0.16, z + (t - 2) * 0.52, 0.11, 0.12, 0.09);
+      }
+      for (let k = 0; k < 24; k++) {
+        const a = k * 0.43,
+          tx = x + 0.28 * Math.cos(k * 4),
+          tz = z + Math.sin(a) * 1.13;
+        const h = 0.39 + Math.sin(8 * k + j) * 0.135;
+        place(leaf, tx, 0.32 + h * 0.5, tz, 0.016, h, 0.016, 0, 0);
+        place(
+          k % 4 ? lavender : terracotta,
+          tx,
+          0.34 + h,
+          tz,
+          0.084,
+          0.25,
+          0.085,
+          k,
+          0.31 * Math.sin(k),
+          bud,
+        );
+      }
       place(planter, x, 0.041, z, 0.92, 0.52, 2.7);
       place(bronze, x, 0.312, z, 0.95, 0.04, 2.73);
       for (let k = 0; k < 13; k++) {
@@ -100,9 +160,52 @@ export function buildScenery() {
       );
       if (k % 2) {
         place(bronze, side * 7.65, y - 0.074, z, 0.05, 0.15, 0.05);
+        place(glass, side * 7.65, y - 0.2, z, 0.93, 0.93, 1, -side * 0.81, 0, bloom);
         place(opal, side * 7.65, y - 0.2, z, 0.127, 0.155, 0.127, 0, 0, bud);
       }
     }
   }
-  return finish();
+  // A pair of art deco seating bays beyond the far end of the playable roof.
+  for (const sign of [-1, 1]) {
+    const x = sign * 5.06;
+    for (let j = -2; j <= 2; j++) place(timber, x, 0.32, 8.96 + j * 0.104, 2, 0.068, 0.094);
+    for (let j = 0; j < 3; j++)
+      place(timber, x, 0.57 + j * 0.14, 9.24, 2, 0.12, 0.052, 0, 0, undefined, 0.12);
+    for (const side of [-1, 1]) {
+      place(baluster, x + side * 0.82, 0.08, 8.96, 0.097, 0.58, 0.51);
+      place(baluster, x + side * 0.82, 0.62, 9.24, 0.078, 0.7, 0.08);
+    }
+  }
+  const root = finish();
+  root.userData.blueHour = (on) => {
+    glass.opacity = on ? 0.79 : 0.45;
+    floorLight.opacity = on ? 0.58 : 0.25;
+    lavender.emissive.setHex(on ? 0x34204c : 0);
+  };
+  return root;
+}
+
+// Soft falloff cards are instanced along with the fixtures. No full-frame postprocessing.
+function spill(color, opacity) {
+  const mat = new THREE.MeshBasicMaterial({
+    color,
+    transparent: true,
+    opacity,
+    side: THREE.DoubleSide,
+    depthWrite: false,
+    toneMapped: false,
+  });
+  if (typeof document === 'undefined') return mat;
+  const c = document.createElement('canvas');
+  c.width = c.height = 96;
+  const ctx = c.getContext('2d');
+  const falloff = ctx.createRadialGradient(48, 48, 0, 48, 48, 48);
+  falloff.addColorStop(0, 'white');
+  falloff.addColorStop(0.18, 'rgba(255,255,255,.58)');
+  falloff.addColorStop(0.5, 'rgba(255,255,255,.18)');
+  falloff.addColorStop(1, 'rgba(255,255,255,0)');
+  ctx.fillStyle = falloff;
+  ctx.fillRect(0, 0, 96, 96);
+  mat.map = new THREE.CanvasTexture(c);
+  return mat;
 }
