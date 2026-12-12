@@ -1,0 +1,7 @@
+{
+  "version": 1,
+  "files": [
+    "tools/blender/course_materials.py",
+    "tools/blender/course_studio.py"
+  ]
+}
