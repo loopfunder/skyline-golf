@@ -53,6 +53,36 @@
       "makers": [
         "~skyline-terrace-guild"
       ]
+    },
+    "h013": {
+      "maker": "~studio-vet-alpha",
+      "makers": [
+        "~studio-vet-alpha"
+      ]
+    },
+    "h014": {
+      "maker": "~kestrel-workshop",
+      "makers": [
+        "~kestrel-workshop"
+      ]
+    },
+    "h015": {
+      "maker": "~loopfunder-team",
+      "makers": [
+        "~loopfunder-team"
+      ]
+    },
+    "h016": {
+      "maker": "~loopfunder-team",
+      "makers": [
+        "~loopfunder-team"
+      ]
+    },
+    "h018": {
+      "maker": "~loopfunder-team",
+      "makers": [
+        "~loopfunder-team"
+      ]
     }
   },
   "schema": "loopfunder-desk-credits-v1",
