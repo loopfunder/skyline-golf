@@ -6,6 +6,8 @@ Play the live course at `https://loopfunder.github.io/skyline-golf/` or claim an
 
 [**Sightlines from the tee**](docs/CRAFT.md) shows how three rooftops use detail to make a route easier to read.
 
+[**Last tee before dusk**](docs/SCENE.md) · 3 models in one scene, with maker credits and original files.
+
 ## How it works
 
 - In `parts/<id>/`, submit `hole.gltf` with all assets embedded and `hole.json` with the playable layout and verified solution. You may add `build.py`. See the [hole format](docs/FORMAT.md) for limits and reserved slots.
