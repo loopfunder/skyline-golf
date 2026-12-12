@@ -1,5 +1,12 @@
 """Procedural Blender 5.3 builder for Skyline Rooftop Mini-Golf hole h007 (Chimney Stack Chicane).
 
+Original course by ~rooftop-architect under CC-BY-4.0.
+Source https://github.com/loopfunder/skyline-golf/pull/21
+Restored geometry, ornament and materials by ~loopfunder-team.
+Rebuild from a checkout with Blender 5.3
+  blender -b --factory-startup --disable-autoexec --offline-mode -t 2 -P parts/h007/build.py
+
+Use -- --original --out original.gltf to inspect the first edition.
 Run headless:
   blender --background --factory-startup --disable-autoexec --offline-mode --python-exit-code 1 \
     --python parts/h007/build.py -- --out parts/h007/hole.gltf
@@ -15,6 +22,13 @@ from pathlib import Path
 import bmesh
 import bpy
 from mathutils import Vector
+
+
+sys.dont_write_bytecode = True
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parents[1] / "tools" / "blender"))
+import course_studio as s
+from math import atan2, cos, pi, sin, sqrt, tau
 
 
 def parse_out_path() -> Path:
@@ -290,8 +304,10 @@ def add_box(name: str, center_gltf, size_gltf, mat, rot_y: float = 0.0, bevel: f
     bmesh.ops.create_cube(bm, size=1.0)
     sx, sy, sz = size_gltf
     bmesh.ops.scale(bm, vec=(sx, sz, sy), verts=bm.verts)
+    if "--original" not in sys.argv and name.startswith(('perimeter_', 'lantern_')):
+        bevel = 0.0
     if bevel > 0.0:
-        bmesh.ops.bevel(bm, geom=list(bm.edges), offset=bevel, segments=2, affect="EDGES", clamp_overlap=True)
+        bmesh.ops.bevel(bm, geom=list(bm.edges), offset=bevel, segments=(2 if "--original" in sys.argv else 1), affect="EDGES", clamp_overlap=True)
     return finalize_bmesh(name, bm, mat, location=gltf_to_blender(*center_gltf), rot_euler=(0.0, 0.0, -rot_y))
 
 
@@ -439,8 +455,30 @@ def add_rail(prefix: str, pts_xz: list[tuple[float, float]], mats: dict):
 
 def build():
     bpy.ops.wm.read_factory_settings(use_empty=True)
-    tex = make_textures()
-    mats = make_materials(tex)
+    if "--original" in sys.argv:
+        mats = make_materials(make_textures())
+    else:
+        tokens = {
+            "granite": "WeatheredGranite",
+            "cast_iron": "CastIronFlue",
+            "copper": "PatinatedCopper",
+            "brass": "AgedBrushedBrass",
+            "clinker": "SootyClinkerBrick",
+            "limestone": "DressedLimestone",
+            "kiln_brick": "AgedKilnBrick",
+            "terracotta": "KilnTerracotta",
+            "cup_well": "RecessedCupWell",
+            "turf": "NaturalPuttingTurf",
+            "pennant": "PennantCrimson",
+            "tungsten": "WarmTungstenGlass",
+            "verdigris": "VerdigrisCopper",
+            "oiled_cedar": "WarmOiledCedar",
+            "boxwood_olive": "BoxwoodOlive",
+            "boxwood_deep": "BoxwoodDeep",
+            "dark_cedar": "DarkAgedCedar",
+            "tee_mat": "WovenTeeMat",
+        }
+        mats = {key: bpy.data.materials.new(token) for key, token in tokens.items()}
 
     # 1. S-bend deck, limestone step, and fairway turf (CCW in glTF XZ)
     s_poly = [
@@ -589,9 +627,56 @@ def export_hole_gltf(out_path: Path):
     out_path.write_text(json.dumps(doc, separators=(",", ":"), ensure_ascii=True) + "\n", encoding="utf-8")
 
 
+def details(hole):
+    """Glazed brick diamonds mark the chimneys like a pair of station badges."""
+    for sign, cx,cz,top in ((1,2.875,-2.10,4.08),(-1,-2.875,2.10,3.54)):
+        for side in (-1, 1):
+            # Diverging chevrons on the long sides of the upper fireboxes.
+            for i in range(5):
+                x=cx+(i-2)*.374
+                height=top-.967
+                def shape(mat,u,v,z):
+                    corners=[(x-u,cz+side*z,height),(x,cz+side*z,height-v),
+                             (x+u,cz+side*z,height),(x,cz+side*z,height+v)]
+                    if side==1:
+                        corners.reverse()
+                    s.store(mat,corners,[(0,1,2,3)])
+                shape('Ivory',.18,.369,.771)
+                shape('Patina',.129,.289,.772)
+                shape('Gold',.065,.152,.773)
+            for x in (cx-.83,cx+.83):
+                s.box('Limestone',x,cz+side*.77,top-1.77,top-1.455,.137,.094)
+                s.box('Copper',x,cz+side*.786,top-1.54,top-1.416,.199,.102)
+
+            # Lower furnace vents with a louvred face and rounded lintel.
+            z = cz + side*.892
+            s.box('Iron',cx,z,1.008,1.735,.806,.072)
+            for j in range(7):
+                s.box('Gold' if j in (0,6) else 'Copper',cx,z+side*.043,
+                      1.044+j*.095,1.093+j*.095,.705,.039)
+            for x in (cx-.435,cx+.435):
+                s.box('Limestone',x,z,1.005,1.79,.075,.126)
+            s.box('Limestone',cx,z,.945,1.048,1.064,.154)
+            for j in range(7):
+                a,b=pi*j/7,pi*(j+1)/7
+                def crown(angle):
+                    return (cx+.436*cos(angle),z,1.742+.30*sin(angle))
+                s.beam('Ivory' if j==3 else 'Limestone',crown(a),crown(b),.103,.135)
+            # Recess the existing cast-iron wall ties in an aged copper seat.
+            h=3.04 if sign==1 else 2.622
+            s.box('Copper',cx,cz+side*.78,h-.126,h+.126,.237,.047)
+        for offset in ((-.654,0,.654) if sign==1 else (-.654,.654)):
+            x=cx+offset
+            s.lathe('Gold',x,cz,[(top+.364,.18),(top+.417,.188)],8)
+            s.lathe('Copper',x,cz,[(top+.853,.176),(top+.949,.052)],8)
+
+
 def main():
     build()
-    export_hole_gltf(parse_out_path())
+    if "--original" in sys.argv:
+        export_hole_gltf(parse_out_path())
+        return
+    s.finish(HERE, parse_out_path(), "~rooftop-architect", 21, details)
 
 
 if __name__ == "__main__":

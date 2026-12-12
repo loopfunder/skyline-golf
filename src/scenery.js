@@ -80,7 +80,7 @@ export function buildScenery() {
     oak.map.colorSpace = THREE.SRGBColorSpace;
     oak.map.anisotropy = 4;
   }
-  // Always leave the 12 x 16 m playing envelope clear. Timber runs underneath the course.
+  // The timber runs beneath the course. fitBounds keeps taller fixtures outside it.
   for (let i = 0; i < 79; i++) place(oak, (i - 39) * 0.2, -0.228, 0, 0.194, 0.018, 19.4);
   for (const side of [-1, 1]) {
     for (const cross of [true, false]) {
@@ -177,6 +177,20 @@ export function buildScenery() {
     }
   }
   const root = finish();
+  // Include the farthest reach of a tilted leaf and the front of a bench.
+  // Give the model 10 cm of clearance on either axis while keeping the
+  // fixture heights, playing surface and physics in their original units.
+  const planterEdge = 7 - 0.23 - Math.hypot(0.36, 0.6) / 2;
+  const benchEdge = 8.96 - 0.51 / 2;
+  root.userData.fitBounds = (bounds) => {
+    const x = Math.max(Math.abs(bounds.min.x), Math.abs(bounds.max.x));
+    const z = Math.max(Math.abs(bounds.min.z), Math.abs(bounds.max.z));
+    root.scale.set(
+      Math.max(1, (x + 0.1) / planterEdge),
+      1,
+      Math.max(1, (z + 0.1) / benchEdge),
+    );
+  };
   root.userData.blueHour = (on) => {
     glass.opacity = on ? 0.79 : 0.45;
     floorLight.opacity = on ? 0.58 : 0.25;

@@ -1,5 +1,12 @@
 """Procedural Blender 5.3 builder for Skyline Rooftop Mini-Golf hole h008 (Greenhouse Glass Gate).
 
+Original course by ~rooftop-architect under CC-BY-4.0.
+Source https://github.com/loopfunder/skyline-golf/pull/20
+Restored geometry, ornament and materials by ~loopfunder-team.
+Rebuild from a checkout with Blender 5.3
+  blender -b --factory-startup --disable-autoexec --offline-mode -t 2 -P parts/h008/build.py
+
+Use -- --original --out original.gltf to inspect the first edition.
 Run headless:
   blender --background --factory-startup --disable-autoexec --offline-mode --python-exit-code 1 \
     --python parts/h008/build.py -- --out parts/h008/hole.gltf
@@ -15,6 +22,13 @@ from pathlib import Path
 import bmesh
 import bpy
 from mathutils import Euler, Vector
+
+
+sys.dont_write_bytecode = True
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parents[1] / "tools" / "blender"))
+import course_studio as s
+from math import atan2, cos, pi, sin, sqrt, tau
 
 
 def parse_out_path() -> Path:
@@ -274,6 +288,8 @@ def add_box(name: str, center_gltf, size_gltf, mat, rot_x: float = 0.0, rot_y: f
     bmesh.ops.create_cube(bm, size=1.0)
     sx, sy, sz = size_gltf
     bmesh.ops.scale(bm, vec=(sx, sz, sy), verts=bm.verts)
+    if "--original" not in sys.argv and name.startswith(('perimeter_', 'lantern_', 'wing_', 'planter_')):
+        bevel = 0.0
     if bevel > 0.0:
         bmesh.ops.bevel(bm, geom=list(bm.edges), offset=bevel, segments=1, affect="EDGES", clamp_overlap=True)
     return finalize_bmesh(name, bm, mat, location=gltf_to_blender(*center_gltf), rot_euler=(rot_x, -rot_z, -rot_y))
@@ -422,8 +438,30 @@ def add_rail(prefix: str, pts_xz: list[tuple[float, float]], mats: dict):
 
 def build():
     bpy.ops.wm.read_factory_settings(use_empty=True)
-    tex = make_textures()
-    mats = make_materials(tex)
+    if "--original" in sys.argv:
+        mats = make_materials(make_textures())
+    else:
+        tokens = {
+            "iron": "WroughtIronCharcoal",
+            "oiled_cedar": "WarmOiledCedar",
+            "brass": "AgedBrushedBrass",
+            "glass": "ConservatoryGlass",
+            "bronze": "PatinatedBronze",
+            "tungsten": "WarmTungstenGlass",
+            "cup_well": "RecessedCupWell",
+            "turf": "NaturalPuttingTurf",
+            "pennant": "PennantCrimson",
+            "verdigris": "VerdigrisCopper",
+            "limestone": "DressedLimestone",
+            "granite": "WeatheredGranite",
+            "terracotta": "KilnTerracotta",
+            "boxwood_olive": "BoxwoodOlive",
+            "boxwood_deep": "BoxwoodDeep",
+            "dark_cedar": "DarkAgedCedar",
+            "tee_mat": "WovenTeeMat",
+            "bevel_glass": "ConservatoryBevelGlass",
+        }
+        mats = {key: bpy.data.materials.new(token) for key, token in tokens.items()}
 
     # 1. Diamond deck, limestone step & putting turf (CCW in glTF XZ)
     d_poly = [
@@ -615,9 +653,46 @@ def export_hole_gltf(out_path: Path):
     out_path.write_text(json.dumps(doc, separators=(",", ":"), ensure_ascii=True) + "\n", encoding="utf-8")
 
 
+def details(hole):
+    """Vines and cut jewel panes pick out both faces of the glasshouse."""
+    for sign in (-1, 1):
+        cx=2.175*sign
+        s.box('Gold',cx,1.4,2.979,3.044,2.09,.086)
+        for x in (cx-.924,cx+.924):
+            s.lathe('Gold',x,1.4,[(3.032,.075),(3.119,.113),(3.311,.024)],8,False)
+        for side in (-1,1):
+            z=1.40+.700*side
+            s.box('Gold',cx,z,.80,.857,2.026,.108)
+            s.box('Patina',cx,z,1.948,2.007,2.026,.091)
+            for j in range(3):
+                x=cx+(j-1)*.61
+                pts=[(x-.254,z,1.409),(x,z,.946),(x+.254,z,1.409),(x,z,1.877)]
+                for a,b in zip(pts,pts[1:]+pts[:1]):
+                    s.beam('Gold',a,b,.023,.033)
+                panes=[(x+.68*(u-x),z+side*.001,1.409+.68*(v-1.409)) for u,_,v in pts]
+                if side==1:
+                    panes.reverse()
+                s.store('Turquoise' if j==1 else 'Reed',panes,[(0,1,2,3)])
+            s.vines(cx+.78*sign,z,2.195,.101,.95,1.33*sign+side,'Rose',4)
+            s.vines(cx-.79*sign,z,2.195,.071,.56,.87*sign-side,'Ivory',2)
+    for side in (-1,1):
+        p=[(1.186*cos(t),1.4+side*.627,2.055+1.186*sin(t)) for t in (pi*i/14 for i in range(15))]
+        for a,b in zip(p,p[1:]):
+            s.beam('Gold',a,b,.052,.089)
+
+    # Radial spindles physically join the previously floating armillary bands.
+    for j in range(10):
+        a=tau*j/10
+        s.rod('Gold',(0,-3.5,1.48),(.223*cos(a),-3.5+.223*sin(a),1.48),.017,5)
+    s.lathe('Lamp',0,-3.5,[(1.433,.061),(1.481,.091),(1.55,.035)],9)
+
+
 def main():
     build()
-    export_hole_gltf(parse_out_path())
+    if "--original" in sys.argv:
+        export_hole_gltf(parse_out_path())
+        return
+    s.finish(HERE, parse_out_path(), "~rooftop-architect", 20, details)
 
 
 if __name__ == "__main__":

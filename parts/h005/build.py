@@ -1,5 +1,12 @@
 """Procedural Blender 5.3 builder for Skyline Rooftop Mini-Golf hole h005 (Cedar Pergola Alley).
 
+Original course by ~census-lark under CC-BY-4.0.
+Source https://github.com/loopfunder/skyline-golf/pull/17
+Restored geometry, ornament and materials by ~loopfunder-team.
+Rebuild from a checkout with Blender 5.3
+  blender -b --factory-startup --disable-autoexec --offline-mode -t 2 -P parts/h005/build.py
+
+Use -- --original --out original.gltf to inspect the first edition.
 Run headless:
   blender --background --factory-startup --disable-autoexec --offline-mode --python-exit-code 1 \
     --python parts/h005/build.py -- --out parts/h005/hole.gltf
@@ -15,6 +22,13 @@ from pathlib import Path
 import bmesh
 import bpy
 from mathutils import Vector
+
+
+sys.dont_write_bytecode = True
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parents[1] / "tools" / "blender"))
+import course_studio as s
+from math import atan2, cos, pi, sin, sqrt, tau
 
 
 def parse_out_path() -> Path:
@@ -258,6 +272,8 @@ def add_box(name: str, center_gltf, size_gltf, mat, rot_y: float = 0.0, rot_z: f
     bmesh.ops.create_cube(bm, size=1.0)
     sx, sy, sz = size_gltf
     bmesh.ops.scale(bm, vec=(sx, sz, sy), verts=bm.verts)
+    if "--original" not in sys.argv and name.startswith(('ppost_', 'pshoe_', 'pbrace_', 'rafter_', 'baf_strap_', 'curb_', 'pbase_')):
+        bevel = 0.0
     if bevel > 0.0:
         bmesh.ops.bevel(bm, geom=list(bm.edges), offset=bevel, segments=1, affect="EDGES", clamp_overlap=True)
     return finalize_bmesh(name, bm, mat, location=gltf_to_blender(*center_gltf), rot_euler=(0.0, -rot_z, -rot_y))
@@ -295,8 +311,29 @@ def add_planter(prefix: str, x: float, z: float, mats: dict):
 
 def build():
     bpy.ops.wm.read_factory_settings(use_empty=True)
-    tex = make_textures()
-    mats = make_materials(tex)
+    if "--original" in sys.argv:
+        mats = make_materials(make_textures())
+    else:
+        tokens = {
+            "brass": "AgedBrushedBrass",
+            "granite": "WeatheredGranite",
+            "copper": "PatinatedCopper",
+            "verdigris": "VerdigrisCopper",
+            "iron": "DarkWroughtIron",
+            "cedar": "AgedCedarTimber",
+            "cup_well": "RecessedCupWell",
+            "limestone": "DressedLimestone",
+            "concrete": "RooftopConcrete",
+            "turf": "EmeraldPuttingTurf",
+            "pennant": "PennantCrimson",
+            "dark_cedar": "OiledDarkCedar",
+            "tungsten": "WarmTungstenGlass",
+            "terracotta": "KilnTerracotta",
+            "boxwood_deep": "BoxwoodDeep",
+            "boxwood_olive": "BoxwoodOlive",
+            "tee_mat": "WovenTeeMat",
+        }
+        mats = {key: bpy.data.materials.new(token) for key, token in tokens.items()}
 
     # 1. Deck slab, coping & fairway turf
     add_box("deck_slab", (0.0, -0.40, 0.0), (6.60, 0.62, 21.60), mats["concrete"], bevel=0.04)
@@ -476,9 +513,50 @@ def export_hole_gltf(out_path: Path):
     out_path.write_text(json.dumps(doc, separators=(",", ":"), ensure_ascii=True) + "\n", encoding="utf-8")
 
 
+def edit(obj):
+    """Open a slot in the central trellis so the ball and baffles read."""
+    if obj.name.startswith("louver_") and abs(obj.location.x) < 1.70:
+        return False
+    if obj.name.startswith("rafter_") and int(obj.name.split('_')[1])%2:
+        return False
+
+
+def details(hole):
+    """Wisteria racemes catch the light along the outer cedar trellis."""
+    for side in (-1, 1):
+        x = 2.74*side
+        for i,z in enumerate((-8.40,-5.04,-1.68,1.68,5.04,8.40)):
+            s.box('Gold', x,z,2.34,2.41,.252,.254)
+            s.box('Patina', x,z,.616,.688,.242,.246)
+        for z in (-7.2,-3.6,0,3.6,7.2):
+            s.box('Cedar',side*2.545,z,3.276,3.47,1.31,.136)
+        # Small trailing stems alternate in length and hue. Keep the white
+        # flowers at the entrance ends and violet clusters along the sides.
+        for j,z in enumerate((-8.76,-5.36,-1.83,1.78,5.42,8.90)):
+            s.vines(2.15*side,z,3.52,.135,.82+.219*sin(j*2.6+side),.69*j+side,
+                    'Ivory' if j in (0,5) else 'Amethyst',4,1.61)
+            s.box('Gold',3.038*side,(-9,-5.4,-1.8,1.8,5.4,9)[j],3.267,3.487,.051,.167)
+        # Wooden trellis endgrain caps are centred on the actual cross bars.
+        for z in (-9,-7.2,-5.4,-3.6,-1.8,0,1.8,3.6,5.4,7.2,9):
+            s.box('Walnut',3.193*side,z,3.274,3.464,.039,.133)
+
+        # The upper leaf masses lean alternately in and out of the woodwork.
+        for j in range(22):
+            z=-8.97+j*.855
+            u=side*2.15
+            x=u+side*(.46 if j%2 else -.32)
+            p=[(u,z,3.526),(x,z+.11,3.596),(x+.19*side,z+.45,3.51),
+               (u,z+.808,3.549),(u-.16*side,z+.28,3.578),
+               ((x+u)*.5,z+.385,3.752)]
+            s.store('Lime' if j%3 else 'Fern',p,[(i,(i+1)%5,5) for i in range(5)])
+
+
 def main():
     build()
-    export_hole_gltf(parse_out_path())
+    if "--original" in sys.argv:
+        export_hole_gltf(parse_out_path())
+        return
+    s.finish(HERE, parse_out_path(), "~census-lark", 17, details, edit=edit)
 
 
 if __name__ == "__main__":
