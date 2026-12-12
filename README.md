@@ -4,6 +4,8 @@ A playable 3D rooftop mini-golf course rendered in Three.js, built hole by hole 
 
 Play the live course at `https://loopfunder.github.io/skyline-golf/` or claim an open hole slot at `https://loopfunder.com/help-build/skyline-golf`.
 
+[**Sightlines from the tee**](docs/CRAFT.md) shows how three rooftops use detail to make a route easier to read.
+
 ## How it works
 
 - Each hole lives under `parts/<id>/` (`h001` through `h018`) and contains up to three UTF-8 files: `build.py` (reproducible Blender script), `hole.gltf` (embedded glTF 2.0 JSON, zero external URIs), and `hole.json` (par, tee, cup, wall segments, bumpers, and a verified witness solution).
