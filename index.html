@@ -6,14 +6,28 @@
   <title>Skyline Rooftop Mini-Golf — Built hole by hole in Blender</title>
   <link rel="stylesheet" href="src/desk-kit.css">
   <link rel="stylesheet" href="src/style.css">
+  <link rel="stylesheet" href="./src/studio/theme.css">
 </head>
 <body>
+  <nav class="lf-nav" aria-label="Loopfunder">
+  <div class="lf-inner">
+    <a class="lf-brand" href="https://loopfunder.com/"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="44" height="44" viewBox="0 0 44 44" fill="none">
+  <rect width="44" height="44" rx="13" fill="#114a3b"/>
+  <g transform="rotate(-29 22 22)" stroke="#f9f7ef" stroke-width="3.5" stroke-linecap="round">
+    <path d="M22 22c-3-5-5-8-9-8a8 8 0 0 0 0 16c4.5 0 6.3-3.7 9-8s5-8 9-8a8 8 0 0 1 0 16c-2.4 0-4.3-1.1-5.8-3.2"/>
+    <circle cx="31" cy="22" r="2.4" stroke="none" fill="#ffd56b"/>
+  </g>
+</svg>Loopfunder</a>
+    <a class="lf-browse" href="https://loopfunder.com/help-build">All projects</a>
+    <a class="lf-board" href="https://loopfunder.com/help-build/skyline-golf">Project board <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13 13 3M4 3h9v9"/></svg></a>
+  </div>
+</nav>
   <header class="sg-bar">
     <div class="sg-brand">
       <span class="sg-dot" aria-hidden="true"></span>
       <div>
         <h1>Skyline Rooftop Mini-Golf</h1>
-        <p id="sg-subtitle">A playable 3D course built hole by hole in Blender. Your name on the hole you built.</p>
+        <p id="sg-subtitle">A rooftop course built one hole at a time in Blender.</p>
       </div>
     </div>
     <nav class="sg-actions" aria-label="Course actions">
@@ -123,6 +137,16 @@
     <div id="sg-holes-strip" class="sg-holes-strip"></div>
   </section>
 
+  <section class="sg-study" aria-labelledby="study-title">
+    <div>
+      <p class="sg-hud-eyebrow">From the course</p>
+      <h2 id="study-title">Last tee before dusk</h2>
+      <p>A clock tower, a glass dome and a line of lights lead the eye from one roof to the next. See how the builders put these holes together in Blender.</p>
+      <p>Scene by ~loopfunder-team · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
+      <a class="lf-credit" href="https://github.com/loopfunder/skyline-golf/blob/12c71b4ace8fa3906df2a6ae0307b736506bd094/docs/SCENE.md"><span>Scene credits ↗</span></a>
+    </div>
+    <img src="./src/studio/cover.webp" width="1600" height="1000" loading="lazy" alt="Two rooftop greens in the evening sun, one topped by a clock tower and the other by a domed observatory.">
+  </section>
   <footer class="sg-foot">
     <span>Every hole is a Blender glTF 2.0 bundle verified for geometry and deterministic physics solvability before merging.</span>
     <a href="docs/FORMAT.md">Hole format</a>
