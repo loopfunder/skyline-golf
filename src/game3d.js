@@ -371,7 +371,7 @@ export function createGolfGame3D({ host, audio, onStroke, onSink, onStatus, onPo
   );
   roofUnderSlab.position.set(0, -11.35, 0);
   roofUnderSlab.receiveShadow = true;
-  scene.add(roofUnderSlab);
+  terrace.add(roofUnderSlab);
 
   const roofCoping = new THREE.Mesh(
     new THREE.BoxGeometry(15.8, 0.42, 19.4),
@@ -379,7 +379,7 @@ export function createGolfGame3D({ host, audio, onStroke, onSink, onStatus, onPo
   );
   roofCoping.position.set(0, -0.45, 0);
   roofCoping.receiveShadow = true;
-  scene.add(roofCoping);
+  terrace.add(roofCoping);
 
   // Active hole container
   let holeGroup = new THREE.Group();
@@ -621,6 +621,7 @@ export function createGolfGame3D({ host, audio, onStroke, onSink, onStatus, onPo
       loaded = createHolePlaceholder(item.hole);
       holeModel = loaded;
       holeGroup.add(loaded);
+      terrace.userData.fitBounds(holeBox.setFromObject(loaded));
       onStatus?.('This hole\'s model could not be loaded; playing it on a plain green.');
       return;
     }
@@ -639,6 +640,7 @@ export function createGolfGame3D({ host, audio, onStroke, onSink, onStatus, onPo
     holeGroup.add(loaded);
     holeBox.setFromObject(loaded);
     if (!holeBox.isEmpty()) {
+      terrace.userData.fitBounds(holeBox);
       holeBox.getSize(holeSize);
       holeBox.getCenter(holeMid);
       holeMeasured = true;

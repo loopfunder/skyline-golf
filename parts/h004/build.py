@@ -1,5 +1,12 @@
 """Procedural Blender 5.3 builder for Skyline Rooftop Mini-Golf hole h004 (Skylight Chevron Run).
 
+Original course by ~census-lark under CC-BY-4.0.
+Source https://github.com/loopfunder/skyline-golf/pull/16
+Restored geometry, ornament and materials by ~loopfunder-team.
+Rebuild from a checkout with Blender 5.3
+  blender -b --factory-startup --disable-autoexec --offline-mode -t 2 -P parts/h004/build.py
+
+Use -- --original --out original.gltf to inspect the first edition.
 Run headless:
   blender --background --factory-startup --disable-autoexec --offline-mode --python-exit-code 1 \
     --python parts/h004/build.py -- --out parts/h004/hole.gltf
@@ -15,6 +22,13 @@ from pathlib import Path
 import bmesh
 import bpy
 from mathutils import Vector
+
+
+sys.dont_write_bytecode = True
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parents[1] / "tools" / "blender"))
+import course_studio as s
+from math import atan2, cos, pi, sin, sqrt, tau
 
 
 def parse_out_path() -> Path:
@@ -318,8 +332,10 @@ def add_box(name: str, center_gltf, size_gltf, mat, rot_y: float = 0.0, rot_z: f
     bmesh.ops.create_cube(bm, size=1.0)
     sx, sy, sz = size_gltf
     bmesh.ops.scale(bm, vec=(sx, sz, sy), verts=bm.verts)
+    if "--original" not in sys.argv and name.startswith(('tee_',)):
+        bevel = 0.0
     if bevel > 0.0:
-        bmesh.ops.bevel(bm, geom=list(bm.edges), offset=bevel, segments=2, affect="EDGES", clamp_overlap=True)
+        bmesh.ops.bevel(bm, geom=list(bm.edges), offset=bevel, segments=(2 if "--original" in sys.argv else 1), affect="EDGES", clamp_overlap=True)
     return finalize_bmesh(name, bm, mat, location=gltf_to_blender(*center_gltf), rot_euler=(0.0, -rot_z, -rot_y))
 
 
@@ -385,8 +401,31 @@ def add_planter(prefix: str, x: float, z: float, mats: dict):
 
 def build():
     bpy.ops.wm.read_factory_settings(use_empty=True)
-    tex = make_textures()
-    mats = make_materials(tex)
+    if "--original" in sys.argv:
+        mats = make_materials(make_textures())
+    else:
+        tokens = {
+            "limestone": "DressedLimestone",
+            "copper": "PatinatedCopper",
+            "granite": "WeatheredGranite",
+            "brass": "AgedBrushedBrass",
+            "verdigris": "VerdigrisCopper",
+            "cup_well": "RecessedCupWell",
+            "concrete": "RooftopConcrete",
+            "turf": "EmeraldPuttingTurf",
+            "iron": "DarkWroughtIron",
+            "pennant": "PennantCrimson",
+            "tungsten": "WarmTungstenGlass",
+            "cedar": "AgedCedarTimber",
+            "terracotta": "KilnTerracotta",
+            "boxwood_deep": "BoxwoodDeep",
+            "boxwood_olive": "BoxwoodOlive",
+            "dark_cedar": "OiledDarkCedar",
+            "sky_glass": "ArchitecturalSkylightGlass",
+            "soffit": "AtriumWarmSoffit",
+            "tee_mat": "WovenTeeMat",
+        }
+        mats = {key: bpy.data.materials.new(token) for key, token in tokens.items()}
 
     # 1. Deck slab, limestone coping & putting turf
     add_box("deck_slab", (0.0, -0.40, 0.0), (8.80, 0.62, 18.20), mats["concrete"], bevel=0.04)
@@ -572,9 +611,55 @@ def export_hole_gltf(out_path: Path):
     out_path.write_text(json.dumps(doc, separators=(",", ":"), ensure_ascii=True) + "\n", encoding="utf-8")
 
 
+def details(hole):
+    """A leaded skylight with six crest spears and two enamel wind roses."""
+    pitch = 2 * math.asin(.281)
+    for side in (-1, 1):
+        def pane(u, z, depth):
+            return (-1.05 + side * (.64 + u*cos(pitch) + depth*sin(pitch)),
+                    z, .83 - u*sin(pitch) + depth*cos(pitch))
+
+        # Split each bay into a lozenge and a pair of smaller jewels.
+        for i, z in enumerate((-1.64, -.82, 0, .82, 1.64)):
+            corners = [(-.58, 0), (0, -.318), (.58, 0), (0, .318)]
+            pts = [pane(u, z+v, .042) for u, v in corners]
+            for a, b in zip(pts, pts[1:] + pts[:1]):
+                s.beam('Gold', a, b, .031, .048)
+            for end in (-1, 1):
+                p = [pane(u*end, z+v, .021) for u, v in
+                     ((.047, 0), (.243, -.128), (.492, 0), (.243, .128))]
+                if side*end < 0:
+                    p.reverse()
+                s.store('Lamp' if i==2 else 'Turquoise', p, [(0, 1, 2, 3)])
+
+        # Glazed compass at either end, over a stepped iron gable.
+        z = 2.103*side
+        s.rod('Gold', (-1.05, z-.011*side, .813), (-1.05, z+.024*side, .813), .296, 14)
+        s.rod('Ink', (-1.05, z+.018*side, .813), (-1.05, z+.045*side, .813), .251, 14)
+        for i in range(8):
+            a = pi*i/4
+            poly = [(-1.05+r*cos(t), z+.046*side, .813+r*sin(t))
+                    for r,t in ((.037,a-.50),(.222 if i%2==0 else .155,a),(.037,a+.50))]
+            s.store('Ivory',poly,[(0,1,2)])
+        s.rod('Lamp',(-1.05,z+.043*side,.813),(-1.05,z+.065*side,.813),.058,8)
+
+    for i,z in enumerate((-2.08,-1.23,-.41,.41,1.23,2.08)):
+        top=1.91 if i in (0,5) else 1.68
+        s.lathe('Gold',-1.05,z,[(1.355,.071),(1.43,.081),(1.51,.042),(top,.009)],7,False)
+        s.lathe('Patina',-1.05,z,[(1.442,.045),(1.531,.096),(1.637,.018)],7,False)
+    for u,v in ((2.92,-1.50),(-2.92,-7.42)):
+        base=1.159 if u>0 else .491
+        s.lathe('Iron',u,v,[(base,.202),(base+.09,.168)],10)
+        s.lathe('Lamp',u,v,[(base+.081,.154),(base+.284,.108)],10)
+        s.lathe('Patina',u,v,[(base+.265,.202),(base+.40,.044)],10)
+
+
 def main():
     build()
-    export_hole_gltf(parse_out_path())
+    if "--original" in sys.argv:
+        export_hole_gltf(parse_out_path())
+        return
+    s.finish(HERE, parse_out_path(), "~census-lark", 16, details)
 
 
 if __name__ == "__main__":

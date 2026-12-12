@@ -1,5 +1,12 @@
 """Procedural Blender 5.3 builder for Skyline Rooftop Mini-Golf hole h006 (Copper Lantern Bend).
 
+Original course by ~census-lark under CC-BY-4.0.
+Source https://github.com/loopfunder/skyline-golf/pull/18
+Restored geometry, ornament and materials by ~loopfunder-team.
+Rebuild from a checkout with Blender 5.3
+  blender -b --factory-startup --disable-autoexec --offline-mode -t 2 -P parts/h006/build.py
+
+Use -- --original --out original.gltf to inspect the first edition.
 Run headless:
   blender --background --factory-startup --disable-autoexec --offline-mode --python-exit-code 1 \
     --python parts/h006/build.py -- --out parts/h006/hole.gltf
@@ -15,6 +22,13 @@ from pathlib import Path
 import bmesh
 import bpy
 from mathutils import Vector
+
+
+sys.dont_write_bytecode = True
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parents[1] / "tools" / "blender"))
+import course_studio as s
+from math import atan2, cos, pi, sin, sqrt, tau
 
 
 def parse_out_path() -> Path:
@@ -258,8 +272,10 @@ def add_box(name: str, center_gltf, size_gltf, mat, rot_x: float = 0.0, rot_y: f
     bmesh.ops.create_cube(bm, size=1.0)
     sx, sy, sz = size_gltf
     bmesh.ops.scale(bm, vec=(sx, sz, sy), verts=bm.verts)
+    if "--original" not in sys.argv and name.startswith(('lwall_', 'rail_', 'lt_')):
+        bevel = 0.0
     if bevel > 0.0:
-        bmesh.ops.bevel(bm, geom=list(bm.edges), offset=bevel, segments=2, affect="EDGES", clamp_overlap=True)
+        bmesh.ops.bevel(bm, geom=list(bm.edges), offset=bevel, segments=(2 if "--original" in sys.argv else 1), affect="EDGES", clamp_overlap=True)
     return finalize_bmesh(name, bm, mat, location=gltf_to_blender(*center_gltf), rot_euler=(-rot_x, 0.0, -rot_y))
 
 
@@ -350,8 +366,29 @@ def add_planter(prefix: str, x: float, z: float, mats: dict):
 
 def build():
     bpy.ops.wm.read_factory_settings(use_empty=True)
-    tex = make_textures()
-    mats = make_materials(tex)
+    if "--original" in sys.argv:
+        mats = make_materials(make_textures())
+    else:
+        tokens = {
+            "granite": "WeatheredGranite",
+            "copper": "PatinatedCopper",
+            "brass": "AgedBrushedBrass",
+            "tungsten": "WarmTungstenGlass",
+            "iron": "DarkWroughtIron",
+            "limestone": "DressedLimestone",
+            "verdigris": "VerdigrisCopper",
+            "cup_well": "RecessedCupWell",
+            "concrete": "RooftopConcrete",
+            "turf": "EmeraldPuttingTurf",
+            "pennant": "PennantCrimson",
+            "cedar": "AgedCedarTimber",
+            "terracotta": "KilnTerracotta",
+            "boxwood_deep": "BoxwoodDeep",
+            "boxwood_olive": "BoxwoodOlive",
+            "dark_cedar": "OiledDarkCedar",
+            "tee_mat": "WovenTeeMat",
+        }
+        mats = {key: bpy.data.materials.new(token) for key, token in tokens.items()}
 
     # 1. L-shaped deck, coping, and fairway turf (CCW in glTF XZ)
     l_poly = [
@@ -551,9 +588,59 @@ def export_hole_gltf(out_path: Path):
     out_path.write_text(json.dumps(doc, separators=(",", ":"), ensure_ascii=True) + "\n", encoding="utf-8")
 
 
+def edit(obj):
+    # The new pendant seats directly in the arch above the old lamp.
+    if obj.name.startswith("arch_pend_"):
+        return False
+
+
+def details(hole):
+    """Three punched copper lanterns hang from a double brass arch."""
+    def height(z):
+        return 3.631 - 1.072*((z+4.3)/2.7)**2
+
+    for side in (-1, 1):
+        x = .9 + side*.161
+        path = [(x, z, height(z)+.066) for z in (-7+i*.3375 for i in range(17))]
+        for a,b in zip(path,path[1:]):
+            s.beam('Gold',a,b,.048,.068)
+    for z in (-7,-1.6):
+        s.box('Patina',.9,z,1.93,2.16,.529,.533)
+        s.box('Gold',.9,z,1.91,1.973,.55,.55)
+        s.box('Gold',.9,z,2.127,2.183,.55,.55)
+
+    # The pier sconces step out from a graduated limestone and bronze capital.
+    for z in (-7,-1.6):
+        for side in (-1,1):
+            x=.9+side*.271
+            s.box('Iron',x,z,.851,1.785,.075,.298)
+            s.box('Lamp',x+side*.039,z,.928,1.705,.07,.207)
+            s.box('Gold',x+side*.066,z,1.31,1.375,.062,.24)
+            for h in (.91,1.70):
+                s.box('Gold',x+side*.045,z,h-.047,h+.047,.122,.292)
+    for i,z in enumerate((-5.64,-4.3,-2.96)):
+        h = 1.86 if i==1 else 2.018
+        k = 1.15 if i==1 else .84
+        s.rod('Iron',(.9,z,h+.71*k),(.9,z,height(z)+.03),.029,7)
+        s.lathe('Gold',.9,z,[(h-.073*k,.029*k),(h+.045*k,.214*k),(h+.12*k,.215*k)],8,False)
+        s.lathe('Lamp',.9,z,[(h+.11*k,.184*k),(h+.49*k,.242*k)],8,False,pi/8)
+        for j in range(8):
+            a = pi/8+j*pi/4
+            def corner(radius,height):
+                return (.9+k*radius*cos(a),z+k*radius*sin(a),h+k*height)
+            s.rod('Bronze',corner(.186,.092),corner(.249,.51),.018,4)
+        s.lathe('Copper',.9,z,[(h+.481*k,.317*k),(h+.532*k,.31*k),(h+.677*k,.102*k)],8,False)
+        s.lathe('Gold',.9,z,[(h+.631*k,.078*k),(h+.732*k,.091*k),(h+.827*k,.04*k)],8)
+        s.lathe('Patina',.9,z,[(h+.507*k,.316*k),(h+.553*k,.292*k)],8)
+        s.lathe('Gold',.9,z,[(height(z)+.058,.081),(height(z)+.18,.123),(height(z)+.278,.052)],8)
+
+
 def main():
     build()
-    export_hole_gltf(parse_out_path())
+    if "--original" in sys.argv:
+        export_hole_gltf(parse_out_path())
+        return
+    s.finish(HERE, parse_out_path(), "~census-lark", 18, details, edit=edit)
 
 
 if __name__ == "__main__":
