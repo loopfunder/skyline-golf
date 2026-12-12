@@ -1,0 +1,70 @@
+/* Shared navigation and type. Fonts and licenses are served with the project. */
+@font-face{font-family:Studio Fraunces;src:url(./fraunces.woff2) format("woff2");font-style:normal;font-weight:100 900;font-display:swap}
+@font-face{font-family:Studio Outfit;src:url(./outfit.woff2) format("woff2");font-style:normal;font-weight:100 900;font-display:swap}
+@font-face{font-family:Studio Plex;src:url(./plex-mono-500.woff2) format("woff2");font-style:normal;font-weight:500;font-display:swap}
+:root {
+  --lf-display:"Studio Fraunces", Georgia, serif;
+  --lf-sans:"Studio Outfit", system-ui, sans-serif;
+  --lf-mono:"Studio Plex", ui-monospace, monospace;
+  --lf-paper:#faf8f2;
+  --lf-ink:#192b26;
+  --lf-pine:#114a3b;
+  --lf-gold:#f4b943;
+  --lf-margin:clamp(18px,4vw,64px);
+}
+nav.lf-nav {position:relative; display:block; margin:0; padding:0; width:100%; background:var(--lf-paper);color:var(--lf-ink);border:0;border-bottom:1px solid #192b2626;font:500 14px/1.2 var(--lf-sans);box-sizing:border-box;flex:none;}
+.lf-nav .lf-inner{display:flex;align-items:center;gap:18px;min-height:64px;width:calc(100% - 2 * var(--lf-margin));max-width:1376px;margin:0 auto;padding:0;}
+.lf-nav a.lf-brand,.lf-nav a.lf-board,.lf-nav a.lf-browse{display:inline-flex;align-items:center;letter-spacing:0;font-family:var(--lf-sans);text-transform:none;color:inherit;text-decoration:none;gap:8px;margin:0;padding:0;min-height:40px;line-height:1.12;position:static;white-space:nowrap;flex:none;border:0;background:transparent;box-shadow:none;}
+.lf-nav a.lf-brand{font-size:21px;font-weight:650;letter-spacing:-.045em;}
+.lf-nav .lf-brand svg {width:31px;height:31px;display:block;flex:none;}
+.lf-nav a.lf-browse{font-size:14px;font-weight:450;gap:0;color:#515b53;}
+.lf-nav a.lf-browse::before{content:"";display:block;height:20px;width:1px;background:#192b2633;transform:rotate(15deg);margin-right:18px;}
+.lf-nav a.lf-board{margin-left:auto;font-size:14px;font-weight:600;color:var(--lf-pine);gap:5px;}
+.lf-nav a.lf-board svg{display:block;width:16px;height:16px;}
+.lf-nav a.lf-brand:hover,.lf-nav a.lf-board:hover,.lf-nav a.lf-browse:hover{text-decoration:underline;text-underline-offset:4px;color:var(--lf-pine);}
+.lf-nav a:focus-visible{outline:3px solid var(--lf-pine);outline-offset:3px;border-radius:4px;}
+@media(max-width:590px){
+  .lf-nav .lf-inner{gap:8px;min-height:54px;}
+  .lf-nav a.lf-browse{display:none;}
+  .lf-nav a.lf-brand{font-size:19px;gap:6px;}
+  .lf-nav .lf-brand svg{width:27px;height:27px;}
+  .lf-nav a.lf-board{font-size:13px;gap:3px;}
+}
+
+
+body,button,select,input{font-family:var(--lf-sans)}
+.sg-bar{background:#102d2a;padding:12px var(--lf-margin);gap:12px}
+.sg-brand h1,.sg-drawer-head h2,.sg-card-head h2,.sg-banner-card h3{font:500 clamp(23px,2.1vw,32px)/1.1 var(--lf-display);letter-spacing:-.036em}
+.sg-brand p,.sg-drawer-head p{font-size:14px}
+.sg-dot{width:23px;height:23px;box-shadow:none;background:radial-gradient(circle at 35% 28%,#fffce4 5%,#f5d286 52%,#ce8335 95%)}
+.sg-pill{font:500 12px/1.3 var(--lf-mono)}
+.sg-hud-eyebrow,.sg-banner-kicker,.sg-stat span{font:500 11px/1.35 var(--lf-mono);letter-spacing:.07em;text-transform:uppercase}
+.sg-hud{background:#0b211ff0;color:#fff8ec;border-color:#fff3}
+.sg-hud-title{font:520 22px/1.1 var(--lf-display);letter-spacing:-.025em}
+.sg-hud-note,.sg-status{font-size:14px;line-height:1.42}
+.sg-hud-credit{font-size:13px}
+.sg-chip,.sg-btn{font-family:var(--lf-sans);font-weight:550;letter-spacing:.005em;border-radius:6px}
+.sg-chip{min-height:34px;font-size:13px}
+.sg-hud--top-right{max-width:min(32vw,334px)}
+.sg-hud--top-left{max-width:min(32vw,331px)}
+.sg-drawer,.sg-foot{padding:24px var(--lf-margin)}
+.sg-drawer-head{margin-bottom:18px}
+.sg-study{max-width:1376px;width:calc(100% - 2 * var(--lf-margin));margin:40px auto;display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);align-items:center;gap:clamp(24px,4vw,58px)}
+.sg-study img{width:100%;height:auto;border-radius:8px}
+.sg-study .sg-hud-eyebrow{color:var(--gold)}
+.sg-study h2{font:500 clamp(35px,4.6vw,70px)/1 var(--lf-display);letter-spacing:-.048em;margin:16px 0}
+.sg-study p:not(.sg-hud-eyebrow){font-size:17px;line-height:1.5;max-width:45ch;color:#d5dbe2}
+.sg-study a{color:var(--gold);text-underline-offset:3px}
+.sg-study .lf-credit{display:inline-flex;align-items:center;min-height:44px}
+.sg-chip:focus-visible,.sg-btn:focus-visible,.sg-study a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+@media(max-width:780px){
+ .sg-hud--top-left,.sg-hud--top-right{max-width:none;width:100%}
+ .sg-brand h1{font-size:clamp(20px,5.9vw,27px)}
+ .sg-brand p{font-size:13px}
+ .sg-actions{width:100%;justify-content:space-between}
+ .sg-dot{width:17px;height:17px}
+ .sg-bar{gap:9px}
+ .sg-chip{min-height:42px;font-size:14px}
+ .sg-study{grid-template-columns:minmax(0,1fr);gap:13px}
+ .sg-study h2{font-size:clamp(34px,9vw,45px)}
+}
