@@ -95,12 +95,24 @@ test('a hole merged on the desk but not yet published on the site is listed but 
   const it = board.items.find((x) => x.item_id === 'h013');
   it.state = 'merged';
   it.by = '~another-builder';
-  const course = buildCourse(board, localIndex);
+  // Simulate a publication delay without depending on which holes have shipped.
+  const index = structuredClone(localIndex);
+  const pending = index.items.find((row) => row.id === it.item_id);
+  pending.built = false;
+  delete pending.hole;
+  const course = buildCourse(board, index);
   assert.deepEqual(course.counts, { slots: 15, built: 6 });
   assert.equal(course.play.length, 5);
   const slot = course.slots.find((s) => s.id === 'h013');
   assert.equal(slot.built, true);
   assert.equal(slot.playable, false);
+  assert.equal(slot.maker, '~another-builder');
+  pending.built = true;
+  pending.hole = holeData(it.item_id);
+  const published = buildCourse(board, index);
+  assert.equal(published.play.length, 6);
+  assert.equal(published.play.at(-1).id, it.item_id);
+  assert.equal(published.play.at(-1).maker, slot.maker);
 });
 
 test('the desk maker wins over the site index builder, and every built hole names one', () => {
