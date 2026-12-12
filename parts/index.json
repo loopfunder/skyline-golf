@@ -4,10 +4,10 @@
   "generated_by": "tools/registry/build-holes-index.mjs",
   "counts": {
     "total": 18,
-    "built": 9,
+    "built": 14,
     "reserved": 3,
-    "open": 6,
-    "total_par": 27
+    "open": 1,
+    "total_par": 44
   },
   "credits": [
     {
@@ -58,6 +58,41 @@
         {
           "id": "h012",
           "title": "Penthouse Balcony Ricochet"
+        }
+      ]
+    },
+    {
+      "handle": "~studio-vet-alpha",
+      "holes": [
+        {
+          "id": "h013",
+          "title": "Clocktower Gatehouse"
+        }
+      ]
+    },
+    {
+      "handle": "~kestrel-workshop",
+      "holes": [
+        {
+          "id": "h014",
+          "title": "Hole 14 — Solarium Diamond"
+        }
+      ]
+    },
+    {
+      "handle": "~loopfunder-team",
+      "holes": [
+        {
+          "id": "h015",
+          "title": "Skybridge Crossing"
+        },
+        {
+          "id": "h016",
+          "title": "Observatory Dome Spiral"
+        },
+        {
+          "id": "h018",
+          "title": "Skyline Finale Crown"
         }
       ]
     }
@@ -288,15 +323,15 @@
             "power": 12.5
           }
         ],
-        "bundle_sha256": "02864dcab77dc81d8fe3a55b1505a416a1b1a23f4077a3aa74ddde9d30588051",
-        "total_bytes": 684312
+        "bundle_sha256": "af9a65fbec0b3725426c9444fc9be898bef8d39d6a524948d11959d37f6c1e0c",
+        "total_bytes": 1133993
       },
       "geometry": {
-        "total_bytes": 684312,
-        "gltf_bytes": 658297,
+        "total_bytes": 1133993,
+        "gltf_bytes": 1104057,
         "meta_bytes": 1190,
-        "triangles": 6928,
-        "vertices": 11490,
+        "triangles": 7484,
+        "vertices": 13829,
         "materials": 19,
         "par": 2,
         "witness_strokes": 1,
@@ -430,16 +465,16 @@
             "power": 11.184
           }
         ],
-        "bundle_sha256": "def2f87dd7ce7c5be58cf70203f7879c2838f08a6b736f7e48c08b4b67a11910",
-        "total_bytes": 827040
+        "bundle_sha256": "078c1f14ebd163aae002c0849a4d9b2be10c26f37f057ae57f927e81d21b33ae",
+        "total_bytes": 1186433
       },
       "geometry": {
-        "total_bytes": 827040,
-        "gltf_bytes": 804741,
+        "total_bytes": 1186433,
+        "gltf_bytes": 1160609,
         "meta_bytes": 955,
-        "triangles": 7300,
-        "vertices": 14796,
-        "materials": 17,
+        "triangles": 7896,
+        "vertices": 15143,
+        "materials": 18,
         "par": 3,
         "witness_strokes": 1,
         "witness_bounces": 3,
@@ -453,12 +488,12 @@
           ],
           "max": [
             3.3,
-            3.557,
+            3.752,
             10.8
           ],
           "size": [
             6.6,
-            4.267,
+            4.462,
             21.6
           ]
         }
@@ -578,16 +613,16 @@
             "power": 12
           }
         ],
-        "bundle_sha256": "1023b51eec7dde8c645c43dfab809e682bb399058c27947d9b159652ecd7c37c",
-        "total_bytes": 778058
+        "bundle_sha256": "92a855b89aae64ce6e1e3cae17de744759f52ccf9b126d5300d9f733a2deb375",
+        "total_bytes": 1114641
       },
       "geometry": {
-        "total_bytes": 778058,
-        "gltf_bytes": 752778,
+        "total_bytes": 1114641,
+        "gltf_bytes": 1085586,
         "meta_bytes": 1017,
-        "triangles": 7972,
-        "vertices": 13206,
-        "materials": 17,
+        "triangles": 7520,
+        "vertices": 13663,
+        "materials": 18,
         "par": 3,
         "witness_strokes": 1,
         "witness_bounces": 2,
@@ -601,12 +636,12 @@
           ],
           "max": [
             6.55,
-            3.744,
+            3.909,
             8.35
           ],
           "size": [
             12.73,
-            4.464,
+            4.629,
             15.9
           ]
         }
@@ -768,16 +803,16 @@
             "power": 11
           }
         ],
-        "bundle_sha256": "6c87149932fdda3484293fc8b7361a095d475e22bebc02727a4b6b0df31a4f1c",
-        "total_bytes": 829067
+        "bundle_sha256": "9e5cace305c43e33d43670f77373ed8582feb0dc4ed3f564ddf0f053ed7faf7e",
+        "total_bytes": 1173447
       },
       "geometry": {
-        "total_bytes": 829067,
-        "gltf_bytes": 801188,
+        "total_bytes": 1173447,
+        "gltf_bytes": 1141619,
         "meta_bytes": 1443,
-        "triangles": 7928,
-        "vertices": 13428,
-        "materials": 18,
+        "triangles": 7742,
+        "vertices": 14389,
+        "materials": 19,
         "par": 3,
         "witness_strokes": 1,
         "witness_bounces": 2,
@@ -946,16 +981,16 @@
             "power": 10
           }
         ],
-        "bundle_sha256": "ee68a68409060ba4946f906edb637d81fc3e4acf2db2e6f86aa8441c5f14ec07",
-        "total_bytes": 825884
+        "bundle_sha256": "0a80b6cc8f503f5b21b1f1ec46d86e02f29f53ec81adab055a13d63f0c35d461",
+        "total_bytes": 1156922
       },
       "geometry": {
-        "total_bytes": 825884,
-        "gltf_bytes": 796800,
+        "total_bytes": 1156922,
+        "gltf_bytes": 1124511,
         "meta_bytes": 1298,
-        "triangles": 6476,
-        "vertices": 13024,
-        "materials": 18,
+        "triangles": 7798,
+        "vertices": 14468,
+        "materials": 21,
         "par": 3,
         "witness_strokes": 1,
         "witness_bounces": 2,
@@ -992,7 +1027,7 @@
       "built": true,
       "builder": "~skyline-terrace-guild",
       "arrivedAt": null,
-      "preview": "thumbs/h009.svg",
+      "preview": "shots/parts/h009.jpg",
       "detail": {
         "summary": "Dual-lane fairway splitting around timber water-tower stilts before converging on the cup. Par 3 to 4, 800 to 14000 triangles.",
         "tier": "standard",
@@ -1177,16 +1212,16 @@
             "power": 10.547
           }
         ],
-        "bundle_sha256": "bf78993dd8ced4033fe99a3fb07fde7f7489deec7ffeb7eb092e91a7ee203ce1",
-        "total_bytes": 1276985
+        "bundle_sha256": "5672dfb7d65cffb0cb7d76331847aae01d686ec669970383bc2596b3010ea432",
+        "total_bytes": 1496228
       },
       "geometry": {
-        "total_bytes": 1276985,
-        "gltf_bytes": 1275159,
+        "total_bytes": 1496228,
+        "gltf_bytes": 1441889,
         "meta_bytes": 1826,
-        "triangles": 10900,
-        "vertices": 21984,
-        "materials": 19,
+        "triangles": 11822,
+        "vertices": 21156,
+        "materials": 20,
         "par": 3,
         "witness_strokes": 1,
         "witness_bounces": 2,
@@ -1200,12 +1235,12 @@
           ],
           "max": [
             5.72,
-            6.95,
+            7.267,
             10.12
           ],
           "size": [
             11.44,
-            7.69,
+            8.007,
             20.24
           ]
         }
@@ -1223,7 +1258,7 @@
       "built": true,
       "builder": "~skyline-terrace-guild",
       "arrivedAt": null,
-      "preview": "thumbs/h010.svg",
+      "preview": "shots/parts/h010.jpg",
       "detail": {
         "summary": "Wide stone courtyard studded with five staggered brass rebound bumpers. Par 3 to 4, 800 to 14000 triangles.",
         "tier": "standard",
@@ -1387,16 +1422,16 @@
             "power": 12
           }
         ],
-        "bundle_sha256": "660aaf79bdf338c5be5c5d7c4d21d32e8c6f7fa54d8f5bd9826ce38ea14f8751",
-        "total_bytes": 1302099
+        "bundle_sha256": "947539813431c28a62a298f78e38ca6c15bc9b3c2d8ee6aa6bce9468f577345e",
+        "total_bytes": 1573120
       },
       "geometry": {
-        "total_bytes": 1302099,
-        "gltf_bytes": 1300483,
+        "total_bytes": 1573120,
+        "gltf_bytes": 1521484,
         "meta_bytes": 1616,
-        "triangles": 11860,
-        "vertices": 22968,
-        "materials": 18,
+        "triangles": 13148,
+        "vertices": 22623,
+        "materials": 21,
         "par": 3,
         "witness_strokes": 1,
         "witness_bounces": 3,
@@ -1433,7 +1468,7 @@
       "built": true,
       "builder": "~skyline-terrace-guild",
       "arrivedAt": null,
-      "preview": "thumbs/h011.svg",
+      "preview": "shots/parts/h011.jpg",
       "detail": {
         "summary": "Double-hairpin switchback demanding two crisp bank shots off angled terracotta walls. Par 3 to 4, 800 to 14000 triangles.",
         "tier": "standard",
@@ -1586,16 +1621,16 @@
             "power": 13
           }
         ],
-        "bundle_sha256": "94418e4e34ed116d64fa11419f1f531da35a71a0da706c86704a83ad3facd9f9",
-        "total_bytes": 1123271
+        "bundle_sha256": "103a4e11053d66d4f8a614699f579a8991116838d6933c98b9830ce0ecaa36bb",
+        "total_bytes": 1690163
       },
       "geometry": {
-        "total_bytes": 1123271,
-        "gltf_bytes": 1121765,
+        "total_bytes": 1690163,
+        "gltf_bytes": 1639715,
         "meta_bytes": 1506,
-        "triangles": 9252,
-        "vertices": 18684,
-        "materials": 18,
+        "triangles": 12632,
+        "vertices": 24855,
+        "materials": 21,
         "par": 4,
         "witness_strokes": 2,
         "witness_bounces": 7,
@@ -1632,7 +1667,7 @@
       "built": true,
       "builder": "~skyline-terrace-guild",
       "arrivedAt": null,
-      "preview": "thumbs/h012.svg",
+      "preview": "shots/parts/h012.jpg",
       "detail": {
         "summary": "Asymmetric balcony deck with a 45-degree marble backboard for one-bounce eagle lines. Par 3 to 4, 800 to 14000 triangles.",
         "tier": "standard",
@@ -1751,16 +1786,16 @@
             "power": 10.1
           }
         ],
-        "bundle_sha256": "b5b6924fbb7cfbf208ce12b216eeb93e901f70b4239cfcc5949d8d81f97a39ac",
-        "total_bytes": 831867
+        "bundle_sha256": "2699ff904c1b6add98864cf09436d7f7bb5579c413409aafa7d3331142dc3bdd",
+        "total_bytes": 1505635
       },
       "geometry": {
-        "total_bytes": 831867,
-        "gltf_bytes": 830640,
+        "total_bytes": 1505635,
+        "gltf_bytes": 1469125,
         "meta_bytes": 1227,
-        "triangles": 6932,
-        "vertices": 13968,
-        "materials": 15,
+        "triangles": 11936,
+        "vertices": 22131,
+        "materials": 17,
         "par": 3,
         "witness_strokes": 1,
         "witness_bounces": 1,
@@ -1774,12 +1809,12 @@
           ],
           "max": [
             6.72,
-            4.14,
+            4.685,
             9.52
           ],
           "size": [
             12.86,
-            4.88,
+            5.425,
             17.46
           ]
         }
@@ -1793,11 +1828,11 @@
       "tier": "standard",
       "points": 40,
       "reserved": false,
-      "status": "open",
-      "built": false,
-      "builder": null,
+      "status": "built",
+      "built": true,
+      "builder": "~studio-vet-alpha",
       "arrivedAt": null,
-      "preview": "thumbs/slot-h013.svg",
+      "preview": "shots/parts/h013.jpg",
       "detail": {
         "summary": "Tall stone clock archway framing a tight center slot with protective flanking bumpers. Par 3 to 4, 800 to 14000 triangles.",
         "tier": "standard",
@@ -1813,8 +1848,193 @@
           "Verified witness putt"
         ]
       },
-      "hole": null,
-      "geometry": null
+      "hole": {
+        "gltfUrl": "parts/h013/hole.gltf",
+        "metaUrl": "parts/h013/hole.json",
+        "title": "Clocktower Gatehouse",
+        "note": "Limestone clock gatehouse with a copper spire: thread the arch slot between two lantern bollards, then bank around the bronze sundial to the cup.",
+        "licence": "CC-BY-4.0",
+        "tool": "Blender",
+        "tool_version": "5.3.0",
+        "par": 3,
+        "tee": [
+          0,
+          8.7
+        ],
+        "cup": [
+          0,
+          -7.3
+        ],
+        "walls": [
+          [
+            -2.2,
+            9.8,
+            2.2,
+            9.8
+          ],
+          [
+            2.2,
+            9.8,
+            2.2,
+            5.2
+          ],
+          [
+            2.2,
+            5.2,
+            3.6,
+            3.8
+          ],
+          [
+            3.6,
+            3.8,
+            3.6,
+            0.6
+          ],
+          [
+            3.6,
+            0.6,
+            0.45,
+            0.6
+          ],
+          [
+            0.45,
+            0.6,
+            0.45,
+            -0.6
+          ],
+          [
+            0.45,
+            -0.6,
+            3.6,
+            -0.6
+          ],
+          [
+            3.6,
+            -0.6,
+            3.6,
+            -7.2
+          ],
+          [
+            3.6,
+            -7.2,
+            2,
+            -9.6
+          ],
+          [
+            2,
+            -9.6,
+            -2,
+            -9.6
+          ],
+          [
+            -2,
+            -9.6,
+            -3.6,
+            -7.2
+          ],
+          [
+            -3.6,
+            -7.2,
+            -3.6,
+            -0.6
+          ],
+          [
+            -3.6,
+            -0.6,
+            -0.45,
+            -0.6
+          ],
+          [
+            -0.45,
+            -0.6,
+            -0.45,
+            0.6
+          ],
+          [
+            -0.45,
+            0.6,
+            -3.6,
+            0.6
+          ],
+          [
+            -3.6,
+            0.6,
+            -3.6,
+            3.8
+          ],
+          [
+            -3.6,
+            3.8,
+            -2.2,
+            5.2
+          ],
+          [
+            -2.2,
+            5.2,
+            -2.2,
+            9.8
+          ]
+        ],
+        "bumpers": [
+          [
+            -1.2,
+            1.6,
+            0.32
+          ],
+          [
+            1.2,
+            1.6,
+            0.32
+          ],
+          [
+            0,
+            -4.2,
+            0.5
+          ]
+        ],
+        "solution": [
+          {
+            "angle": -1.614796,
+            "power": 9.75
+          },
+          {
+            "angle": -0.564446,
+            "power": 5.3
+          }
+        ],
+        "bundle_sha256": "83eae96e9d646348ccd7721148b997811285c23e94c4ea5aff7d9bfe6ab913af",
+        "total_bytes": 1862338
+      },
+      "geometry": {
+        "total_bytes": 1862338,
+        "gltf_bytes": 1616608,
+        "meta_bytes": 1712,
+        "triangles": 13170,
+        "vertices": 24872,
+        "materials": 16,
+        "par": 3,
+        "witness_strokes": 2,
+        "witness_bounces": 3,
+        "walls": 18,
+        "bumpers": 3,
+        "bbox": {
+          "min": [
+            -4.735,
+            -0.6,
+            -10.935
+          ],
+          "max": [
+            4.735,
+            7.14,
+            10.935
+          ],
+          "size": [
+            9.47,
+            7.74,
+            21.87
+          ]
+        }
+      }
     },
     {
       "id": "h014",
@@ -1824,11 +2044,11 @@
       "tier": "standard",
       "points": 40,
       "reserved": false,
-      "status": "open",
-      "built": false,
-      "builder": null,
+      "status": "built",
+      "built": true,
+      "builder": "~kestrel-workshop",
       "arrivedAt": null,
-      "preview": "thumbs/slot-h014.svg",
+      "preview": "shots/parts/h014.jpg",
       "detail": {
         "summary": "Octagonal atrium green with four angled corner reflectors and a central planter island. Par 3 to 4, 800 to 14000 triangles.",
         "tier": "standard",
@@ -1844,8 +2064,196 @@
           "Verified witness putt"
         ]
       },
-      "hole": null,
-      "geometry": null
+      "hole": {
+        "gltfUrl": "parts/h014/hole.gltf",
+        "metaUrl": "parts/h014/hole.json",
+        "title": "Hole 14 — Solarium Diamond",
+        "note": "Octagonal atrium green under a diamond glass solarium lantern, with four angled bronze corner reflectors and a central limestone planter island; bank off a reflector to reach the cup.",
+        "licence": "CC-BY-4.0",
+        "tool": "Blender",
+        "tool_version": "5.3.0",
+        "par": 3,
+        "tee": [
+          0,
+          9.4
+        ],
+        "cup": [
+          1.2,
+          -9.2
+        ],
+        "walls": [
+          [
+            -3.5,
+            -11,
+            3.5,
+            -11
+          ],
+          [
+            3.5,
+            -11,
+            6,
+            -8.5
+          ],
+          [
+            6,
+            -8.5,
+            6,
+            8.5
+          ],
+          [
+            6,
+            8.5,
+            3.5,
+            11
+          ],
+          [
+            3.5,
+            11,
+            -3.5,
+            11
+          ],
+          [
+            -3.5,
+            11,
+            -6,
+            8.5
+          ],
+          [
+            -6,
+            8.5,
+            -6,
+            -8.5
+          ],
+          [
+            -6,
+            -8.5,
+            -3.5,
+            -11
+          ],
+          [
+            1.571,
+            0.651,
+            0.651,
+            1.571
+          ],
+          [
+            0.651,
+            1.571,
+            -0.651,
+            1.571
+          ],
+          [
+            -0.651,
+            1.571,
+            -1.571,
+            0.651
+          ],
+          [
+            -1.571,
+            0.651,
+            -1.571,
+            -0.651
+          ],
+          [
+            -1.571,
+            -0.651,
+            -0.651,
+            -1.571
+          ],
+          [
+            -0.651,
+            -1.571,
+            0.651,
+            -1.571
+          ],
+          [
+            0.651,
+            -1.571,
+            1.571,
+            -0.651
+          ],
+          [
+            1.571,
+            -0.651,
+            1.571,
+            0.651
+          ],
+          [
+            -4.2,
+            -5,
+            -2.6,
+            -6.4
+          ],
+          [
+            2.6,
+            -6.4,
+            4.2,
+            -5
+          ],
+          [
+            4.2,
+            5,
+            2.6,
+            6.4
+          ],
+          [
+            -2.6,
+            6.4,
+            -4.2,
+            5
+          ]
+        ],
+        "bumpers": [
+          [
+            -3.4,
+            1.2,
+            0.35
+          ],
+          [
+            3.4,
+            -1.2,
+            0.35
+          ]
+        ],
+        "solution": [
+          {
+            "angle": -1.68137,
+            "power": 12
+          }
+        ],
+        "bundle_sha256": "19535c4bd88fc1e79e9a29b65c08f8bd0c0ba95206d1929f7db73ef50775a31c",
+        "total_bytes": 1602060
+      },
+      "geometry": {
+        "total_bytes": 1602060,
+        "gltf_bytes": 1589176,
+        "meta_bytes": 1792,
+        "triangles": 13826,
+        "vertices": 23755,
+        "materials": 20,
+        "par": 3,
+        "witness_strokes": 1,
+        "witness_bounces": 2,
+        "walls": 20,
+        "bumpers": 2,
+        "bbox": {
+          "min": [
+            -6.479,
+            -0.521,
+            -11.479
+          ],
+          "max": [
+            6.479,
+            7.236,
+            11.479
+          ],
+          "size": [
+            12.958,
+            7.757,
+            22.958
+          ]
+        }
+      }
     },
     {
       "id": "h015",
@@ -1855,11 +2263,11 @@
       "tier": "showcase",
       "points": 70,
       "reserved": false,
-      "status": "open",
-      "built": false,
-      "builder": null,
+      "status": "built",
+      "built": true,
+      "builder": "~loopfunder-team",
       "arrivedAt": null,
-      "preview": "thumbs/slot-h015.svg",
+      "preview": "shots/parts/h015.jpg",
       "detail": {
         "summary": "Elevated steel truss skybridge linking two rooftop decks with tight guardrail corridors. Par 3 to 5, 1400 to 24000 triangles.",
         "tier": "showcase",
@@ -1875,8 +2283,234 @@
           "Verified witness putt"
         ]
       },
-      "hole": null,
-      "geometry": null
+      "hole": {
+        "gltfUrl": "parts/h015/hole.gltf",
+        "metaUrl": "parts/h015/hole.json",
+        "title": "Skybridge Crossing",
+        "note": "Four copper lanterns frame a riveted steel crossing over twin lily pools. Play to the brass arrows, roll between the red trusses, then turn right for the pin. A firmer bank off the right girder can save a stroke.",
+        "licence": "CC0-1.0",
+        "tool": "Blender",
+        "tool_version": "5.3.0",
+        "par": 3,
+        "tee": [
+          -2.2,
+          6.95
+        ],
+        "cup": [
+          1.5,
+          -6.5
+        ],
+        "walls": [
+          [
+            -3.75,
+            -8.15,
+            3.75,
+            -8.15
+          ],
+          [
+            3.75,
+            -8.15,
+            4.95,
+            -6.95
+          ],
+          [
+            4.95,
+            -6.95,
+            4.95,
+            -5.1
+          ],
+          [
+            4.95,
+            -5.1,
+            3.95,
+            -4.1
+          ],
+          [
+            3.95,
+            -4.1,
+            1.94,
+            -4.1
+          ],
+          [
+            1.94,
+            -4.1,
+            1.18,
+            -3.34
+          ],
+          [
+            1.18,
+            -3.34,
+            1.18,
+            3.34
+          ],
+          [
+            1.18,
+            3.34,
+            1.94,
+            4.1
+          ],
+          [
+            1.94,
+            4.1,
+            3.95,
+            4.1
+          ],
+          [
+            3.95,
+            4.1,
+            4.95,
+            5.1
+          ],
+          [
+            4.95,
+            5.1,
+            4.95,
+            6.95
+          ],
+          [
+            4.95,
+            6.95,
+            3.75,
+            8.15
+          ],
+          [
+            3.75,
+            8.15,
+            -3.75,
+            8.15
+          ],
+          [
+            -3.75,
+            8.15,
+            -4.95,
+            6.95
+          ],
+          [
+            -4.95,
+            6.95,
+            -4.95,
+            5.1
+          ],
+          [
+            -4.95,
+            5.1,
+            -3.95,
+            4.1
+          ],
+          [
+            -3.95,
+            4.1,
+            -1.94,
+            4.1
+          ],
+          [
+            -1.94,
+            4.1,
+            -1.18,
+            3.34
+          ],
+          [
+            -1.18,
+            3.34,
+            -1.18,
+            -3.34
+          ],
+          [
+            -1.18,
+            -3.34,
+            -1.94,
+            -4.1
+          ],
+          [
+            -1.94,
+            -4.1,
+            -3.95,
+            -4.1
+          ],
+          [
+            -3.95,
+            -4.1,
+            -4.95,
+            -5.1
+          ],
+          [
+            -4.95,
+            -5.1,
+            -4.95,
+            -6.95
+          ],
+          [
+            -4.95,
+            -6.95,
+            -3.75,
+            -8.15
+          ]
+        ],
+        "bumpers": [
+          [
+            -3.36,
+            -5.29,
+            0.52
+          ],
+          [
+            3.36,
+            -5.29,
+            0.52
+          ],
+          [
+            -3.36,
+            5.29,
+            0.52
+          ],
+          [
+            3.36,
+            5.29,
+            0.52
+          ]
+        ],
+        "solution": [
+          {
+            "angle": -1.230901,
+            "power": 7.9
+          },
+          {
+            "angle": -0.348856,
+            "power": 3.362
+          }
+        ],
+        "bundle_sha256": "47bec1a075102448a5d3c37d3977cc9911e191d65c7e0dd2c2682c88f9c5145e",
+        "total_bytes": 2058572
+      },
+      "geometry": {
+        "total_bytes": 2058572,
+        "gltf_bytes": 2033080,
+        "meta_bytes": 2249,
+        "triangles": 22230,
+        "vertices": 33344,
+        "materials": 19,
+        "par": 3,
+        "witness_strokes": 2,
+        "witness_bounces": 1,
+        "walls": 24,
+        "bumpers": 4,
+        "bbox": {
+          "min": [
+            -5.2,
+            -0.219,
+            -8.4
+          ],
+          "max": [
+            5.2,
+            2.589,
+            8.4
+          ],
+          "size": [
+            10.4,
+            2.808,
+            16.8
+          ]
+        }
+      }
     },
     {
       "id": "h016",
@@ -1886,11 +2520,11 @@
       "tier": "showcase",
       "points": 70,
       "reserved": false,
-      "status": "open",
-      "built": false,
-      "builder": null,
+      "status": "built",
+      "built": true,
+      "builder": "~loopfunder-team",
       "arrivedAt": null,
-      "preview": "thumbs/slot-h016.svg",
+      "preview": "shots/parts/h016.jpg",
       "detail": {
         "summary": "Curved brass-ribbed observatory pavilion wrapping a sweeping circular approach to the cup. Par 3 to 5, 1400 to 24000 triangles.",
         "tier": "showcase",
@@ -1906,8 +2540,313 @@
           "Verified witness putt"
         ]
       },
-      "hole": null,
-      "geometry": null
+      "hole": {
+        "gltfUrl": "parts/h016/hole.gltf",
+        "metaUrl": "parts/h016/hole.json",
+        "title": "Observatory Dome Spiral",
+        "note": "Switch to Overhead to spot the hidden pin. Bank off the east rail just past the green planet for an eagle, or take the long arc west around the copper observatory.",
+        "licence": "CC0-1.0",
+        "tool": "Blender",
+        "tool_version": "5.3.0",
+        "par": 4,
+        "tee": [
+          1.25,
+          6.54
+        ],
+        "cup": [
+          -1.45,
+          -5.8
+        ],
+        "walls": [
+          [
+            -5.49,
+            -2.8,
+            -4.85,
+            -4.68
+          ],
+          [
+            -4.85,
+            -4.68,
+            -3.18,
+            -6.4
+          ],
+          [
+            -3.18,
+            -6.4,
+            -1.33,
+            -7.3
+          ],
+          [
+            -1.33,
+            -7.3,
+            1.33,
+            -7.3
+          ],
+          [
+            1.33,
+            -7.3,
+            3.18,
+            -6.4
+          ],
+          [
+            3.18,
+            -6.4,
+            4.85,
+            -4.68
+          ],
+          [
+            4.85,
+            -4.68,
+            5.49,
+            -2.8
+          ],
+          [
+            5.49,
+            -2.8,
+            5.49,
+            0.1
+          ],
+          [
+            5.49,
+            0.1,
+            4.95,
+            2.2
+          ],
+          [
+            4.95,
+            2.2,
+            4.34,
+            4.54
+          ],
+          [
+            4.34,
+            4.54,
+            3.62,
+            6.6
+          ],
+          [
+            3.62,
+            6.6,
+            2.28,
+            7.77
+          ],
+          [
+            2.28,
+            7.77,
+            -2.28,
+            7.77
+          ],
+          [
+            -2.28,
+            7.77,
+            -3.62,
+            6.6
+          ],
+          [
+            -3.62,
+            6.6,
+            -4.34,
+            4.54
+          ],
+          [
+            -4.34,
+            4.54,
+            -4.95,
+            2.2
+          ],
+          [
+            -4.95,
+            2.2,
+            -5.49,
+            0.1
+          ],
+          [
+            -5.49,
+            0.1,
+            -5.49,
+            -2.8
+          ],
+          [
+            2.5566,
+            -0.8061,
+            2.2946,
+            0.0003
+          ],
+          [
+            2.2946,
+            0.0003,
+            1.7963,
+            0.6863
+          ],
+          [
+            1.7963,
+            0.6863,
+            1.1103,
+            1.1846
+          ],
+          [
+            1.1103,
+            1.1846,
+            0.3039,
+            1.4466
+          ],
+          [
+            0.3039,
+            1.4466,
+            -0.5439,
+            1.4466
+          ],
+          [
+            -0.5439,
+            1.4466,
+            -1.3503,
+            1.1846
+          ],
+          [
+            -1.3503,
+            1.1846,
+            -2.0363,
+            0.6863
+          ],
+          [
+            -2.0363,
+            0.6863,
+            -2.5346,
+            0.0003
+          ],
+          [
+            -2.5346,
+            0.0003,
+            -2.7966,
+            -0.8061
+          ],
+          [
+            -2.7966,
+            -0.8061,
+            -2.7966,
+            -1.6539
+          ],
+          [
+            -2.7966,
+            -1.6539,
+            -2.5346,
+            -2.4603
+          ],
+          [
+            -2.5346,
+            -2.4603,
+            -2.0363,
+            -3.1463
+          ],
+          [
+            -2.0363,
+            -3.1463,
+            -1.3503,
+            -3.6446
+          ],
+          [
+            -1.3503,
+            -3.6446,
+            -0.5439,
+            -3.9066
+          ],
+          [
+            -0.5439,
+            -3.9066,
+            0.3039,
+            -3.9066
+          ],
+          [
+            0.3039,
+            -3.9066,
+            1.1103,
+            -3.6446
+          ],
+          [
+            1.1103,
+            -3.6446,
+            1.7963,
+            -3.1463
+          ],
+          [
+            1.7963,
+            -3.1463,
+            2.2946,
+            -2.4603
+          ],
+          [
+            2.2946,
+            -2.4603,
+            2.5566,
+            -1.6539
+          ],
+          [
+            2.5566,
+            -1.6539,
+            2.5566,
+            -0.8061
+          ]
+        ],
+        "bumpers": [
+          [
+            0,
+            3.22,
+            0.7
+          ],
+          [
+            -2.12,
+            4.79,
+            0.49
+          ],
+          [
+            3.85,
+            -2.05,
+            0.46
+          ]
+        ],
+        "solution": [
+          {
+            "angle": -1.178884,
+            "power": 8.52
+          },
+          {
+            "angle": -3.138631,
+            "power": 4.2721
+          }
+        ],
+        "bundle_sha256": "734cba9f69cb10bc692e9205df01f3d3118b1b8639e4fadc68b706e17110a25b",
+        "total_bytes": 1973140
+      },
+      "geometry": {
+        "total_bytes": 1973140,
+        "gltf_bytes": 1944007,
+        "meta_bytes": 3185,
+        "triangles": 23080,
+        "vertices": 30762,
+        "materials": 15,
+        "par": 4,
+        "witness_strokes": 2,
+        "witness_bounces": 1,
+        "walls": 38,
+        "bumpers": 3,
+        "bbox": {
+          "min": [
+            -5.74,
+            -0.219,
+            -7.55
+          ],
+          "max": [
+            5.74,
+            5.051,
+            8.02
+          ],
+          "size": [
+            11.48,
+            5.27,
+            15.57
+          ]
+        }
+      }
     },
     {
       "id": "h017",
@@ -1948,11 +2887,11 @@
       "tier": "showcase",
       "points": 70,
       "reserved": false,
-      "status": "open",
-      "built": false,
-      "builder": null,
+      "status": "built",
+      "built": true,
+      "builder": "~loopfunder-team",
       "arrivedAt": null,
-      "preview": "thumbs/slot-h018.svg",
+      "preview": "shots/parts/h018.jpg",
       "detail": {
         "summary": "Eighteenth-hole rooftop amphitheater with tiered perimeter walls, twin colonnades, and a champion green. Par 4 to 5, 1400 to 24000 triangles.",
         "tier": "showcase",
@@ -1968,8 +2907,252 @@
           "Verified witness putt"
         ]
       },
-      "hole": null,
-      "geometry": null
+      "hole": {
+        "gltfUrl": "parts/h018/hole.gltf",
+        "metaUrl": "parts/h018/hole.json",
+        "title": "Skyline Finale Crown",
+        "note": "Twin gilded colonnades lead to the crown above the amphitheatre. Skirt the flower beds on the left, or kiss the right rail beyond the near lantern and cut back towards the pin for an eagle.",
+        "licence": "CC0-1.0",
+        "tool": "Blender",
+        "tool_version": "5.3.0",
+        "par": 4,
+        "tee": [
+          0,
+          6.66
+        ],
+        "cup": [
+          0,
+          -5.05
+        ],
+        "walls": [
+          [
+            -4.66,
+            -2.82,
+            -4.34,
+            -4.18
+          ],
+          [
+            -4.34,
+            -4.18,
+            -3.45,
+            -5.55
+          ],
+          [
+            -3.45,
+            -5.55,
+            -1.88,
+            -6.39
+          ],
+          [
+            -1.88,
+            -6.39,
+            0,
+            -6.67
+          ],
+          [
+            0,
+            -6.67,
+            1.88,
+            -6.39
+          ],
+          [
+            1.88,
+            -6.39,
+            3.45,
+            -5.55
+          ],
+          [
+            3.45,
+            -5.55,
+            4.34,
+            -4.18
+          ],
+          [
+            4.34,
+            -4.18,
+            4.66,
+            -2.82
+          ],
+          [
+            4.66,
+            -2.82,
+            4.66,
+            4.38
+          ],
+          [
+            4.66,
+            4.38,
+            3.86,
+            6.13
+          ],
+          [
+            3.86,
+            6.13,
+            2.36,
+            7.88
+          ],
+          [
+            2.36,
+            7.88,
+            -2.36,
+            7.88
+          ],
+          [
+            -2.36,
+            7.88,
+            -3.86,
+            6.13
+          ],
+          [
+            -3.86,
+            6.13,
+            -4.66,
+            4.38
+          ],
+          [
+            -4.66,
+            4.38,
+            -4.66,
+            -2.82
+          ],
+          [
+            -1.85,
+            1.58,
+            0.55,
+            0.92
+          ],
+          [
+            0.55,
+            0.92,
+            1.85,
+            1.24
+          ],
+          [
+            1.85,
+            1.24,
+            1.85,
+            1.94
+          ],
+          [
+            1.85,
+            1.94,
+            -0.55,
+            2.6
+          ],
+          [
+            -0.55,
+            2.6,
+            -1.85,
+            2.28
+          ],
+          [
+            -1.85,
+            2.28,
+            -1.85,
+            1.58
+          ],
+          [
+            -1.9,
+            -2.38,
+            0.73,
+            -1.96
+          ],
+          [
+            0.73,
+            -1.96,
+            1.9,
+            -2.42
+          ],
+          [
+            1.9,
+            -2.42,
+            1.9,
+            -1.68
+          ],
+          [
+            1.9,
+            -1.68,
+            0.73,
+            -1.18
+          ],
+          [
+            0.73,
+            -1.18,
+            -1.9,
+            -1.64
+          ],
+          [
+            -1.9,
+            -1.64,
+            -1.9,
+            -2.38
+          ]
+        ],
+        "bumpers": [
+          [
+            -2.15,
+            5.09,
+            0.48
+          ],
+          [
+            2.15,
+            5.09,
+            0.48
+          ],
+          [
+            -3.42,
+            -0.22,
+            0.49
+          ],
+          [
+            3.42,
+            -0.22,
+            0.49
+          ]
+        ],
+        "solution": [
+          {
+            "angle": -0.964684,
+            "power": 8.21
+          },
+          {
+            "angle": 3.081066,
+            "power": 3.4711
+          }
+        ],
+        "bundle_sha256": "59a28a32516184101c76d930424683609db7a9d41cf9ebcbf3042878f57839b9",
+        "total_bytes": 2095986
+      },
+      "geometry": {
+        "total_bytes": 2095986,
+        "gltf_bytes": 2067509,
+        "meta_bytes": 2419,
+        "triangles": 23007,
+        "vertices": 33647,
+        "materials": 18,
+        "par": 4,
+        "witness_strokes": 2,
+        "witness_bounces": 1,
+        "walls": 27,
+        "bumpers": 4,
+        "bbox": {
+          "min": [
+            -6.343,
+            -0.219,
+            -8.372
+          ],
+          "max": [
+            6.343,
+            4.115,
+            8.13
+          ],
+          "size": [
+            12.686,
+            4.334,
+            16.502
+          ]
+        }
+      }
     }
   ]
 }
